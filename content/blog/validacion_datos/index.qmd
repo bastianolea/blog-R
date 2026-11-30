@@ -1,5 +1,6 @@
 ---
-title: Validación de datos con `{testthat}` y `{pointblank}`
+title: Validación de datos con `testthat` y `pointblank`
+subtitle: Verifica requisitos de calidad y expectativas en tus datos
 author: Bastián Olea Herrera
 date: '2025-10-15'
 modified: '2026-08-18'
@@ -12,9 +13,9 @@ format:
     output-ext: "md"
 tags:
   - procesamiento de datos
-  - consejos
   - automatización
   - limpieza de datos
+  - consejos
 links:
   - icon: registered
     icon_pack: fas
@@ -424,6 +425,7 @@ Aplicar principios de validación de datos a tus proyectos de análisis de datos
 - [Introducción a `{pointblank}`](https://rstudio.github.io/pointblank/articles/pointblank.html)
 - [Guía oficial de `{pointblank}`](https://rstudio.github.io/pointblank/articles/VALID-I.html)
 - [Workshop de `{pointblank}`](https://github.com/rich-iannone/pointblank-workshop), por Richard Iannone
+- Video de Posit: [¿Cómo validar datos en R usando Pointblank? | Rich Iannone | Data Science Lab](https://www.youtube.com/watch?v=rthgRFzx30g)
 - [11 Test Smells That Make Your Tests Lie to You](https://jakubsobolewski.com/blog/test-smells-in-r/), por Jakub Sobolewski
 - [`{validate}`, otro paquete para validación de datos en R](https://data-cleaning.github.io/validate/sect-intro.html#a-quick-example)
 

@@ -6,8 +6,9 @@ subtitle: >-
 author: Bastián Olea Herrera
 date: '2026-08-28'
 tags:
-  - consejos
   - limpieza de datos
+  - procesamiento de datos
+  - consejos
 format:
   hugo-md:
     output-file: index
@@ -167,3 +168,6 @@ Si te interesa esto, revisa el tutorial completo de validación de datos con `{p
 
 - [Página oficial de `{pointblank}`](https://rstudio.github.io/pointblank/index.html)
 - [Introduction to the Pipeline Data Validation Workflow](https://rstudio.github.io/pointblank/articles/VALID-II.html)
+- Video de Posit: [¿Cómo validar datos en R usando Pointblank? \| Rich Iannone \| Data Science Lab](https://www.youtube.com/watch?v=rthgRFzx30g)
+
+{{< cafecito >}}
