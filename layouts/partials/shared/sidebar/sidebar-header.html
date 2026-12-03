@@ -8,6 +8,17 @@
 {{ $total_posts := len (where site.RegularPages "Section" "blog") }}
 <p class="f6 lh-copy measure">Actualmente hay {{ $total_posts }} publicaciones sobre R en este blog.</p>
 
+{{ if eq .Section "blog" }}
+<div class="sidebar-botones">
+  <a class="btn-links ba dib boton" href="https://bastianolea-lista-correos.share.connect.posit.cloud/" target="_blank" rel="noopener">
+    <i class="fas fa-envelope fa-lg fa-fw mr2"></i>
+    <span>Suscríbete a lista de correos</span></a>
+  <a class="btn-links ba dib boton" href="/buscar/">
+    <i class="fas fa-search fa-lg fa-fw mr2"></i>
+    <span>Buscar publicaciones</span></a>
+</div>
+{{ end }}
+
 <div class="dn db-l">
 {{ partial "shared/tags-long.html" . }}
 </div>

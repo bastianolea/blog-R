@@ -1,4 +1,8 @@
 
+## 2026/12/03
+
+- [Nueva lista de correos](https://bastianolea-lista-correos.share.connect.posit.cloud/), donde iré mandando periodicamente publicaciones desctacadas y otras noticias. Se agregan botones y links a la lista de correos en varias partes del blog.
+
 ## 2026/11/26
 
 - Optimización de carga de tipografías con `swap` para que aparezca contenido incluso antes que se descarguen.

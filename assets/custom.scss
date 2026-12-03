@@ -70,6 +70,18 @@ ol, blockquote {
   white-space: nowrap;
 }
 
+// botones de suscripción y buscador en el sidebar de la página del blog
+.sidebar-botones {
+  margin-bottom: 18px;
+
+  .boton {
+    white-space: nowrap;
+    font-size: 85%;
+    margin-bottom: 6px;
+    margin-right: 8px;
+  }
+}
+
 // texto de suscripción bajo las publicaciones similares
 .suscripcion-texto {
   margin-top: 32px;
