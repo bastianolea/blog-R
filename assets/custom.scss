@@ -65,6 +65,22 @@ ol, blockquote {
   white-space: nowrap;
 }
 
+// botón "Suscríbete a lista de correos" (mismo partial)
+.boton-suscribirse {
+  white-space: nowrap;
+}
+
+// texto de suscripción bajo las publicaciones similares
+.suscripcion-texto {
+  margin-top: 32px;
+  /*font-size: 110%;
+  text-align: center;*/
+}
+
+.suscripcion-texto a {
+  text-decoration: underline;
+}
+
 .mini-tag {
   padding: 6px;
   padding-bottom: 3px;

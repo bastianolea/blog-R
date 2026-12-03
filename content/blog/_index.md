@@ -23,7 +23,7 @@ sidebar:
   title: Blog
   author: Bastián Olea Herrera
   categories_link: false
-  description: "Tutoriales y consejos para aprender R para análisis de datos. Usa el [buscador](/buscar/) para encontrar publicaciones o navega por los [temas](/tags/) de tu interés."
+  description: "Tutoriales y consejos para aprender R para análisis de datos. Usa el [buscador](/buscar/) para encontrar publicaciones o navega por los [temas](/tags/) de tu interés. [Suscríbete](https://bastianolea-lista-correos.share.connect.posit.cloud/) a la lista de correos para recibir novedades y noticias mensuales de R!"
   series_link: true
   show_sidebar_adunit: false
   tags_link: true

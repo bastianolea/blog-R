@@ -5,7 +5,7 @@ seo_title: "Bastián Olea Herrera | Tutoriales de R y análisis de datos"
 subtitle: Sociólogx, analista de datos
 type: home
 
-description: "**Análisis y visualización de datos en R**, con un foco en las ciencias sociales. Visita el [**blog**](/blog/) para encontrar [tutoriales](/categories/tutoriales/), guías y consejos sobre R, o usa el [**buscador**](/buscar/)."
+description: "**Análisis y visualización de datos en R**, con foco en las ciencias sociales. Visita el [**blog**](/blog/) para encontrar [tutoriales](/categories/tutoriales/) de R, usa el [**buscador**](/buscar/) para encontrar contenido, o [**suscríbete**](https://bastianolea-lista-correos.share.connect.posit.cloud/) a la lista de correos para recibir novedades."
 
 image_left: true
 images:

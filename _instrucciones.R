@@ -31,7 +31,7 @@ crear_publicacion(
 # crear un post con nombre
 crear_publicacion(
   title = "Blog",
-  file = "blog/blog/index.md",
+  file = "blog/lista_correos/index.md",
   tags = c("blog"),
   # categories = c("Paquetes")
 )
