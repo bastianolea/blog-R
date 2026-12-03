@@ -7,6 +7,8 @@ slug: []
 categories: []
 tags:
   - blog
+  - shiny
+  - aplicaciones
 format:
   hugo-md:
     output-file: index
