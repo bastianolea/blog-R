@@ -5,6 +5,11 @@
       <div class="w-50-ns pr4-ns">
         <h1 class="f2 f1-ns measure lh-solid">{{ .Title }}</h1>
         <div class="f5 measure-narrow lh-copy">{{ .Description | markdownify }}</div>
+        <div class="db pt1">
+          <a class="btn-links mr2 ba dib boton" href="https://bastianolea-lista-correos.share.connect.posit.cloud/" target="_blank" rel="noopener">
+            <i class="fas fa-envelope fa-lg fa-fw mr2"></i>
+            <span>Suscríbete a lista de correos</span></a>
+        </div>
         {{ if .Params.show_social_links }}
         <p class="measure-narrow mv4 lh-copy">
           {{ partial "shared/social-links.html" . }}

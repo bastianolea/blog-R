@@ -2,6 +2,8 @@
 date: "2019-02-25T13:38:41-06:00"
 description: |
   Puedes escribirme cualquier consulta que tengas. Me gusta que me hagan preguntas sobre R️!
+  
+  También puedes suscribirte a mis correos mensuales para que estemos en contacto:
 draft: false
 formspree_form_id: xrbgprnw
 layout: split-right
