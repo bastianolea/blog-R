@@ -20,6 +20,10 @@ links:
     icon_pack: fas
     name: Suscríbete
     url: https://bastianolea-lista-correos.share.connect.posit.cloud/
+  - icon: github
+    icon_pack: fab
+    name: Código
+    url: https://github.com/bastianolea/lista_correos
 ---
 
 Me gusta recibir correos con noticias y novedades sobre R [(aquí te recomiendo varias listas de correo sobre R)](https://bastianolea.github.io/aprende_r/#listas-de-correo), así que quise **hacer mi propia lista de correos** para que recibas mis tutoriales y otras cositas interesantes que voy encontrando!

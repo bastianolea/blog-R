@@ -6,7 +6,7 @@
 {{ end }}
 
 {{ $total_posts := len (where site.RegularPages "Section" "blog") }}
-<p class="f6 lh-copy measure">Actualmente hay {{ $total_posts }} publicaciones sobre R en este blog.</p>
+<p class="f6 lh-copy measure">Actualmente hay <b>{{ $total_posts }} publicaciones</b> sobre R en este blog.</p>
 
 {{ if eq .Section "blog" }}
 <div class="sidebar-botones">
