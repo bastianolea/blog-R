@@ -31,8 +31,8 @@ crear_publicacion(
 # crear un post con nombre
 crear_publicacion(
   title = "Blog",
-  file = "blog/lista_correos/index.md",
-  tags = c("blog"),
+  file = "blog/jev/index.qmd",
+  tags = c("inteligencia artificial"),
   # categories = c("Paquetes")
 )
 
