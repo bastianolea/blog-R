@@ -1,6 +1,6 @@
 ---
-title: Jev, una inteligencia artificial que responde sólo con probabilidades, clasificaciones y nivel de confianza
-subtitle: Usar IA no generativa para clasificar información en R
+title: Jev, una inteligencia artificial que responde con probabilidades, clasificaciones y nivel de confianza
+subtitle: Modelos discriminativos de IA no generativa para clasificar datos en R
 author: Bastián Olea Herrera
 date: '2026-12-04'
 slug: []
@@ -16,7 +16,7 @@ format:
 execute:
   message: false
   warning: false
-excerpt: Los modelos de IA no generativa, o modelos discriminativos, tienen la particularidad de comprender lenguaje natural y responder en probabilidades o clasificaciones. Ésto los hace mucho más precisos y estables para usarlos en tareas de automatización y procesamiento de datos. En esta publicación veremos cómo usar Jev en R para crear nuevas variables sobre nuestros datos a partir de inteligencia artificial.
+excerpt: Los modelos de IA no generativa, o modelos discriminativos, responden con probabilidades en vez de texto. Jev recibe preguntas en lenguaje natural y clasifica información sin necesidad de entrenarlo con tus datos, entregando además el nivel de confianza de cada respuesta. Esto lo hace más estable y útil para tareas de automatización y procesamiento de datos. En esta publicación veremos cómo usar esta IA en R para crear nuevas variables sobre nuestros datos a partir de inteligencia artificial.
 links:
   - icon: registered
     icon_pack: fas
@@ -32,21 +32,23 @@ La [inteligencia artificial generativa ofrece grandes beneficios para el anális
 
 ## Modelos de inteligencia artificial _no_ generativos
 
-Sin embargo, existen otros tipos de IA. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) es un modelo de **inteligencia artificial _no_ generativa** lanzado en septiembre de 2026 por [TypeSafe](https://typesafe.ai). A diferencia de los modelos de lenguaje que ya conocemos, como Claude o ChatGPT, Jev _no_ es generativo, porque su _output_ no es texto, ni siquiera lenguaje, sino **probabilidades**. Se trata de un modelo discriminativo que se usa para tareas de clasificación, y por lo tanto responde con la **probabilidad** de lo que se le pregunte, y el puntaje de **confianza** con la que plantea dicha respuesta.
+Sin embargo, existen otros tipos de IA. [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) es un modelo de **inteligencia artificial _no_ generativa** que [TypeSafe](https://typesafe.ai) lanzó en septiembre de 2026. A diferencia de los modelos generativos que ya conocemos, como Claude o ChatGPT, Jev _no_ es generativo, porque su _output_ son **probabilidades en vez de texto**. 
+
+Se trata de un modelo discriminativo que se usa para tareas de clasificación: recibe una pregunta junto a sus posibles respuestas, y entrega la **probabilidad** de cada una de ellas. A partir de esas probabilidades se obtiene la respuesta más probable y un puntaje de confianza.
 
 {{< imagen "jev_featured.png" >}}
 
-La **diferencia** entre los modelos de lenguaje (LLM) y modelos discriminativos como Jev podría explicarse en términos **cognitivos** siguiendo la [teoría de los dos sistemas de pensamiento de Daniel Kahneman](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow#Two_systems): 
-- Los pensamientos del _sistema 1_, como los de Jev, son rápidos, inconcientes e instintivos, 
-- Los pensamientos del _sistema 2_ son más reflexivos, lentos y concientes, como el proceso que _simula pensamiento_ en los modelos de leguaje (LLM) de la inteligencia artificial generativa. 
+La **diferencia** entre los modelos generativos (LLM) y modelos discriminativos como Jev puede entenderse con una analogía basada en la [teoría de los dos sistemas de pensamiento de Daniel Kahneman](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow#Two_systems): 
+- Los pensamientos del _sistema 1_ son rápidos, inconscientes e instintivos, parecidos a la forma en que opera Jev,
+- Los pensamientos del _sistema 2_ son más reflexivos, lentos y conscientes, parecidos al proceso que _simula pensamiento_ en los modelos de lenguaje (LLM) de la inteligencia artificial generativa. 
 
-Por esta razón, TypeSafe denomina a Jev como un **modelo de sistema 1** (_system one_). Su operación puede ser similar a otras IA, pero su forma de razonamiento, y por consiguiente su aplicabilidad, son muy distintos.
+Por esta razón, TypeSafe denomina a Jev como un **modelo de sistema 1** (_system one_). Internamente, Jev puede ser similar a otras IA (también está basado en _transformers_, como los LLM), pero su forma de responder, y por consiguiente su aplicabilidad, son muy distintas.
 
-## Comparación de IA generativa versus modelos discrminatorios
+## Comparación de IA generativa versus modelos discriminativos
 
-Al igual como otras IAs, Jev recibe texto en lenguaje natural, pero retorna **valores _tipados_** junto a sus **probabilidades**. 
+Al igual que otras IA, Jev recibe texto en lenguaje natural, pero retorna **valores _tipados_** junto a sus probabilidades. 
 
-Esto marca la diferencia para tareas donde necesitas evaluar una o más planteamientos sobre un conjunto de datos, o donde requieres clasificarlas en una o más categorías las observaciones. 
+Esto marca la diferencia en tareas donde necesitas evaluar uno o más planteamientos sobre un conjunto de datos, o donde requieres clasificar las observaciones en categorías. 
 
 Por ejemplo:
 
@@ -80,9 +82,12 @@ Por ejemplo:
 ```
 
 
-{{< icono "circle-info" >}} Aquí se ve la diferencia principal entre IA generativa y modelos discriminativos: los primeros simulan lenguaje humano y pueden ser _forzados_ a servir otras tareas, mientras que los modelos discriminativos no generativos están diseñados para responder con precisión en tareas más limitadas.
+{{< icono "circle-info" >}} Aquí se ve la diferencia principal entre IA generativa y modelos discriminativos: los primeros **simulan lenguaje humano** y pueden ser _forzados_ a servir otras tareas, mientras que los modelos discriminativos están diseñados para **responder de forma precisa y calibrada** en tareas más acotadas.
 
-## Catacterísticas de Jev
+
+{{< relacionada "/blog/ia_r/" >}}
+
+## Características de Jev
 
 <!-- ### Inputs -->
 
@@ -97,31 +102,51 @@ Por ejemplo:
 <!-- 3. **Valores**: _arrays_ -->
 
 ### Tipos de preguntas
-Jev puede responder tres tipos de preguntas, y sus respuestas dependen del tipo de pregunta usado: 
+Jev puede responder 3 tipos de preguntas, y sus respuestas dependen del tipo de pregunta usado: 
 
-| Tipo | Descripción | Ejemplo | _Output_ |
-|------|-------------|---------|----------|
-| **_Noul_** | Responde con la probabilidad entre 0 y 1 de que la respuesta sea afirmativa o que lo planteado sea cierto. | _¿Estos datos son nombres de humanos?_ | `0.93` |
-| **Elección** | Elige entre distintas categorías, y entrega las probabilidades para cada una, junto a la confianza de su elección | _¿Estos nombres son masculinos o femeninos?_ | `masculino` `confidence: 9.98` |
-| **Puntaje** | Evalúa el valor dentro de un espectro y retorna el puntaje y su confianza. El puntaje irá entre 0 y `n-1` de la cantidad de cortes en el espectro. | _¿Qué tan positiva o negativa es esta opinión?_ (_Muy positiva_, _Neutra_, _Muy negativa_) | `1.4` `confidence: 0.82` |
+| Tipo | Descripción   | Ejemplo | _Output_ |
+|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|--------------------------------|
+| **_Noul_**   | Pregunta de verdadero o falso. Responde con la probabilidad (entre 0 y 1) de que lo planteado sea cierto, donde 1 es la más alta probabilidad de que sea verdadero, y 0,5 significa que el modelo no está seguro. | _¿Estos datos son nombres de humanos?_                                                      | `0.93`                         |
+| **Elección** | Elige entre categorías sin orden. Entrega la probabilidad de cada categoría; la respuesta es la categoría más probable, junto a la confianza de esa elección. | _¿Estos nombres son masculinos o femeninos?_                                                | `masculino` `confidence: 0.98` |
+| **Puntaje**  | Ubica el valor dentro de una escala de opciones ordenadas. El puntaje es el promedio de las posiciones ponderado por sus probabilidades, entre 0 y `n-1`, donde `n` es la cantidad de opciones. | _¿Qué tan positiva o negativa es esta opinión?_ (_Muy negativa_, _Neutra_, _Muy positiva_) | `1.4` `confidence: 0.82`       |
 
-Estas preguntas se aplican sobre el **estado** que le entreguemos a Jev, que a diferencia de los LLM (donde son texto o mensajes de chat), aquí puede ser un sólo mensaje, un objeto con varios atributos, o un _array_ de valores. Es decir que puede aplicarse a elementos simples, complejos, o múltiples elementos al mismo tiempo.
+Las preguntas de **elección** siempre entregan una sola categoría. Si necesitas que una observación pueda pertenecer a varias categorías a la vez, conviene hacer varias preguntas _noul_, una por cada categoría.
 
-### Respuestas tipadas
+En el ejemplo del **puntaje**, la primera opción (_Muy negativa) corresponde a 0 y la última (_Muy positiva) a 2, así que un puntaje de `1.4` indica una opinión que se inclina hacia lo positivo.
+
+{{< detalles "Sobre el _input_ o _estado_ en Jev" >}}
+
+Estas preguntas se aplican sobre el **estado** que le entreguemos a Jev, que puede ser un texto, un objeto con varios atributos (por ejemplo, las columnas de una fila de datos), o un _array_ de textos (por ejemplo, los mensajes de una conversación). Un _array_ se evalúa como un solo estado: las preguntas se responden considerando todo su contenido en conjunto, y no cada elemento por separado. Para evaluar varios elementos por separado hay que hacer una consulta por cada uno, que es lo que haremos más adelante con `jev_map()`.
+
+También hay que considerar que todas las preguntas de una consulta se responden en paralelo, así que si una pregunta depende de la respuesta de otra, hay que hacerlas en consultas separadas.
+
+{{< /detalles >}}
+
+### Respuestas _tipadas_
 
 {{< icono-lateral "clipboard-check" >}}
 
-Jev **siempre** responde valores del tipo solicitado, ya sean probabilidades o categorías, con puntajes de confianza, si corresponden. Esto hace que su output sea apropiado para software, y excelente para análisis de datos. Nunca más tendrás que escirbir prompts para que la IA responda exactamente lo que quieres!
+Jev siempre responde valores del tipo solicitado, ya sean probabilidades, categorías o puntajes, acompañados de su confianza. Esto hace que su _output_ sea más apropiado para software que para humanos, y que sea excelente para análisis de datos, porque **las respuestas son estables**. Puedes pedirle 10.000 inferencias y el 100% de las respuestas serán del tipo que especificaste. Ya no necesitas escribir _prompts_ eternos para obligar a la IA a responder en el formato que quieres!
 
 ### Confianza
 
 {{< icono-lateral "user-check" >}}
 
-Una diferencia clave co otras IAs es que Jev siempre indica su puntaje de **confianza**, que expresa qué tan seguro está el modelo de su respuesta. Esto significa que la IA transparenta la incertidumbre, y por lo tanto permite **tomar mejores decisiones sobre sus respuestas** para evitar _alucinaciones_ por diseño. Es decir, podrías filtrar respuestas de baja confianza, cuando un modelo de lenguaje tradicional te habría chamullado.
+Una diferencia clave con otras IA es que Jev siempre indica su puntaje de **confianza**, que expresa qué tan seguro está el modelo de su respuesta. Esto transparenta la incertidumbre del modelo, y permite tomar mejores decisiones sobre sus respuestas: por ejemplo, podrías filtrar o revisar manualmente las respuestas de baja confianza, en casos en que un modelo de lenguaje tradicional te habría chamullado con total seguridad 😂
+
+{{< detalles "Sobre al _confianza_ en Jev" >}}
+
+La confianza se calcula a partir de las mismas probabilidades que entrega el modelo. Jev solamente produce la distribución de probabilidades entre las opciones de cada pregunta, y luego la API calcula, con fórmulas fijas, la respuesta elegida, el puntaje y la **confianza**. En las preguntas _noul_ y de elección, la confianza mide qué tan concentrada está la probabilidad en la opción más probable: vale 0 cuando todas las opciones son igual de probables (por ejemplo, 50% y 50% en una pregunta de verdadero o falso), y 1 cuando toda la probabilidad se concentra en una sola opción. En las preguntas de puntaje se calcula de otra forma, considerando qué tan dispersas están las probabilidades a lo largo de la escala en torno a la opción más probable: si las probabilidades se reparten entre extremos opuestos de la escala, la confianza baja.
+
+Por lo mismo, una confianza alta indica que el modelo está seguro, pero no garantiza que acierte. Ambas cosas coinciden sólo si el modelo está bien **calibrado**, es decir, si sus probabilidades corresponden a la frecuencia real con la que acierta (que de todas las respuestas con 80% de probabilidad, aproximadamente el 80% sean correctas). 
+
+{{< icono "triangle-exclamation" >}} TypeSafe aún no ha publicado detalles técnicos para verificar la calibración del modelo.
+
+{{< /detalles >}}
 
 ## Usando Jev sobre conjuntos de datos en R 
 
-En R podemos usar Jev facilmente gracias al [paquete `JevR`](https://github.com/mountainmath/jevr), desarrollado por [Jens von Bergmann](https://mountainmath.ca/mountain_math/about).
+En R podemos usar Jev fácilmente gracias al [paquete `{JevR}`](https://github.com/mountainmath/jevr), desarrollado por [Jens von Bergmann](https://mountainmath.ca/mountain_math/about).
 
 Para instalarlo, ejecuta: 
 
@@ -137,7 +162,7 @@ TYPESAFE_API_KEY=apikey_71871837648237_64827364823642734
 
 {{< info "Recuerda reiniciar R para que se lea tu archivo de entorno, o ejecutar `readRenviron()` para actualizar los valores." >}}
 
-### Prueba de Jev en R
+### Probando Jev en R
 
 ```{r}
 #| echo: false
@@ -145,7 +170,9 @@ TYPESAFE_API_KEY=apikey_71871837648237_64827364823642734
 library(JevR)
 ```
 
-Hagamos una primera prueba completa con Jev, y luego veremos paso a paso cómo se usa:
+Hagamos una primera prueba completa con Jev, y luego veremos paso a paso cómo se usa. 
+
+Como estamos en mi blog, le vamos a preguntar a la IA sobre mapaches:
 
 ```{r}
 #| cache: true
@@ -169,13 +196,19 @@ respuesta <- jev(
   state = contenido,
   questions = preguntas
 )
+```
 
+Como vemos, la función `jev()` requiere de un _estado_ (el contenido que se quiere evaluar) y de _preguntas_ dispuestas dentro de una `list()`.
+
+```{r}
 respuesta
 ```
 
-Como vemos, la función `jev()` requiere de un _estado_ (el contenido que se quiere evaluar) y de _preguntas_ dispuestas dentro de una lista. Lamentablemente, Jev no cree que los mapaches sean muy bonitos 😠
+Lamentablemente, Jev no cree[^1] que los mapaches sean muy bonitos 😠
 
-Luego podemos consultar las **probabilidades** de las respuestas:
+[^1]: **Nunca olvidar** que las inteligencias artificiales pueden cometer errores!
+
+Podemos consultar las **probabilidades** de las respuestas:
 
 ```{r}
 jev_probabilities(respuesta, 3)
@@ -187,6 +220,8 @@ Y podemos ordenar las respuestas como una tabla:
 jev_tidy(respuesta)
 ```
 
+
+{{< relacionada "/blog/inteligencia_artificial_mall/" >}}
 
 ### Clasificación de datos con Jev en R
 
@@ -208,8 +243,6 @@ datos <- tibble(
     "Culebra"
   )
 )
-
-datos
 ```
 
 Luego tenemos que crear las **preguntas** para Jev, que como son _tipadas_, se especifican por medio de las funciones `jev_noul()`, `jev_choice()` o `jev_score()`:
@@ -233,13 +266,14 @@ preguntas <- list(
   )
 )
 ```
-Si ejecutamos el objeto `preguntas`, vemos que es simplemente una lista con las preguntas redactadas en JSON ser entregadas al modelo:
+
+Si ejecutamos el objeto `preguntas`, vemos `{JevR}` creó una lista con las preguntas redactadas en JSON para ser entregadas a la API del modelo:
 
 ```{r}
 preguntas
 ```
 
-Luego aplicamos las preguntas a toda la tabla de datos con `jev_map()`:
+Luego aplicamos las preguntas a toda la tabla de datos con `jev_map()` para que el modelo las evalúe y responda:
 
 ```{r jev}
 #| cache: true
@@ -271,12 +305,14 @@ resultados |>
 
 A partir de los animales, obtenemos todas las columnas con las respuestas de la IA, incluyendo el valor de la **confianza** del modelo en cada respuesta.
 
-Por ejemplo, podemos ver en la columna `domestico` que la **veracidad** (_noul_) de la pregunta por si son animales domésticos está cercana a `1` en gallinas 🐓, perros 🐕 y gatos 🐈, pero no a cocodrilos 🐊 ni culebras 🐍, que están casi en `0`. 
+{{< relacionada "/blog/datos_estructurados_llm/" >}}
 
-La pregunta de **elección** sobre `tipo` de animal clasifica con 100% de confianza en todos los animales, confirmando que son respuestas confiables.
+Por ejemplo, podemos ver en la columna `domestico` que la **probabilidad** de que sean animales domésticos (pregunta _noul_) está cercana a `1` en gallinas 🐓, perros 🐕 y gatos 🐈, pero no en cocodrilos 🐊 ni culebras 🐍, que están casi en `0`. 
 
-La pregunta de **puntaje** por la _amistad_ de cada animal, un criterio más subjetivo, indica que gatos y perros son muy amistosos, y que los cocodrilos no lo son en absoluto, pero con mapaches 🦝 y ratas 🐀 pasa algo interesante: indica que son poco amigables, pero que tiene poca confianza en su respuesta (0.60 y 0.24, respectivamente), quizás porque estos animales dependen mucho de su contexto (pueden ser mapaches rabiosos versus domesticados y de ciudad, o ratas de plaga versus ratitas de mascota). 
+La pregunta de **elección** sobre el `tipo` de animal tiene confianza 1 en todos los animales, lo que significa que el modelo concentró toda la probabilidad en una sola categoría. Esto indica que el modelo está seguro de sus clasificaciones, aunque no garantiza que acierte, por lo que siempre conviene revisar una muestra de los resultados.
 
-{{< cuadro "Recomiendo usar Jev para tareas de clasificación de datos, así como para crear nuevas variables a partir de la información, principalmente porque es más preciso y confiable que un LLM, pero también porque es mucho más barato que la IA generativa!" >}}
+La pregunta de **puntaje** por la _amistad_ de cada animal, un criterio más subjetivo, tiene sólo dos opciones, así que el puntaje va entre 0 (_Peligroso_) y 1 (_Amigable_). Los resultados indican que gatos y perros son muy amistosos, y que los cocodrilos no lo son en absoluto, pero con mapaches 🦝 y ratas 🐀 pasa algo interesante: indica que son poco amigables, pero con poca confianza en su respuesta (0.60 y 0.24, respectivamente). En un puntaje, una confianza baja significa que las probabilidades están repartidas entre ambos extremos de la escala, lo que tiene sentido porque estos animales dependen mucho de su contexto (pueden ser mapaches rabiosos versus domesticados y de ciudad, o ratas de plaga versus ratitas de mascota). 
+
+{{< cuadro "Recomiendo usar Jev para tareas de clasificación de datos, así como para crear nuevas variables a partir de la información, principalmente porque sus respuestas son estables y vienen acompañadas de una medida de incertidumbre, ¡pero también porque, según TypeSafe, es mucho más rápido y barato que la IA generativa!" >}}
 
 {{< etiqueta "inteligencia artificial" >}}
