@@ -16,7 +16,7 @@ format:
 execute:
   message: false
   warning: false
-excerpt: Los modelos de IA no generativa, o modelos discriminativos, responden con probabilidades en vez de texto. Jev recibe preguntas en lenguaje natural y clasifica información sin necesidad de entrenarlo con tus datos, entregando además el nivel de confianza de cada respuesta. Esto lo hace más estable y útil para tareas de automatización y procesamiento de datos. En esta publicación veremos cómo usar esta IA en R para crear nuevas variables sobre nuestros datos a partir de inteligencia artificial.
+excerpt: "Hace pocos meses se lanzó Jev, un modelo de IA no generativa cuya función es discriminativa y clasificatoria: responde con probabilidades en vez de con lenguaje. Esto lo vuelve increíblemente útil (y rápido y económico!) para tareas de evaluación y clasificación de datos, por ejemplo para validar datos bajo distintos criterios, revisar casos según una rúbrica, clasificar textos o filas de datos, derivar revisiones humanas y más!"
 links:
   - icon: registered
     icon_pack: fas
@@ -86,6 +86,25 @@ Por ejemplo:
 
 
 {{< relacionada "/blog/ia_r/" >}}
+
+
+## Casos de uso de modelos discriminativos
+
+Sirven para tareas donde necesitamos aplicar el mismo criterio a muchas observaciones, y obtener respuestas estables que podamos usar directamente como datos. 
+
+Algunos casos de uso:
+
+- {{< icono "layer-group" >}} **Clasificar observaciones** en categorías, para procesar miles de filas de una tabla usando IA y crear nuevas variables a partir de la información existente.
+- {{< icono "file-circle-check" >}} **Validar textos** bajo distintos criterios, por ejemplo, revisar si miles de descripciones cumplen con ciertos requisitos de contenido o formato.
+- {{< icono "list-check" >}} **Evaluar casos bajo una rúbrica**, transformando cada criterio de la rúbrica en una pregunta _noul_ o de puntaje, para evaluar cientos de miles de casos de forma consistente.
+- {{< icono "comments" >}} **Codificar respuestas abiertas** de encuestas, asignando cada respuesta a una categoría temática o a varias, usando una pregunta _noul_ por cada categoría.
+- {{< icono "face-smile" >}} **Análisis de sentimiento**, ubicando opiniones, comentarios o reclamos dentro de una escala que va de muy negativo a muy positivo.
+- {{< icono "broom" >}} **Revisar la calidad de los datos**, confirmando si los valores de una columna son los que deberían (nombres, direcciones, etc.).
+- {{< icono "newspaper" >}} **Clasificar noticias, documentos o proyectos** según su temática o sector, por ejemplo, clasificar proyectos de inversión pública según si son de salud, educación, etc.
+- {{< icono "shield-halved" >}} **Moderar contenido**, detectando comentarios ofensivos, _spam_ o mensajes que requieren atención urgente.
+- {{< icono "robot" >}} **Revisar respuestas de otras IA**, usando a Jev para evaluar si una respuesta generada por un LLM contiene información inventada, se sale del tema o cumple con lo solicitado.
+- {{< icono "user-check" >}} **Priorizar revisiones humanas**, usando la confianza de cada respuesta para que las personas sólo revisen manualmente los casos donde el modelo tiene dudas, en vez de revisar todo.
+
 
 ## Características de Jev
 
@@ -311,8 +330,8 @@ Por ejemplo, podemos ver en la columna `domestico` que la **probabilidad** de qu
 
 La pregunta de **elección** sobre el `tipo` de animal tiene confianza 1 en todos los animales, lo que significa que el modelo concentró toda la probabilidad en una sola categoría. Esto indica que el modelo está seguro de sus clasificaciones, aunque no garantiza que acierte, por lo que siempre conviene revisar una muestra de los resultados.
 
-La pregunta de **puntaje** por la _amistad_ de cada animal, un criterio más subjetivo, tiene sólo dos opciones, así que el puntaje va entre 0 (_Peligroso_) y 1 (_Amigable_). Los resultados indican que gatos y perros son muy amistosos, y que los cocodrilos no lo son en absoluto, pero con mapaches 🦝 y ratas 🐀 pasa algo interesante: indica que son poco amigables, pero con poca confianza en su respuesta (0.60 y 0.24, respectivamente). En un puntaje, una confianza baja significa que las probabilidades están repartidas entre ambos extremos de la escala, lo que tiene sentido porque estos animales dependen mucho de su contexto (pueden ser mapaches rabiosos versus domesticados y de ciudad, o ratas de plaga versus ratitas de mascota). 
+La pregunta de **puntaje** por la _amistad_ de cada animal, un criterio más subjetivo, tiene sólo dos opciones, así que el puntaje va entre 0 (_Peligroso_) y 1 (_Amigable_). Los resultados indican que gatos y perros son muy amistosos, y que los cocodrilos 🐊 no lo son en absoluto ☹️, pero con mapaches 🦝 y ratas 🐀 pasa algo interesante: indica que son poco amigables, pero con poca confianza en su respuesta (0.60 y 0.24, respectivamente). En un puntaje, una **confianza baja** significa que las probabilidades están repartidas entre ambos extremos de la escala, lo que tiene sentido porque estos animales dependen mucho de su contexto (pueden ser mapaches rabiosos versus domesticados y de ciudad, o ratas de plaga versus ratitas de mascota). 
 
-{{< cuadro "Recomiendo usar Jev para tareas de clasificación de datos, así como para crear nuevas variables a partir de la información, principalmente porque sus respuestas son estables y vienen acompañadas de una medida de incertidumbre, ¡pero también porque, según TypeSafe, es mucho más rápido y barato que la IA generativa!" >}}
+{{< cuadro "Recomiendo usar Jev para tareas de clasificación de datos, así como para crear nuevas variables a partir de la información, principalmente porque sus respuestas son estables y vienen acompañadas de una medida de incertidumbre, pero también porque es mucho más económico y rápido que los LLM en estas tareas!" >}}
 
 {{< etiqueta "inteligencia artificial" >}}
