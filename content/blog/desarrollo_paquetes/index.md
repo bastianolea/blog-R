@@ -156,9 +156,6 @@ También necesitaremos [tener configurado y funcionando Git en nuestra sesión d
 usethis::git_sitrep()
 ```
 
-{{< relacionada "/blog/tutorial_github/" >}}
-
-
 
 ## Creación de un paquete de R
 
@@ -214,7 +211,7 @@ Más adelante, cuando [agreguemos dependencias](#dependencias), este archivo se 
 
 #### Archivo _léeme_
 
-Todo paquete debe tener un **README**, que es la presentación del paquete: explica para qué sirve, cómo instalarlo y muestra algunos ejemplos de uso. 
+Todo paquete debe tener un _README_, que es la presentación del paquete: explica para qué sirve, cómo instalarlo y muestra algunos ejemplos de uso. 
 
 ```r
 usethis::use_readme_rmd()
@@ -224,7 +221,22 @@ usethis::use_readme_rmd()
 
 Este archivo es lo primero que se ve al entrar al repositorio del paquete en GitHub, y también será la página de inicio del [sitio de documentación del paquete](#sitio-web). 
 
-Esta función crea un archivo `README.Rmd`, que es un documento R Markdown (también podría ser Quarto `.qmd`) donde podemos escribir texto e  incluir código de R que se ejecuta, para mostrar ejemplos reales del funcionamiento del paquete. Al _renderizar_ este documento se genera el `README.md`, que es el archivo que se muestra.
+El archivo `README.Rmd` es un documento R Markdown donde podemos escribir texto y código de R que se ejecuta para mostrar ejemplos reales del funcionamiento del paquete. Al _renderizar_ este documento se genera el `README.md`, que es el archivo que se muestra.
+
+{{< aviso "Es demasiado importante que tengas un buen _readme!_ Tiene que explicar para qué sirve, cómo se instala y cómo se usa!" >}}
+
+Si quieres que el _readme_ esté en [Quarto](/blog/quarto_reportes/), crea un archivo `README.qmd` y agrégale ésto al _yaml_:
+
+```yaml
+---
+format:
+  gfm:
+    output-file: README.md
+    preserve-yaml: false
+---
+```
+
+{{< relacionada "/blog/quarto_reportes/" >}}
 
 #### Licencia
 
@@ -277,6 +289,8 @@ usethis::use_github()
 Esta función crea el repositorio en tu cuenta de GitHub, sube el código, y agrega los enlaces al repositorio en los campos `URL` y `BugReports` del archivo `DESCRIPTION`. Desde ahí en adelante podrías ir haciendo `git push` para que los _commits_ que hayas hecho queden disponibles online.
 
 {{< info "Publicar tu paquete en Git es clave para que otras personas [puedan instalarlo después](#instalación-desde-internet)!" >}}
+
+{{< relacionada "/blog/tutorial_github/" >}}
 
 ## Instalación del paquete
 

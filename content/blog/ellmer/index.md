@@ -1,8 +1,9 @@
 ---
-title: Interactúa con modelos de lenguaje (LLM) y chatea con IAs directamente desde R
-subtitle: Configura tu IA en R para integrarla en tu análisis de datos
+title: Chatea con IAs directamente desde R con `{ellmer}`
+subtitle: Integra inteligencia artificial en tu análisis de datos de manera programática
 author: Bastián Olea Herrera
 date: '2026-02-26'
+modified: "2026-12-03"
 slug: []
 categories: 
   - Tutoriales
@@ -23,7 +24,22 @@ excerpt: "La IA es útil para distintos aspectos del análisis de datos, como in
 ---
 
 
-Chatear con modelos de lenguaje (LLM) o _IAs_ —como se les llama coloquialmente— puede tener muchos usos para el análisis de datos. Si bien siempre se puede usar IA desde las páginas/apps de los proveedores más populares, cuando analizamos datos es mejor **usar IA directamente desde R**. Así podemos **entregar datos** a la IA, aprovechar las capacidades de la IA para hacer funciones y desbloquear análisis complejos, **integrar IA** en nuestro procesamiento de datos, **mantener el control** de cómo y dónde se usa la IA en nuestro análisis, usar IA de manera **reproducible**, y usar directamente los resultados de la IA en nuestros flujos de trabajo.
+Chatear con modelos de lenguaje (LLM) o _IAs_ —como se les llama coloquialmente— puede tener muchos usos para el análisis de datos. 
+
+Si bien siempre se puede _chatear_ con la IA desde las páginas/apps de los proveedores, al analizar datos es mejor **usar IA directamente en el código**. Algunas ventajas:
+
+- {{< icono "table" >}} **Entregar datos** a la IA directamente desde R, sin copiar y pegar tablas ni subir archivos a mano.
+- {{< icono "layer-group" >}} **[Aplicar IA a tablas de datos](/blog/inteligencia_artificial_mall/)**, procesando miles de filas para clasificar, resumir o extraer información en nuevas columnas.
+- {{< icono "puzzle-piece" >}} **Integrar IA** en nuestro procesamiento de datos, como un paso más dentro de una secuencia de transformaciones.
+- {{< icono "sliders" >}} **Mantener el control** de cómo y dónde se usa la IA: el modelo, las instrucciones y los parámetros quedan definidos por nosotrxs.
+- {{< icono "rotate" >}} Usar IA de manera **reproducible**, ya que las instrucciones quedan escritas en el código y se pueden repetir, revisar y compartir.
+- {{< icono "file-export" >}} **Usar los resultados** de la IA directamente como datos, ya sea en tablas, gráficos o informes, sin tener que reescribirlos.
+- {{< icono "list-check" >}} **Obtener [datos estructurados](/blog/datos_estructurados_llm/)**, como números, categorías o tablas, en vez de texto libre que hay que interpretar.
+- {{< icono "wand-magic-sparkles" >}} **Crear funciones que integren IA**, para repetir una misma tarea muchas veces con distintos datos.
+- {{< icono "wrench" >}} **[Darle herramientas a la IA](/blog/herramientas_llm/)**, para que pueda consultar datos o ejecutar código de R mientras responde.
+- {{< icono "robot" >}} **Automatizar tareas** que se repiten, como informes o revisiones periódicas, sin necesidad de abrir un chat.
+- {{< icono "server" >}} **Usar modelos locales**, para trabajar con datos sensibles sin enviarlos a un proveedor externo.
+- {{< icono "window-restore" >}} **Construir aplicaciones** con IA, como [chats o asistentes](/blog/shinychat/) dentro de una app Shiny.
 
 Veamos cómo se puede interactuar con LLMs directamente desde R!
 
