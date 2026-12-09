@@ -2,7 +2,6 @@
 title: Visualizando texto como nubes de palabras en R
 author: Bastián Olea Herrera
 date: '2025-07-05'
-draft: false
 format:
   hugo-md:
     output-file: "index"
@@ -14,21 +13,22 @@ tags:
   - gráficos
   - ggplot2
   - análisis de texto
+excerpt: "Con las nubes de palabras seleccionamos un subconjunto de las palabras del texto que queremos analizar y las distribuimos en un gráfico, donde las palabras que aparecen más frecuentemente aparecen más grandes, y usualmente al centro. Sirven para ver rápidamente los conceptos clave de un documento o un corpus de documentos."
 ---
 
 Una de las formas más intuitivas de visualizar datos de texto son las nubes de palabras. En las nubes de palabras seleccionamos un subconjunto de las palabras del texto que queremos analizar y las distribuimos en un gráfico, donde las palabras que aparecen más frecuentemente aparecen más grandes, y usualmente al centro. Sirven para ver rápidamente los conceptos clave de un documento o un corpus de documentos.
 
 En este post veremos dos formas de crear nubes de palabras con R: con `{wordcloud2}` y con `{ggplot2}`. Para empezar, necesitamos una base de datos que tenga información de texto; por ejemplo, una base donde cada fila contenga una respuesta abierta de una encuesta, una reseña de un producto, un párrafo de un texto, un capítulo de un libro, o un libro completo.
 
-Con el siguiente código descargaremos una base de datos con 10.000 documentos de texto, en este caso se trata de noticias de la prensa chilena. Los datos son obtenidos de [este repositorio de obtención automatizada de textos de noticias de prensa escrita chilena.](https://github.com/bastianolea/prensa_chile)
+## Datos de texto: noticias de Chile
+
+Con el siguiente código descargaremos una base de datos con **10.000 documentos de texto**, en este caso se trata de noticias de la prensa chilena.
+
+Los datos son obtenidos de [este repositorio de obtención automatizada de textos de noticias de prensa escrita chilena.](https://github.com/bastianolea/prensa_chile)
 
 ``` r
 library(dplyr)
-```
 
-    ## Warning: package 'dplyr' was built under R version 4.4.3
-
-``` r
 # dirección web donde se encuentran los datos
 url_datos <- "https://raw.githubusercontent.com/bastianolea/prensa_chile/refs/heads/main/prensa_datos_muestra.csv"
 
@@ -169,7 +169,7 @@ palabras_conteo |>
 Si no tienes el paquete instalado, puedes instalarlo con el siguiente código:
 
 ``` r
-devtools::install_github("lchiffon/wordcloud2")
+pak::pak("lchiffon/wordcloud2")
 ```
 
 Para crear una nube de palabras con `{wordcloud2}` solo necesitas que la primera columna del dataframe contenga las palabras, y la segunda contenga el conteo de frecuencia de las palabras:
@@ -184,7 +184,7 @@ palabras_conteo |>
              color = "#543A74")
 ```
 
-<iframe src="/nube_1.html" width="100%" height="500px" style="border:none;"></iframe>
+<iframe src="nube_1.html" width="100%" height="500px" style="border:none;"></iframe>
 
 Usamos algunas de las opciones de personalización de `wordcloud2()` para obtener el resultado que necesitamos. Personalmente no me gusta mucho que las palabras aparezcan tan en ángulo, y prefiero que las palabras sean menos grandes para que se vea una mayor cantidad.
 
@@ -200,8 +200,7 @@ palabras_conteo |>
              minSize = 11) # tamaño mínimo de las letras
 ```
 
-<iframe src="/nube_2.html" width="100%" height="500px" style="border:none;"></iframe>
-</iframe>
+<iframe src="nube_2.html" width="100%" height="500px" style="border:none;"></iframe>
 
 ------------------------------------------------------------------------
 
@@ -212,7 +211,8 @@ Otra forma de hacer nubes de palabras es agregando una geometría personalizada 
 Instalar el paquete:
 
 ``` r
-devtools::install_github("lepennec/ggwordcloud")
+install.packages("ggwordcloud")
+# pak::pak("lepennec/ggwordcloud")
 ```
 
 Configuramos un tema general para los gráficos, para que se vean bonitos aquí 🥰
@@ -245,7 +245,7 @@ palabras_conteo |>
     ## Some words could not fit on page. They have been placed at their original
     ## positions.
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-12-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672" />
 El beneficio de usar esta estrategia es que te entrega toda la flexibilidad de visualizar datos con `{ggplot2}`. Por ejemplo, podemos agregar un mapeo de la transparencia y el color para crear una nube donde las palabras menos frecuentes sean más transparentes y donde ciertas palabras claves tengan un color distinto:
 
 ``` r
@@ -267,7 +267,7 @@ palabras_conteo |>
   scale_alpha_continuous(range = c(0.4, 1))
 ```
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-13-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-13-1.png" alt="" width="672" />
 También podemos crear una variable que destaques ciertas palabras específicas dentro de la nube:
 
 ``` r
@@ -296,14 +296,16 @@ palabras_conteo |>
     ## Warning in wordcloud_boxes(data_points = points_valid_first, boxes = boxes, :
     ## Some words could not fit on page. They have been removed.
 
-<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-14-1.png" width="672" />
+<img src="{{< blogdown/postref >}}index_files/figure-html/unnamed-chunk-14-1.png" alt="" width="672" />
 
 Con esta aproximación podemos crear visualizaciones más personalizadas y complejas a partir de datos de texto, sobre todo si tenemos variables adicionales que nos digan más información sobre las palabras que queremos graficar, cómo puede ser alguna otro criterio de prevalencia de palabras en los documentos, alguna clasificación de las palabras en tópicos o temas, una agrupación de los documentos de donde provienen las palabras, etc.
-
-------------------------------------------------------------------------
 
 {{< cursos >}}
 
 {{< cafecito >}}
+
+{{< etiqueta “visualización de datos” >}}
+
+{{< etiqueta “análisis de texto” >}}
 
 [^1]: La limpieza del texto es un paso clave en este tipo de análisis, que para simplificar esta guía, omitiremos. Es muy importante procesar los textos para poder eliminar palabras vacías, palabras mal escritas, remover símbolos, remover palabras irrelevantes, e incluso lematizar palabras para agrupar diferentes conjugaciones de una misma palabra en una sola.

@@ -16,7 +16,6 @@ freeze: true
 tags:
   - visualización de datos
   - ggplot2
-  - básico
 execute:
   message: false
   warning: false
