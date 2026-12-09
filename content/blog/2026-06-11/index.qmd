@@ -17,8 +17,6 @@ links:
     icon_pack: fas
     name: pdftools
     url: https://docs.ropensci.org/pdftools/
-execute: 
-  eval: false
 ---
 
 
@@ -28,33 +26,153 @@ https://bastimapache.cl/posts/2019/2019-01-29-elementos-teoricos-y-conceptuales-
 
 
 ```{r}
+#| eval: false
 url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
 
 download.file(url, "documento.pdf")
 ```
 
-```{r}
+```r
 install.packages("pdftools")
+```
 
+```{r}
 library(pdftools)
 ```
 
 ```{r}
-texto <- pdf_text("documento.pdf")
+#| eval: false
+#| echo: false
+setwd("content/blog/2026-06-11")
+```
+
+
+```{r}
+textos <- pdf_text("documento.pdf")
 
 toc <- pdf_toc("documento.pdf")
 ```
 
 Un elemento por página
 ```{r}
-length(texto)
+length(textos)
+```
+
+Ver una de las páginas
+```{r}
+textos[7]
 ```
 
 ```{r}
-texto <- paste(texto, collapse = " ")
+texto <- paste(textos, collapse = " ")
 ```
 
 ```{r}
 texto
 ```
+
+```{r}
+nchar(texto)
+```
+
+```{r}
+#| message: false
+library(dplyr)
+
+n_paginas <- length(textos)
+
+tesis <- tibble(pagina = 1:n_paginas)
+
+tesis
+```
+
+```{r}
+tesis <- tesis |> 
+  mutate(cuerpo = textos[pagina])
+```
+
+```{r}
+library(stringr)
+
+tesis <- tesis |> 
+  mutate(cuerpo = str_trim(cuerpo))
+
+tesis
+```
+
+Empieza en la página 5
+
+```{r}
+library(tidytext)
+library(stopwords)
+
+palabras <- tesis |> 
+  filter(pagina >= 5) |> 
+  # tokenizar columna que contiene los documentos
+  unnest_tokens(input = cuerpo,
+                output = palabra, 
+                token = "words",
+                # limpieza mínima de texto
+                to_lower = TRUE,
+                strip_punct = TRUE,
+                strip_numeric = TRUE)
+
+palabras
+```
+
+```{r}
+palabras <- palabras |> 
+  # eliminar stopwords o palabras vacías
+  filter(!palabra %in% stopwords("spanish")) |> 
+  filter(!palabra %in% stopwords("english")) |> 
+  filter(nchar(palabra) > 3)
+
+palabras
+```
+
+```{r}
+palabras |> 
+  count(palabra) |> 
+  arrange(desc(n))
+```
+
+cuerpo/cuerpos
+social/sociales
+
+```{r}
+library(textstem)
+# install.koRpus.lang("es")
+
+palabras |> 
+  head(10) |> 
+  mutate(raiz = textstem::lemmatize_words(palabra))
+```
+
+```{r lematizar-spacyr}
+#| eval: false
+library(spacyr)
+
+# solo la primera vez:
+# spacy_install()
+# spacy_download_langmodel("es_dep_news_trf")
+spacy_initialize(model = "es_dep_news_trf")
+
+# cada palabra se analiza como un documento independiente
+lemas_spacyr <- spacy_parse(
+  palabras$palabra,
+  lemma = TRUE,
+  pos = TRUE,
+  entity = FALSE
+)
+
+spacy_finalize()
+
+palabras_lematizadas <- palabras |> 
+  mutate(lema = lemas_spacyr$lemma,
+         tipo = lemas_spacyr$pos)
+
+palabras_lematizadas |> 
+  slice_sample(n = 10)
+```
+
 

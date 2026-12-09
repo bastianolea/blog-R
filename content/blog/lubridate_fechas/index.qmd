@@ -1,5 +1,5 @@
 ---
-title: Operaciones con fechas en R usando `{lubridate}`
+title: Operaciones con fechas en R usando `lubridate`
 author: Bastián Olea Herrera
 date: '2026-09-01'
 slug: []
@@ -55,6 +55,8 @@ días
 
 al momento de escribir esta publicación, faltan `{r} días` días para el dieciocho de septiembre
 
+{{< relacionada "/blog/2026-09-01/" >}}
+
 
 ```{r}
 now() + hours(6)
@@ -92,3 +94,4 @@ Un 5 va a ser viernes
 
 
 {{< etiqueta "fechas" >}}
+
