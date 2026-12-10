@@ -27,7 +27,6 @@ links:
 
 
 
-
 <a href="https://bastianolea.github.io/lematizador/"><img src="hex-featured.png" align="right" height="180" alt="lematizador website" /></a>
 
 Un lematizador sencillo para el español en R: la función `lematizar()` convierte una o varias palabras (por ejemplo, *fueron*) en su _lema_ (*ser*).

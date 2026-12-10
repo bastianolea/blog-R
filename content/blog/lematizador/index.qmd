@@ -25,11 +25,10 @@ links:
     url: https://bastianolea.github.io/lematizador/
 ---
 
-```{r}
+```{r setup}
 #| echo: false
 library(lematizador)
 ```
-
 
 <a href="https://bastianolea.github.io/lematizador/"><img src="hex-featured.png" align="right" height="180" alt="lematizador website" /></a>
 
