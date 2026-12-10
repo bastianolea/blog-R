@@ -1,0 +1,220 @@
+---
+title: Analizar texto desde archivos PDF con R
+subtitle: Ejemplo de análisis de texto básico con una tesis de sociología
+author: Bastián Olea Herrera
+date: '2026-12-10'
+slug: []
+draft: false
+categories: []
+tags:
+  - texto
+  - análisis de texto
+  - ciencias sociales
+  - gráficos
+format:
+  hugo-md:
+    output-file: index
+    output-ext: md
+excerpt: "En esta publicación veremos cómo cargar documentos PDF con R para poder obtener todo su texto y realizar distintos tipos de análisis sobre ellos, como conteo de frecuencia de conceptos, entre otros."
+links:
+  - icon: registered
+    icon_pack: fas
+    name: pdftools
+    url: https://docs.ropensci.org/pdftools/
+  - icon: registered
+    icon_pack: fas
+    name: lematizador
+    url: https://bastianolea.github.io/lematizador/
+---
+
+Para analizar contenido de texto, usualmente necesitamos leer archivos PDF. En R esto se puede hacer con varios paquetes, entre ellos [`tabulapdf`](https://docs.ropensci.org/tabulapdf/) y [`pdftools`](https://docs.ropensci.org/pdftools/). En este tutorial leeremos un documento real con `pdftools` y procesaremos su texto con algunas técnicas de [análisis de texto con R](/tags/análisis-de-texto/).
+
+Como ejemplo, usaremos un documento de ~100 páginas: [mi tesis de Magíster en Sociología](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/), titulada **_Elementos teóricos y conceptuales en torno a la estigmatización social de las corporalidades gordas_**.
+
+{{< icono "circle-down" >}} Podemos **descargar** el documento directamente desde R:
+
+
+``` r
+url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
+
+# descargar archivo
+download.file(url, "documento.pdf")
+```
+
+Aparecerá `documento.pdf` en la carpeta de nuestro [proyecto de R](/blog/r_introduccion/proyectos/). Si no, puedes [descargar manualmente el archivo aquí.](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf)
+
+## Cargar un PDF con R
+
+Instalamos [`pdftools`](https://docs.ropensci.org/pdftools/) en nuestro equipo:
+
+```r
+install.packages("pdftools")
+```
+
+Luego cargamos el paquete:
+
+
+``` r
+library(pdftools)
+```
+
+
+
+Ahora la leemos un archivo PDF desde R con la función `pdf_text()`:
+
+
+``` r
+paginas <- pdf_text("documento.pdf")
+```
+
+Los documentos PDF se cargan a R como un [vector de texto](/blog/r_introduccion/r_basico/#vectores), donde cada elemento del vector es una **página del documento**. 
+
+Veamos cuántas páginas tiene el PDF:
+
+
+``` r
+length(paginas)
+```
+
+```
+## [1] 104
+```
+
+Podemos elegir una página seleccionando el elemento por su posición con corchetes. Por ejemplo, la página 8 de mi tesis:
+
+
+``` r
+paginas[8]
+```
+
+```
+## [1] "La estigmatización de las corporalidades gordas produce graves consecuencias simbólicas,\nsociales, y psicológicas para las personas marcadas por este estigma, al volverlas víctimas\nde actitudes, creencias y estereotipos negativos, que a su vez producen discriminación y\ndesigualdades interpersonales y económicas entre sus miembros (Crocker et al., 1989, p.\n609). Las corporalidades gordas son percibidas e interpretadas por la sociedad de manera\neminentemente negativa, como lo demuestran diversas reseñas de estudios empíricos (ver\nPuhl y Brownell, 2001, 2003; Puhl y Heuer, 2009; Rothblum, 1992). Ello deriva en la atri-\nbución de significados negativos a los sujetos gordos en función de sus cuerpos, mediante\nla asociación simbólica entre la gordura y las características imputadas. A partir de estas\natribuciones, se forman prejuicios que devienen en formas de discriminación laboral, de\ningresos, educacional, y en los servicios de salud (Carr y Friedman, 2005; Maranto y Ste-\nnoien, 2000; Paul y Townsend, 1995; Puhl y Brownell, 2001; Roehling et. al, 2007; Roth-\nblum et. al, 1990; Solovay, 2000). Esta discriminación adquiere características similares a\nlas del clasismo (Energici et al., 2017). La estigmatización da lugar a la experiencia de\ndesacreditación, atribuciones negativas, percepción de ilegitimidad, y devaluación de su\nidentidad social (Kurzban y Leary, 2001, p. 188). El estigma de la gordura y sus múltiples\nefectos degrada la calidad de vida de los individuos tanto física como psicológicamente\n(Kushner y Foster, 2000). La exposición frecuente a la estigmatización de la gordura se\nasocia a una imagen corporal pobre, baja autoestima, y otras aflicciones psicológicas (An-\nnis, Cash, y Hrabosky, 2004; Friedman et. al, 2002).\n\nEn consecuencia, las personas obesas son más propensas al aislamiento social (Cahnman,\n1968, p. 295; Haines et. al, 2008; Halpern et. al, 1999), y tienen mayores probabilidades de\nsufrir depresión, experimentar ideas suicidas y llevar a cabo intentos de suicidio (Carpenter\net. al, 2000; Sjöberg, Nilsson, y Leppert, 2005), particularmente cuando son víctimas de\nburlas basadas en su peso (Eisenberg et. al, 2003).\n\nTodas estas consecuencias de la construcción social negativa de las corporalidades gordas,\ncondensadas en el estigma que las gatilla, generan la necesidad de una investigación que\npretenda comprender los procesos subyacentes a la existencia de la estigmatización social\nde las corporalidades gordas.\n\n\n\n\n                                              !4\n"
+```
+
+Para que el texto anterior sea legible, [usamos el paquete `stringr`](/blog/stringr_texto/) para hacer saltos de líneas y borrar los cortes de palabras:
+
+
+``` r
+library(stringr)
+
+# paginas[73]
+# paginas[81]
+paginas[8] |> 
+  str_remove_all("-\n") |> 
+  str_wrap(64) |> 
+  str_trunc(1024) |> 
+  cat()
+```
+
+```
+## La estigmatización de las corporalidades gordas produce graves
+## consecuencias simbólicas, sociales, y psicológicas para las
+## personas marcadas por este estigma, al volverlas víctimas de
+## actitudes, creencias y estereotipos negativos, que a su vez
+## producen discriminación y desigualdades interpersonales y
+## económicas entre sus miembros (Crocker et al., 1989, p. 609).
+## Las corporalidades gordas son percibidas e interpretadas por la
+## sociedad de manera eminentemente negativa, como lo demuestran
+## diversas reseñas de estudios empíricos (ver Puhl y Brownell,
+## 2001, 2003; Puhl y Heuer, 2009; Rothblum, 1992). Ello deriva
+## en la atribución de significados negativos a los sujetos gordos
+## en función de sus cuerpos, mediante la asociación simbólica
+## entre la gordura y las características imputadas. A partir
+## de estas atribuciones, se forman prejuicios que devienen en
+## formas de discriminación laboral, de ingresos, educacional,
+## y en los servicios de salud (Carr y Friedman, 2005; Maranto y
+## Stenoien, 2000; Paul y Townsend, 1995; Puhl ...
+```
+
+{{< relacionada "/blog/stringr_texto/" >}}
+
+## Procesar documentos de texto con R
+
+Para analizar el texto, conviene organizar el documento por páginas dentro de un _dataframe_. Aprovechamos de excluir páginas que no nos interesen, en este caso índices y las páginas de bibliografía.
+
+
+``` r
+library(dplyr)
+library(stringr)
+
+# limpiar páginas
+documento <- tibble(cuerpo = paginas) |> # pasar vector a columna `cuerpo`
+  mutate(pagina = 1:n()) |> # crear numeración de páginas
+  filter(pagina >= 5  & pagina < 84) |> # filtrar páginas
+  # unir palabras cortadas con guiones
+  mutate(cuerpo = str_remove_all(cuerpo, "-\n")) |> 
+  # limpieza mínima
+  mutate(cuerpo = str_trim(cuerpo)) |> 
+  mutate(cuerpo = str_squish(cuerpo)) |> 
+  mutate(cuerpo = str_replace_all(cuerpo, "\n", " "))
+
+documento
+```
+
+```
+## # A tibble: 79 × 2
+##    cuerpo                                                                 pagina
+##    <chr>                                                                   <int>
+##  1 Somos las hipervisibles invisibles, la doble moral y tu hipocresía, l…      5
+##  2 alimenticios, y millonarios mercados construidos sobre la inseguridad…      6
+##  3 Estigma Por estigma nos referimos a la posesión de un determinado atr…      7
+##  4 La estigmatización de las corporalidades gordas produce graves consec…      8
+##  5 Pregunta y objetivos de la investigación El desarrollo de una investi…      9
+##  6 El objetivo general de la presente investigación es comprender los pr…     10
+##  7 (b) capítulos de libros de índole académica o directamente relacionad…     11
+##  8 Marco conceptual Esta sección desarrolla preliminarmente un marco con…     12
+##  9 Al conceptualizar el cuerpo gordo, nos enfrentamos a la dificultad de…     13
+## 10 Campos, 2011, citadas/os en Land, 2018, p. 78), añadiendo una cierta …     14
+## # ℹ 69 more rows
+```
+
+Ahora que tenemos un _dataframe_ con texto (separado en páginas), _tokenizaremos_ el texto en palabras con [`tidytext`](https://juliasilge.github.io/tidytext/), eliminando las _stopwords_ o palabras vacías con el paquete [`stopwords`](https://cran.r-project.org/web/packages/stopwords/readme/README.html):
+
+
+``` r
+library(tidytext)
+library(stopwords)
+
+# tokenizar a palabras
+palabras <- documento |> 
+  unnest_tokens(input = cuerpo,
+                output = palabra, 
+                token = "words") |> 
+  # filtrar stopwords
+  filter_out(palabra %in% stopwords("spanish")) |> 
+  filter(nchar(palabra) > 3)
+
+palabras
+```
+
+```
+## # A tibble: 15,346 × 2
+##    pagina palabra      
+##     <int> <chr>        
+##  1      5 hipervisibles
+##  2      5 invisibles   
+##  3      5 doble        
+##  4      5 moral        
+##  5      5 hipocresía   
+##  6      5 crítica      
+##  7      5 moral        
+##  8      5 estética     
+##  9      5 disfrazada   
+## 10      5 salud        
+## # ℹ 15,336 more rows
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

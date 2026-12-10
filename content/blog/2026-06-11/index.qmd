@@ -1,178 +1,285 @@
 ---
-title: Cargar texto desde archivos PDF en R
+title: Analizar texto desde archivos PDF con R
+subtitle: Ejemplo de análisis de texto básico con una tesis de sociología
 author: Bastián Olea Herrera
-date: '2026-06-11'
+date: '2026-12-10'
 slug: []
-draft: true
+draft: false
 categories: []
 tags:
   - texto
   - análisis de texto
+  - ciencias sociales
+  - gráficos
 format:
   hugo-md:
     output-file: index
     output-ext: md
+excerpt: "En esta publicación veremos cómo cargar documentos PDF con R para poder obtener todo su texto y realizar distintos tipos de análisis sobre ellos, como conteo de frecuencia de conceptos, entre otros."
 links:
   - icon: registered
     icon_pack: fas
     name: pdftools
     url: https://docs.ropensci.org/pdftools/
+  - icon: registered
+    icon_pack: fas
+    name: lematizador
+    url: https://bastianolea.github.io/lematizador/
 ---
 
+Para analizar contenido de texto, usualmente necesitamos leer archivos PDF. En R esto se puede hacer con varios paquetes, entre ellos [`tabulapdf`](https://docs.ropensci.org/tabulapdf/) y [`pdftools`](https://docs.ropensci.org/pdftools/). En este tutorial leeremos un documento real con `pdftools` y procesaremos su texto con algunas técnicas de [análisis de texto con R](/tags/análisis-de-texto/).
 
-https://bastimapache.cl/posts/2019/2019-01-29-elementos-teoricos-y-conceptuales-en-torno-a-la-estigmatizacion-social-de-las-corporalidades-gordas-un-analisis-desde-las-dimensiones-de-la-salud-y-la-apariencia/
+Como ejemplo, usaremos un documento de ~100 páginas: [mi tesis de Magíster en Sociología](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/), titulada **_Elementos teóricos y conceptuales en torno a la estigmatización social de las corporalidades gordas_**.
 
+{{< icono "circle-down" >}} Podemos **descargar** el documento directamente desde R:
 
-
-
-```{r}
+```{r descarga}
 #| eval: false
 url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
 
+# descargar archivo
 download.file(url, "documento.pdf")
 ```
+
+Aparecerá `documento.pdf` en la carpeta de nuestro [proyecto de R](/blog/r_introduccion/proyectos/). Si no, puedes [descargar manualmente el archivo aquí.](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf)
+
+## Cargar un PDF con R
+
+Instalamos [`pdftools`](https://docs.ropensci.org/pdftools/) en nuestro equipo:
 
 ```r
 install.packages("pdftools")
 ```
 
+Luego cargamos el paquete:
+
 ```{r}
+#| message: false
 library(pdftools)
 ```
 
-```{r}
+```{r ruta}
 #| eval: false
 #| echo: false
 setwd("content/blog/2026-06-11")
 ```
 
+Ahora la leemos un archivo PDF desde R con la función `pdf_text()`:
 
-```{r}
-textos <- pdf_text("documento.pdf")
-
-toc <- pdf_toc("documento.pdf")
-```
-
-Un elemento por página
-```{r}
-length(textos)
-```
-
-Ver una de las páginas
-```{r}
-textos[7]
-```
-
-```{r}
-texto <- paste(textos, collapse = " ")
-```
-
-```{r}
-texto
-```
-
-```{r}
-nchar(texto)
-```
-
-```{r}
+```{r cargar_pdf}
 #| message: false
-library(dplyr)
 
-n_paginas <- length(textos)
-
-tesis <- tibble(pagina = 1:n_paginas)
-
-tesis
+paginas <- pdf_text("documento.pdf")
 ```
+
+Los documentos PDF se cargan a R como un [vector de texto](/blog/r_introduccion/r_basico/#vectores), donde cada elemento del vector es una **página del documento**. 
+
+Veamos cuántas páginas tiene el PDF:
 
 ```{r}
-tesis <- tesis |> 
-  mutate(cuerpo = textos[pagina])
+length(paginas)
 ```
+
+Podemos elegir una página seleccionando el elemento por su posición con corchetes. Por ejemplo, la página 8 de mi tesis:
+
+```{r}
+paginas[8]
+```
+
+Para que el texto anterior sea legible, [usamos el paquete `stringr`](/blog/stringr_texto/) para hacer saltos de líneas y borrar los cortes de palabras:
 
 ```{r}
 library(stringr)
 
-tesis <- tesis |> 
-  mutate(cuerpo = str_trim(cuerpo))
-
-tesis
+# paginas[73]
+# paginas[81]
+paginas[8] |> 
+  str_remove_all("-\n") |> 
+  str_wrap(64) |> 
+  str_trunc(1024) |> 
+  cat()
 ```
 
-Empieza en la página 5
+{{< relacionada "/blog/stringr_texto/" >}}
+
+## Procesar documentos de texto con R
+
+Para analizar el texto, conviene organizar el documento por páginas dentro de un _dataframe_. Aprovechamos de excluir páginas que no nos interesen, en este caso índices y las páginas de bibliografía.
+
+```{r}
+#| message: false
+
+library(dplyr)
+library(stringr)
+
+# limpiar páginas
+documento <- tibble(cuerpo = paginas) |> # pasar vector a columna `cuerpo`
+  mutate(pagina = 1:n()) |> # crear numeración de páginas
+  filter(pagina >= 5  & pagina < 84) |> # filtrar páginas
+  # unir palabras cortadas con guiones
+  mutate(cuerpo = str_remove_all(cuerpo, "-\n")) |> 
+  # limpieza mínima
+  mutate(cuerpo = str_trim(cuerpo)) |> 
+  mutate(cuerpo = str_squish(cuerpo)) |> 
+  mutate(cuerpo = str_replace_all(cuerpo, "\n", " "))
+
+documento
+```
+
+Ahora que tenemos un _dataframe_ con texto (separado en páginas), _tokenizaremos_ el texto en palabras con [`tidytext`](https://juliasilge.github.io/tidytext/), eliminando las _stopwords_ o palabras vacías con el paquete [`stopwords`](https://cran.r-project.org/web/packages/stopwords/readme/README.html):
 
 ```{r}
 library(tidytext)
 library(stopwords)
 
-palabras <- tesis |> 
-  filter(pagina >= 5) |> 
-  # tokenizar columna que contiene los documentos
+# tokenizar a palabras
+palabras <- documento |> 
   unnest_tokens(input = cuerpo,
                 output = palabra, 
-                token = "words",
-                # limpieza mínima de texto
-                to_lower = TRUE,
-                strip_punct = TRUE,
-                strip_numeric = TRUE)
-
-palabras
-```
-
-```{r}
-palabras <- palabras |> 
-  # eliminar stopwords o palabras vacías
-  filter(!palabra %in% stopwords("spanish")) |> 
-  filter(!palabra %in% stopwords("english")) |> 
+                token = "words") |> 
+  # filtrar stopwords
+  filter_out(palabra %in% stopwords("spanish")) |> 
   filter(nchar(palabra) > 3)
 
 palabras
 ```
 
+Obtuvimos un _dataframe_ de `{r} nrow(palabras)` palabras, de las cuales `{r} length(unique(palabras$palabra))` son únicas. Cada fila representa una palabra, junto a la página del documento en que aparece.
+
+Si queremos o necesitamos, podríamos ir haciendo la _tokenización_ por pasos, para pasar desde páginas a párrafos, luego a líneas, y finalmente a palabras. Así preservamos el **contexto** en que se encuentra cada palabra. Pero eso se escapa a este tutorial!
+
+## Conteo de palabras más frecuente
+
+Como tenemos una columna con todas las palabras del documento, usamos `count()` para contar las veces que se repite cada una:
+
 ```{r}
-palabras |> 
+conteo <- palabras |> 
   count(palabra) |> 
   arrange(desc(n))
 ```
 
-cuerpo/cuerpos
-social/sociales
+Luego podemos hacer un gráfico sencillo para ver las palabras más frecuentes:
+
+{{< detalles "Ver código del tema de los gráficos" >}}
 
 ```{r}
-library(textstem)
-# install.koRpus.lang("es")
+library(ggplot2)
 
-palabras |> 
-  head(10) |> 
-  mutate(raiz = textstem::lemmatize_words(palabra))
-```
-
-```{r lematizar-spacyr}
-#| eval: false
-library(spacyr)
-
-# solo la primera vez:
-# spacy_install()
-# spacy_download_langmodel("es_dep_news_trf")
-spacy_initialize(model = "es_dep_news_trf")
-
-# cada palabra se analiza como un documento independiente
-lemas_spacyr <- spacy_parse(
-  palabras$palabra,
-  lemma = TRUE,
-  pos = TRUE,
-  entity = FALSE
+theme_set(
+  theme_grey(paper = "#EAD2FA", 
+             ink = "#553A74", 
+             accent = "#9069C0",
+             base_family = "Atkinson Hyperlegible")
 )
-
-spacy_finalize()
-
-palabras_lematizadas <- palabras |> 
-  mutate(lema = lemas_spacyr$lemma,
-         tipo = lemas_spacyr$pos)
-
-palabras_lematizadas |> 
-  slice_sample(n = 10)
 ```
 
+{{< /detalles >}}
 
+```{r grafico_conteo}
+library(ggplot2)
+library(forcats)
+
+conteo |> 
+  slice_max(n = 16, n) |> 
+  mutate(palabra = fct_reorder(palabra, n)) |> 
+  ggplot() +
+  aes(x = n, y = palabra) +
+  geom_col() +
+  geom_text(
+    aes(label = n),
+    hjust = 1.3, color = "white",
+  ) +
+  scale_x_continuous(expand = expansion(c(0.01, 0.1))) +
+  labs(x = "Frecuencia", y = "Palabras") +
+  theme(axis.ticks.y = element_blank())
+```
+
+Vemos que las palabras más frecuentes dicen relación directa con lo descrito en el título de [la tesis](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/), pero también se asoman conceptos como _sujetos_, _significado_ y _discurso_, que podrían indicar cierta estrategia para tratar la temática.
+
+{{< relacionada "/blog/nubes_de_palabras/" >}}
+
+### Lematización de palabras
+
+En el gráfico anterior vemos que hay **palabras muy similares** que se cuentan por separado, por ejemplo las dos mayoritarias: _cuerpo_ y _cuerpos_, que lógicamente deberían sumarse.
+
+Para **agrupar** distintas conjugaciones o inflexiones de palabras se utiliza la **lematización**, que es la técnica para obtener el _lema_ o forma base de cada palabra.
+
+En R hay muchas formas de hacerlo. Usaremos el [paquete `lematizador` para lematizar las palabras](https://bastianolea.github.io/lematizador/). Puedes instalarlo con:
+
+```r
+install.packages("lematizador", 
+                 repos = c("https://bastianolea.r-universe.dev",
+                           "https://cloud.r-project.org"))
+```
+
+{{< relacionada "/blog/lematizador/" >}}
+
+Ahora lematizamos las palabras con la función `lematizar()`, y reintentamos el conteo y visualización de frecuencia de _lemas_:
+
+```{r}
+library(lematizador)
+
+lematizadas <- palabras |> 
+  mutate(lema = lematizar(palabra))
+```
+
+Veamos cómo cambian las palabras al lematizarlas:
+
+```{r}
+lematizadas |> 
+  filter(palabra != lema)
+```
+
+Vemos que se eliminan ciertas inflexiones, los plurales se vuelven singulares, y las conjugaciones de verbos cambial a su forma infinitiva.
+
+```{r}
+lematizadas |> 
+  # conteo de frecuencia
+  count(lema) |> 
+  arrange(desc(n)) |> 
+  slice_max(n = 12, n) |>  
+  mutate(lema = fct_reorder(lema, n)) |> 
+  # gráfico de barras
+  ggplot() +
+  aes(x = n, y = lema) +
+  geom_col() +
+  geom_text(
+    aes(label = n),
+    hjust = 1.3, color = "white",
+  ) +
+  scale_x_continuous(expand = expansion(c(0.01, 0.1))) +
+  labs(x = "Frecuencia", y = "Palabras lematizadas") +
+  theme(axis.ticks.y = element_blank())
+```
+
+Gracias a la lematización, palabras que apuntan a un mismo origen se redicen a su forma básica, **disminuyendo la variedad léxica**, y por consiguiente mejorando los conteos. 
+
+{{< icono "lightbulb" >}} Podemos seguir mejorando esta agrupación, por ejemplo indicando que _corporalidad_ podría significar lo mismo que _corporal_, si nos resulta pertinente.
+
+## Visualizar conceptos clave según su ubicación y densidad
+
+Como al cargar el documento PDF obtuvimos el texto separado en páginas, elijamos algunos conceptos clave y visualicémolos en un gráfico donde el eje horizontal sean las **páginas del documento** y la altura la **distribución de los conceptos** en el texto:
+
+```{r}
+library(ggplot2)
+
+lematizadas |> 
+  # filtrar conceptos
+  filter(palabra %in% c("cuerpo", "salud", "medicina", "belleza")) |> 
+  # gráfico de densidad
+  ggplot() +
+  aes(x = pagina, fill = palabra, color = palabra) +
+  geom_density(alpha = 0.6) +
+  scale_fill_brewer(palette = "Set2", aesthetics = c("fill", "color")) +
+  scale_x_continuous(expand = expansion(0)) +
+  scale_y_continuous(expand = expansion(c(0, 0.1))) +
+  guides(y = guide_none()) +
+  labs(x = "Páginas de la tesis", y = "Densidad de presencia de los conceptos", 
+       fill = "Concepto", color = "Concepto")
+```
+
+Podemos ver que hay conceptos como _cuerpo_ y _salud_ que son transversales al documento, aunque el primero es más denso en la primera mitad del texto, y el segundo al final del texto. Además notamos que los otros dos conceptos, _belleza_ y _medicina_, son más frecuentes en dos partes marcadas del texto, que corresponden a los capítulos en que se profundiza en cada uno.
+
+{{< relacionada "/blog/inteligencia_artificial_mall/" >}}
+
+{{< etiqueta "análisis de texto" >}}
