@@ -31,9 +31,9 @@ crear_publicacion(
 # crear un post con nombre
 crear_publicacion(
   title = "Blog",
-  file = "blog/jev/index.qmd",
-  tags = c("inteligencia artificial"),
-  # categories = c("Paquetes")
+  file = "blog/lematizador/index.qmd",
+  tags = c("paquetes"),
+  categories = c("Paquetes")
 )
 
 
