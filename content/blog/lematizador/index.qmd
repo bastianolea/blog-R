@@ -9,7 +9,6 @@ tags:
   - paquetes
   - análisis de texto
   - texto
-draft: true
 format:
   hugo-md:
     output-file: index
