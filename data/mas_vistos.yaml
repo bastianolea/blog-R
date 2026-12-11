@@ -1,50 +1,50 @@
-actualizado: '2026-12-08'
-desde: '2026-06-08'
+actualizado: '2026-12-11'
+desde: '2026-06-11'
 publicaciones:
 - ruta: /blog/colores/
-  visitas: 2767
+  visitas: 2742
 - ruta: /blog/r_introduccion/r_basico/
-  visitas: 557
+  visitas: 551
 - ruta: /blog/tutorial_mapa_chile/
-  visitas: 484
+  visitas: 480
 - ruta: /blog/shiny/
-  visitas: 456
+  visitas: 442
 - ruta: /blog/mapas_mapgl/
-  visitas: 427
+  visitas: 429
 - ruta: /blog/mapas_sf/
-  visitas: 414
-- ruta: /blog/curso_r_intro_3/
-  visitas: 377
+  visitas: 398
 - ruta: /blog/posit_assistant/
-  visitas: 369
+  visitas: 371
 - ruta: /blog/tutorial_mapa_urbano/
-  visitas: 365
+  visitas: 368
+- ruta: /blog/curso_r_intro_3/
+  visitas: 362
 - ruta: /blog/mapas_bivariados/
-  visitas: 316
-- ruta: /blog/shinychat/
-  visitas: 313
+  visitas: 319
 - ruta: /blog/ia_r/
-  visitas: 283
+  visitas: 291
 - ruta: /blog/2026-10-14/
-  visitas: 281
+  visitas: 284
 - ruta: /blog/mapas_censo_2024/
-  visitas: 278
+  visitas: 281
 - ruta: /blog/quarto_blog/
   visitas: 278
-- ruta: /blog/curso_gratis_r_intro_1/
+- ruta: /blog/shinychat/
   visitas: 270
+- ruta: /blog/curso_gratis_r_intro_1/
+  visitas: 266
 - ruta: /blog/stringr_limpieza_ordinal/
   visitas: 264
 - ruta: /blog/mapa_chile_macrozonas/
-  visitas: 239
+  visitas: 250
+- ruta: /blog/ia_jev/
+  visitas: 240
 - ruta: /blog/tablas_gt/
   visitas: 235
 - ruta: /blog/curso_gratis_r_intro_2/
-  visitas: 222
-- ruta: /blog/ia_jev/
-  visitas: 207
+  visitas: 215
 - ruta: /blog/r_introduccion/r_intermedio/
-  visitas: 205
+  visitas: 207
 - ruta: /blog/2026-06-26/
   visitas: 196
 - ruta: /blog/2026-08-03/
@@ -52,41 +52,39 @@ publicaciones:
 - ruta: /blog/arrow/
   visitas: 172
 - ruta: /blog/tutorial_quarto_github_pages/
-  visitas: 171
-- ruta: /blog/rag_ragnar/
-  visitas: 160
-- ruta: /blog/r_introduccion/instalar_r/
-  visitas: 154
+  visitas: 163
 - ruta: /blog/r_introduccion/recursos_r/
-  visitas: 153
+  visitas: 154
 - ruta: /blog/r_introduccion/dplyr_intro/
-  visitas: 151
+  visitas: 152
+- ruta: /blog/r_introduccion/instalar_r/
+  visitas: 152
+- ruta: /blog/rag_ragnar/
+  visitas: 144
 - ruta: /blog/ellmer/
-  visitas: 149
-- ruta: /blog/casen_introduccion/
-  visitas: 143
-- ruta: /blog/r_introduccion/tutorial_visualizacion_ggplot/
   visitas: 142
+- ruta: /blog/casen_introduccion/
+  visitas: 140
+- ruta: /blog/r_introduccion/tutorial_visualizacion_ggplot/
+  visitas: 140
 - ruta: /blog/mapas_hexagonales/
-  visitas: 141
-- ruta: /blog/censo_2024/
   visitas: 138
+- ruta: /blog/censo_2024/
+  visitas: 136
 - ruta: /blog/2026-08-21/
   visitas: 130
 - ruta: /blog/tema_morado/
-  visitas: 128
+  visitas: 127
 - ruta: /blog/unpivotr/
-  visitas: 118
-- ruta: /blog/buscar_texto/
-  visitas: 107
-- ruta: /blog/r_introduccion/proyectos/
-  visitas: 107
-- ruta: /blog/r_introduccion/tidyr_pivotar/
-  visitas: 106
+  visitas: 119
 - ruta: /blog/r_introduccion/conectores/
-  visitas: 106
+  visitas: 109
 - ruta: /blog/quarto_reportes/
+  visitas: 106
+- ruta: /blog/r_introduccion/proyectos/
   visitas: 105
+- ruta: /blog/r_introduccion/tidyr_pivotar/
+  visitas: 104
 - ruta: /blog/arrow_csv/
   visitas: 99
 - ruta: /blog/taller_santiagorusers_sitios/
@@ -95,187 +93,189 @@ publicaciones:
   visitas: 89
 - ruta: /blog/2026-07-29/
   visitas: 88
-- ruta: /blog/btw/
+- ruta: /blog/buscar_texto/
   visitas: 88
+- ruta: /blog/btw/
+  visitas: 86
 - ruta: /blog/tutorial_github/
-  visitas: 81
+  visitas: 82
 - ruta: /blog/mapa_chile_triple/
-  visitas: 80
-- ruta: /blog/datos_estructurados_llm/
-  visitas: 78
+  visitas: 79
 - ruta: /blog/territorial/
-  visitas: 75
+  visitas: 77
+- ruta: /blog/datos_estructurados_llm/
+  visitas: 76
 - ruta: /blog/ggplot_extensiones/
-  visitas: 73
+  visitas: 71
 - ruta: /blog/r_introduccion/por_que_r/
   visitas: 69
-- ruta: /blog/surveydown_encuestas/
-  visitas: 69
+- ruta: /blog/app_censo_mapas/
+  visitas: 67
 - ruta: /blog/r_introduccion/dplyr_mutate/
   visitas: 67
-- ruta: /blog/app_censo_mapas/
-  visitas: 66
-- ruta: /blog/r_introduccion/tutorial_shiny_1/
-  visitas: 66
 - ruta: /blog/db_supabase/
-  visitas: 64
-- ruta: /blog/numeros_romanos/
+  visitas: 65
+- ruta: /blog/r_introduccion/tutorial_shiny_1/
+  visitas: 63
+- ruta: /blog/surveydown_encuestas/
   visitas: 62
-- ruta: /blog/estudio_brechas_comunales/
-  visitas: 61
-- ruta: /blog/analisis_sentimiento_llm/
-  visitas: 61
-- ruta: /blog/gander/
+- ruta: /blog/numeros_romanos/
   visitas: 61
 - ruta: /blog/r_introduccion/dplyr_summarize/
   visitas: 60
+- ruta: /blog/analisis_sentimiento_llm/
+  visitas: 60
+- ruta: /blog/gander/
+  visitas: 59
 - ruta: /blog/ggplot_temas/
   visitas: 59
-- ruta: /blog/herramientas_llm/
+- ruta: /blog/estudio_brechas_comunales/
   visitas: 57
 - ruta: /blog/package_manager/
-  visitas: 55
+  visitas: 56
 - ruta: /blog/limpieza_tips/
-  visitas: 55
+  visitas: 54
 - ruta: /blog/app_densidad_comunas/
   visitas: 53
 - ruta: /blog/tutorial_shiny_1/
   visitas: 52
+- ruta: /blog/herramientas_llm/
+  visitas: 52
 - ruta: /blog/delincuencia_prensa/
-  visitas: 52
-- ruta: /blog/tutorial_gt/
-  visitas: 52
+  visitas: 51
 - ruta: /blog/portafolio_trabajos_r/
   visitas: 50
 - ruta: /blog/2025-01-12/
-  visitas: 50
-- ruta: /blog/r_introduccion/
   visitas: 49
 - ruta: /blog/linea_temporal_r/
   visitas: 48
-- ruta: /blog/r_introduccion/tutorial_shinyapps/
-  visitas: 47
+- ruta: /blog/r_introduccion/
+  visitas: 48
+- ruta: /blog/tutorial_gt/
+  visitas: 48
 - ruta: /blog/web_scraping/
-  visitas: 46
-- ruta: /blog/indice_brechas_genero/
-  visitas: 42
-- ruta: /blog/redactar_texto/
-  visitas: 42
-- ruta: /blog/shiny_docker/
-  visitas: 42
+  visitas: 45
+- ruta: /blog/r_introduccion/tutorial_shinyapps/
+  visitas: 44
 - ruta: /blog/renv/
-  visitas: 41
-- ruta: /blog/2025-06-18/
+  visitas: 42
+- ruta: /blog/indice_brechas_genero/
   visitas: 40
-- ruta: /blog/nubes_de_palabras/
+- ruta: /blog/redactar_texto/
   visitas: 40
-- ruta: /blog/quarto_params/
+- ruta: /blog/shiny_docker/
+  visitas: 40
+- ruta: /blog/ggiraph/
   visitas: 40
 - ruta: /blog/elecciones_presidenciales_2025/
   visitas: 39
-- ruta: /blog/ggiraph/
+- ruta: /blog/2025-06-18/
+  visitas: 39
+- ruta: /blog/nubes_de_palabras/
   visitas: 39
 - ruta: /blog/validacion_datos/
   visitas: 38
-- ruta: /blog/funcion_consultar_datos/
-  visitas: 38
-- ruta: /blog/pal_asistentes_llm/
-  visitas: 38
-- ruta: /blog/mapa_chile_horizontal/
-  visitas: 38
 - ruta: /blog/tablas_gt_excel/
   visitas: 37
-- ruta: /blog/ggplot_dumbbell/
-  visitas: 35
-- ruta: /blog/r_introduccion/tutorial_github/
-  visitas: 35
+- ruta: /blog/funcion_consultar_datos/
+  visitas: 37
+- ruta: /blog/quarto_params/
+  visitas: 37
+- ruta: /blog/pal_asistentes_llm/
+  visitas: 37
 - ruta: /blog/2026-07-24/
+  visitas: 36
+- ruta: /blog/mapa_chile_horizontal/
+  visitas: 36
+- ruta: /blog/webscraping_rvest/
   visitas: 34
 - ruta: /blog/left_join/
   visitas: 34
-- ruta: /blog/patchwork/
+- ruta: /blog/r_introduccion/tutorial_github/
   visitas: 34
 - ruta: /blog/tutorial_shinyapps/
   visitas: 33
-- ruta: /blog/webscraping_rvest/
+- ruta: /blog/desarrollo_paquetes/
+  visitas: 33
+- ruta: /blog/2026-07-21/
   visitas: 33
 - ruta: /blog/excel_unir_hojas/
   visitas: 33
 visitas_totales:
 - ruta: /blog/curso_gratis_r_intro_1/
-  visitas: 6290
+  visitas: 6294
 - ruta: /blog/colores/
-  visitas: 4026
+  visitas: 4057
 - ruta: /blog/curso_gratis_r_intro_2/
-  visitas: 3154
+  visitas: 3158
 - ruta: /blog/mapas_censo_2024/
-  visitas: 2928
+  visitas: 2935
 - ruta: /blog/tutorial_mapa_urbano/
-  visitas: 2261
+  visitas: 2268
 - ruta: /blog/r_introduccion/r_basico/
-  visitas: 1582
+  visitas: 1589
 - ruta: /blog/shiny/
-  visitas: 1298
+  visitas: 1301
 - ruta: /blog/tutorial_mapa_chile/
-  visitas: 1270
+  visitas: 1279
 - ruta: /blog/mapas_sf/
-  visitas: 1085
+  visitas: 1087
 - ruta: /blog/mapas_hexagonales/
-  visitas: 1000
+  visitas: 1001
 - ruta: /blog/gander/
-  visitas: 890
+  visitas: 892
 - ruta: /blog/ellmer/
-  visitas: 815
+  visitas: 816
 - ruta: /blog/ggplot_extensiones/
-  visitas: 809
+  visitas: 810
 - ruta: /blog/redactar_texto/
   visitas: 806
 - ruta: /blog/datos_estructurados_llm/
   visitas: 770
 - ruta: /blog/surveydown_encuestas/
-  visitas: 675
+  visitas: 676
 - ruta: /blog/elecciones_presidenciales_2025/
   visitas: 632
 - ruta: /blog/r_introduccion/recursos_r/
-  visitas: 619
+  visitas: 624
 - ruta: /blog/btw/
-  visitas: 597
+  visitas: 598
 - ruta: /blog/shinychat/
-  visitas: 572
+  visitas: 573
 - ruta: /blog/delincuencia_prensa/
   visitas: 568
+- ruta: /blog/r_introduccion/dplyr_intro/
+  visitas: 526
 - ruta: /blog/rag_ragnar/
   visitas: 525
-- ruta: /blog/r_introduccion/dplyr_intro/
-  visitas: 521
 - ruta: /blog/app_censo_mapas/
-  visitas: 520
+  visitas: 523
 - ruta: /blog/r_introduccion/tutorial_shiny_1/
   visitas: 477
 - ruta: /blog/herramientas_llm/
   visitas: 472
 - ruta: /blog/r_introduccion/r_intermedio/
-  visitas: 466
+  visitas: 471
 - ruta: /blog/r_introduccion/tutorial_visualizacion_ggplot/
   visitas: 463
 - ruta: /blog/mapas_mapgl/
-  visitas: 427
+  visitas: 429
 - ruta: /blog/r_introduccion/instalar_r/
-  visitas: 404
+  visitas: 405
 - ruta: /blog/ggiraph/
-  visitas: 396
+  visitas: 397
 - ruta: /blog/db_supabase/
-  visitas: 393
+  visitas: 394
 - ruta: /blog/curso_r_intro_3/
-  visitas: 386
+  visitas: 387
 - ruta: /blog/posit_assistant/
-  visitas: 369
+  visitas: 371
 - ruta: /blog/censo_2024/
-  visitas: 364
+  visitas: 365
 - ruta: /blog/casen_introduccion/
-  visitas: 354
+  visitas: 355
 - ruta: /blog/tutorial_quarto_github_pages/
-  visitas: 354
+  visitas: 355
 - ruta: /blog/r_introduccion/
   visitas: 350
 - ruta: /blog/blockr/
@@ -283,19 +283,19 @@ visitas_totales:
 - ruta: /blog/r_introduccion/tutorial_shinyapps/
   visitas: 319
 - ruta: /blog/mapas_bivariados/
-  visitas: 316
+  visitas: 319
 - ruta: /blog/r_introduccion/tidyr_pivotar/
-  visitas: 314
+  visitas: 315
 - ruta: /blog/r_introduccion/proyectos/
-  visitas: 311
+  visitas: 313
+- ruta: /blog/tutorial_mapa_chile_subdere/
+  visitas: 300
 - ruta: /blog/tutorial_gt/
   visitas: 299
-- ruta: /blog/tutorial_mapa_chile_subdere/
-  visitas: 299
 - ruta: /blog/ia_r/
-  visitas: 283
+  visitas: 291
 - ruta: /blog/2026-10-14/
-  visitas: 281
+  visitas: 284
 - ruta: /blog/quarto_blog/
   visitas: 278
 - ruta: /blog/validacion_avanzada/
@@ -303,37 +303,37 @@ visitas_totales:
 - ruta: /blog/stringr_limpieza_ordinal/
   visitas: 264
 - ruta: /blog/r_introduccion/conectores/
-  visitas: 258
+  visitas: 261
 - ruta: /blog/mapa_chile_macrozonas/
-  visitas: 239
+  visitas: 250
+- ruta: /blog/ia_jev/
+  visitas: 240
+- ruta: /blog/tablas_gt/
+  visitas: 237
 - ruta: /blog/tutorial_scraping_rvest/
   visitas: 237
-- ruta: /blog/tablas_gt/
-  visitas: 235
 - ruta: /blog/r_introduccion/dplyr_mutate/
-  visitas: 232
+  visitas: 235
 - ruta: /blog/r_introduccion/por_que_r/
-  visitas: 227
+  visitas: 228
 - ruta: /blog/quarto_reportes/
-  visitas: 222
+  visitas: 223
 - ruta: /blog/estadisticos_descriptivos/
   visitas: 213
 - ruta: /blog/repetirse/
-  visitas: 212
+  visitas: 213
 - ruta: /blog/pal_asistentes_llm/
   visitas: 208
-- ruta: /blog/ia_jev/
-  visitas: 207
 - ruta: /blog/2026-06-26/
   visitas: 196
 - ruta: /blog/tutorial_scraping_selenium/
   visitas: 190
+- ruta: /blog/r_introduccion/dplyr_summarize/
+  visitas: 187
 - ruta: /blog/estudio_brechas_comunales/
   visitas: 186
-- ruta: /blog/r_introduccion/dplyr_summarize/
-  visitas: 186
 - ruta: /blog/tutorial_github/
-  visitas: 183
+  visitas: 184
 - ruta: /blog/2026-08-03/
   visitas: 180
 - ruta: /blog/analisis_sentimiento_llm/
@@ -341,7 +341,7 @@ visitas_totales:
 - ruta: /blog/arrow/
   visitas: 172
 - ruta: /blog/tema_morado/
-  visitas: 169
+  visitas: 170
 - ruta: /blog/2025-11-14/
   visitas: 166
 - ruta: /blog/quarto_params/
@@ -352,9 +352,9 @@ visitas_totales:
   visitas: 152
 - ruta: /blog/2025-06-18/
   visitas: 149
-- ruta: /blog/correlaciones/
-  visitas: 146
 - ruta: /blog/ggplot_temas/
+  visitas: 147
+- ruta: /blog/correlaciones/
   visitas: 146
 - ruta: /blog/portafolio_trabajos_r/
   visitas: 137
@@ -374,18 +374,18 @@ visitas_totales:
   visitas: 128
 - ruta: /blog/left_join/
   visitas: 127
+- ruta: /blog/r_introduccion/tutorial_dplyr_censo/
+  visitas: 127
 - ruta: /blog/redactar_texto_llm/
   visitas: 126
-- ruta: /blog/r_introduccion/tutorial_dplyr_censo/
-  visitas: 126
 - ruta: /blog/r_introduccion/tutorial_dplyr_campamentos/
-  visitas: 122
+  visitas: 123
 - ruta: /blog/unpivotr/
-  visitas: 118
+  visitas: 119
 - ruta: /blog/r_introduccion/tutorial_github/
   visitas: 118
 - ruta: /blog/nubes_de_palabras/
-  visitas: 114
+  visitas: 115
 - ruta: /blog/buscar_texto/
   visitas: 108
 - ruta: /blog/indice_brechas_genero/
@@ -396,11 +396,11 @@ visitas_totales:
   visitas: 99
 - ruta: /blog/buscador/
   visitas: 98
+- ruta: /blog/limpieza_tips/
+  visitas: 97
 - ruta: /blog/app_densidad_comunas/
   visitas: 96
 - ruta: /blog/numeros_romanos/
-  visitas: 96
-- ruta: /blog/limpieza_tips/
   visitas: 96
 - ruta: /blog/taller_santiagorusers_sitios/
   visitas: 90
@@ -413,15 +413,15 @@ visitas_totales:
 - ruta: /blog/tutorial_delitos_cead/
   visitas: 83
 - ruta: /blog/ggplot_tipografias/
-  visitas: 78
+  visitas: 79
 - ruta: /blog/mapa_chile_horizontal/
   visitas: 78
+- ruta: /blog/territorial/
+  visitas: 77
 - ruta: /blog/shiny_docker/
   visitas: 77
 - ruta: /blog/validacion_basica/
   visitas: 76
-- ruta: /blog/territorial/
-  visitas: 75
 - ruta: /blog/shiny_validacion/
   visitas: 73
 - ruta: /blog/resumir_texto_llm/
@@ -429,24 +429,24 @@ visitas_totales:
 - ruta: /blog/stringr_texto/
   visitas: 65
 - ruta: /blog/ggplot_dumbbell/
-  visitas: 59
+  visitas: 60
 - ruta: /blog/github_copilot/
   visitas: 58
 - ruta: /blog/package_manager/
-  visitas: 55
+  visitas: 56
 - ruta: /blog/app_corrupcion_chile/
-  visitas: 54
+  visitas: 55
 - ruta: /blog/app_suicidios_genero/
-  visitas: 53
+  visitas: 54
 - ruta: /blog/2025-07-28/
+  visitas: 54
+- ruta: /blog/2025-11-13/
   visitas: 53
 - ruta: /blog/tutorial_shiny_1/
   visitas: 52
 - ruta: /blog/web_scraping/
   visitas: 52
 - ruta: /blog/2025-11-25/
-  visitas: 52
-- ruta: /blog/2025-11-13/
   visitas: 52
 - ruta: /blog/tutorial_mapas_osm/
   visitas: 49
@@ -465,7 +465,7 @@ visitas_totales:
 - ruta: /blog/ggplot_purrr/
   visitas: 44
 - ruta: /blog/renv/
-  visitas: 41
+  visitas: 42
 - ruta: /blog/gt_pildoras/
   visitas: 41
 - ruta: /blog/2025-12-04/
@@ -476,25 +476,31 @@ visitas_totales:
   visitas: 40
 - ruta: /blog/validacion_datos/
   visitas: 38
+- ruta: /blog/webscraping_rvest/
+  visitas: 38
 - ruta: /blog/2025-12-16/
   visitas: 38
 - ruta: /blog/excel_openxlsx/
   visitas: 38
 - ruta: /blog/tablas_gt_excel/
   visitas: 37
-- ruta: /blog/webscraping_rvest/
-  visitas: 37
 - ruta: /blog/grupo_usuarixs_r/
   visitas: 37
+- ruta: /blog/2026-07-24/
+  visitas: 36
 - ruta: /blog/2025-07-27/
   visitas: 36
 - ruta: /blog/shiny_temas/
   visitas: 36
-- ruta: /blog/2026-07-24/
-  visitas: 34
 - ruta: /blog/2024-12-31/
   visitas: 34
 - ruta: /blog/tutorial_shinyapps/
+  visitas: 33
+- ruta: /blog/desarrollo_paquetes/
+  visitas: 33
+- ruta: /blog/2026-07-21/
+  visitas: 33
+- ruta: /blog/2026-05-29/
   visitas: 33
 - ruta: /blog/mapas_areas_metropolitanas/
   visitas: 33
@@ -502,26 +508,20 @@ visitas_totales:
   visitas: 33
 - ruta: /blog/taller_corrupcion_cesi/
   visitas: 33
-- ruta: /blog/2026-07-21/
-  visitas: 32
-- ruta: /blog/desarrollo_paquetes/
-  visitas: 31
-- ruta: /blog/2026-05-29/
-  visitas: 31
 - ruta: /blog/genero_nombres_llm/
   visitas: 31
 - ruta: /blog/unim/presentacion_visualizador_datos_corrupcion/
   visitas: 31
 - ruta: /blog/furrr_multiprocesador/
   visitas: 31
+- ruta: /blog/webscraping_selenium/
+  visitas: 30
 - ruta: /blog/hugo_blog_nuevo/
   visitas: 29
-- ruta: /blog/webscraping_selenium/
-  visitas: 28
+- ruta: /blog/2026-08-26/
+  visitas: 27
 - ruta: /blog/quarto_loop/
   visitas: 27
-- ruta: /blog/2026-08-26/
-  visitas: 26
 - ruta: /blog/2026-02-25/
   visitas: 26
 - ruta: /blog/ggplot_puente/
@@ -550,16 +550,18 @@ visitas_totales:
   visitas: 20
 - ruta: /blog/2024-12-20/
   visitas: 20
+- ruta: /blog/ggplot2/
+  visitas: 19
 - ruta: /blog/waldo/
   visitas: 19
 - ruta: /blog/rutera/
   visitas: 18
 - ruta: /blog/2026-02-18/
   visitas: 18
-- ruta: /blog/ggplot2/
-  visitas: 17
 - ruta: /blog/camcorder/
   visitas: 17
+- ruta: /blog/validacion_rut/
+  visitas: 16
 - ruta: /blog/shiny_ancho/
   visitas: 16
 - ruta: /blog/2026-03-12/
@@ -568,8 +570,6 @@ visitas_totales:
   visitas: 16
 - ruta: /blog/app_mideso_ingresos_genero/
   visitas: 16
-- ruta: /blog/validacion_rut/
-  visitas: 15
 - ruta: /blog/2025-12-02/
   visitas: 15
 - ruta: /blog/2025-07-08/
@@ -596,14 +596,14 @@ visitas_totales:
   visitas: 13
 - ruta: /blog/2025-08-27/
   visitas: 13
+- ruta: /blog/2026-11-04/
+  visitas: 12
 - ruta: /blog/ggplot_ternario/
   visitas: 12
 - ruta: /blog/app_prensa_chile/
   visitas: 12
 - ruta: /blog/2025-10-16/
   visitas: 12
-- ruta: /blog/2026-11-04/
-  visitas: 11
 - ruta: /blog/2026-09-01b/
   visitas: 11
 - ruta: /blog/convertr/
@@ -658,13 +658,13 @@ visitas_totales:
   visitas: 7
 - ruta: /blog/mapas_hexagonales/blog/censo_2024/
   visitas: 6
+- ruta: /blog/app_casen_relacionador/
+  visitas: 6
 - ruta: /blog/evitar_errores/
   visitas: 6
 - ruta: /blog/2024-12-26/
   visitas: 6
 - ruta: /blog/mapas_hexagonales/blog/mapas_censo_2024/
-  visitas: 5
-- ruta: /blog/app_casen_relacionador/
   visitas: 5
 - ruta: /blog/2025-08-22/
   visitas: 5
@@ -700,6 +700,8 @@ visitas_totales:
   visitas: 3
 - ruta: /blog/app_femicidios_chile/
   visitas: 3
+- ruta: /blog/2026-11-19/
+  visitas: 2
 - ruta: /blog/web_scraping/blog/tutorial_gt/
   visitas: 2
 - ruta: /blog/2026-07-24/blog/censo_2024/
@@ -720,8 +722,6 @@ visitas_totales:
   visitas: 2
 - ruta: /blog/delincuencia_pre/
   visitas: 2
-- ruta: /blog/2026-11-19/
-  visitas: 1
 - ruta: /blog/2025-01-14/false/
   visitas: 1
 - ruta: /blog/mapa_chile_macrozonas/false/

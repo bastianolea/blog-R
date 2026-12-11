@@ -15,7 +15,7 @@ categories: ["Tutoriales"]
 tags:
   - funciones
   - básico
-excerpt: Instrucciones paso a paso para aprender los aspectos más básicos del lenguaje R. Dirigida a personas sin ningún conocimiento del lenguaje. Si quieres aprender R desde cero, esta publicación es para ti.
+excerpt: "Si quieres aprender R desde cero, este tutorial es para ti! Sigue las instrucciones paso a paso para aprender los aspectos básicos del lenguaje R, explicados para personas sin ningún conocimiento previo de programación. Es tu oportunidad de entrar al análisis de datos!"
 execute: 
   error: true
 ---

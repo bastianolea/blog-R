@@ -17,9 +17,10 @@ tags:
   - funciones
   - básico
 excerpt: >-
-  Instrucciones paso a paso para aprender los aspectos más básicos del lenguaje
-  R. Dirigida a personas sin ningún conocimiento del lenguaje. Si quieres
-  aprender R desde cero, esta publicación es para ti.
+  Si quieres aprender R desde cero, este tutorial es para ti! Sigue las
+  instrucciones paso a paso para aprender los aspectos básicos del lenguaje R,
+  explicados para personas sin ningún conocimiento previo de programación. Es tu
+  oportunidad de entrar al análisis de datos!
 execute:
   error: true
 ---
@@ -41,7 +42,7 @@ Si sigues estas instrucciones de principio a fin, aprenderás a:
 
 {{< icono "star" >}} Una vez que entendamos estos principios básicos, veremos que son aplicables a bases de datos de cientos o millones de observaciones simultáneamente, sin demasiada diferencia!
 
-Entender estos aspectos básicos del lenguaje es fundamental para que, en un futuro cercano, puedas usar R para analizar datos, [crear visualizaciones](./blog/ggplot2/), [generar reportes](./blog/quarto_reportes/), [hacer tablas de datos](./blog/tablas_gt/), [desarrollar aplicaciones](./blog/shiny/), y mucho más!
+Entender estos aspectos básicos del lenguaje es fundamental para que, en un futuro cercano, puedas usar R para analizar datos, [crear visualizaciones](/blog/ggplot2/), [generar reportes](/blog/quarto_reportes/), [hacer tablas de datos](/blog/tablas_gt/), [desarrollar aplicaciones](/blog/shiny/), y mucho más!
 
 {{< imagen "featured.png" >}}
 
@@ -49,7 +50,7 @@ Entender estos aspectos básicos del lenguaje es fundamental para que, en un fut
 
 {{< icono-lateral "circle-down" >}}
 
-Para **instalar R**, el lenguaje de programación, y además RStudio, el programa que te ayuda a trabajar con el lenguaje, dirígete a este post donde doy todas las instrucciones: [Primer paso: Instalar R](./blog/r_introduccion/instalar_r/)
+Para **instalar R**, el lenguaje de programación, y además RStudio, el programa que te ayuda a trabajar con el lenguaje, dirígete a este post donde doy todas las instrucciones: [Primer paso: Instalar R](/blog/r_introduccion/instalar_r/)
 
 Pero en resumen, lo que necesitamos es instalar el lenguaje de programación R:
 
@@ -62,7 +63,7 @@ Y luego, instalar también el programa RStudio para poder usar el lenguaje de pr
 
 ### RStudio
 
-RStudio es el programa (o IDE) que instalarás en tu computadora para usar el lenguaje R. Una vez que [hayamos instalado R y R Studio](./blog/r_introduccion/instalar_r/), abrimos RStudio.
+RStudio es el programa (o IDE) que instalarás en tu computadora para usar el lenguaje R. Una vez que [hayamos instalado R y R Studio](/blog/r_introduccion/instalar_r/), abrimos RStudio.
 
 {{< info "Si por cualquier motivo no puedes instalar RStudio, puedes usarlo en la nube mediante un navegador web con el servicio [Posit Cloud](https://posit.cloud)." >}}
 
@@ -123,7 +124,7 @@ La **consola** es la forma directa de interactuar con el lenguaje R. En ella, la
 </div>
 {{< bajada "Flujo de ejecución: los comandos del script se envían a la consola de R, que los ejecuta y muestra el resultado" >}}
 
-Si escribimos nuestros comandos en scripts, los comandos van a quedar guardados en texto para que los puedas volver a ejecutar, revisar, etc. Así vas a poder [reproducir tus análisis!](./blog/2025-11-13/)
+Si escribimos nuestros comandos en scripts, los comandos van a quedar guardados en texto para que los puedas volver a ejecutar, revisar, etc. Así vas a poder [reproducir tus análisis!](/blog/2025-11-13/)
 
 {{< relacionada "/blog/r_introduccion/proyectos/" >}}
 
@@ -1065,7 +1066,7 @@ numeros <- 1:10000000
 sample(numeros, size = 1)
 ```
 
-    [1] 5720430
+    [1] 3766485
 
 La función recibe como primer argumento el vector de elementos, y como segundo argumento la cantidad de elementos que queremos obtener al azar.
 
@@ -1079,7 +1080,7 @@ Los argumentos se pueden entregar **por nombre** (como en `size = 1`) o **por po
 sample(numeros, size = 4)
 ```
 
-    [1] 5325278 7928545 2983272 5448968
+    [1] 8553235   59173 8059965 1109489
 
 {{< /detalles >}}
 
@@ -1177,7 +1178,7 @@ animales <- c("gato", "mapache", "castor", "pollo", "ratón", "pudú")
 paste("el animal más lindo es el", sample(animales, 1))
 ```
 
-    [1] "el animal más lindo es el castor"
+    [1] "el animal más lindo es el pudú"
 
 ### Redondear datos
 
