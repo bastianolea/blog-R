@@ -15,7 +15,6 @@ abrir_publicacion_reciente("modificado", cantidad = 6)
 # trabajar en borradores
 abrir_borradores(cantidad = Inf)
 
-
 # actualizar más vistos
 actualizar_mas_vistos()
 
