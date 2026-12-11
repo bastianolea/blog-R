@@ -33,7 +33,8 @@
       
       <!-- botones -->  
       {{ if .Params.links }}
-      <div class="ph0 pt1">
+      <!-- margen negativo para acercar los botones a las etiquetas -->
+      <div class="ph0" style="margin-top: -7px;">
         {{ partial "shared/btn-links.html" . }}
       </div>
       {{ end }}
