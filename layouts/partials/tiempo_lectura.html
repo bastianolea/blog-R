@@ -1,0 +1,4 @@
+{{- /* tiempo estimado de lectura, calculado por hugo en base a la cantidad de palabras */ -}}
+{{- with .ReadingTime -}}
+<p class="f7 mv1 tiempo-lectura">Tiempo de lectura: {{ . }} {{ cond (eq . 1) "minuto" "minutos" }}</p>
+{{- end -}}
