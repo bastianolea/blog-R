@@ -490,6 +490,32 @@ Notas:
 - Buscar otros posts candidatos: `grep -rn "eval: false" content/blog --include=index.qmd` y comparar con chunks ocultos (`echo: false`) de contenido idéntico.
 
 
+## Atajos de teclado grandes (teclas estilo Apple)
+
+Implementado 2026-12-10. Para mostrar combinaciones de teclado como teclas grandes (cuadro morado con teclas redondeadas, similar a `gander_keys.png`), usar las clases de `assets/custom.scss` (bloque «teclas de teclado», antes de `.shiny-fake`). Colores como variables Sass: `$teclas-fondo: #EAD1FA`, `$teclas-tecla: #D1B2E7`, `$teclas-texto: #684A84`; tipografía Atkinson Hyperlegible (definida en `assets/custom-fonts.scss`).
+
+**Clases:** `.teclas` (cuadro contenedor, flex centrado), `.tecla` (96x84 px, borde redondeado de 14 px), `.tecla-nombre` (texto abajo a la izquierda), `.tecla-simbolo` (símbolo arriba a la derecha), `.tecla-centro` (carácter único centrado, ej. `-` o una letra).
+
+**Uso en `.qmd`:** va dentro de un raw block ```` ```{=html} ```` (si no, Pandoc descarta los `div`; ver «HTML y bloques crudos en `.qmd`»). Un cuadro por combinación (Mac y Windows por separado), cada uno seguido de su `bajada`:
+
+````
+```{=html}
+<div class="teclas">
+<div class="tecla"><span class="tecla-simbolo">&#8984;</span><span class="tecla-nombre">command</span></div>
+<div class="tecla"><span class="tecla-simbolo">&#8617;</span><span class="tecla-nombre">enter</span></div>
+</div>
+```
+
+{{< bajada "Atajo de teclado para ejecutar la línea actual en Mac" >}}
+````
+
+Tecla con un solo carácter: `<div class="tecla tecla-centro">-</div>`.
+
+**Símbolos (entidades HTML):** command `&#8984;`, option `&#8997;`, control `&#8963;`, shift `&#8679;`, enter/return `&#8617;`. Windows: solo nombre (`alt`, `ctrl`), sin símbolo.
+
+**Notas:** el CSS vive solo en `custom.scss` (nada de estilos en línea); si cambia el ancho de `.tecla`, revisar que nombres largos como «command» quepan. Ejemplos en `blog/r_introduccion/r_basico/intro_basica.qmd`. Un shortcode de Hugo sería inmune a Pandoc, pero requeriría su variante `.markdown.md` (ver «Salida para LLMs»); hoy no existe.
+
+
 ## Menús de navegación
 
 **Header**: Yo, Blog, Buscar (`/buscar/`), Temas (`/tags/`), Tutoriales (`/categories/tutoriales/`), Paquetes (`/categories/paquetes/`), Aprende R (externo), Cursos, Apps (externo), Datos (externo), Enlaces
@@ -750,6 +776,179 @@ El override raíz `layouts/partials/meta.html` genera `<title>`, la descripción
 ## Tema y colores
 
 Ver [references/theme.md](references/theme.md) para paleta de colores, tipografía y SCSS.
+
+
+## Diagramas con HTML (cuadros, flujos, cajas anidadas, íconos)
+
+Además de Mermaid, el blog tiene diagramas hechos a mano con HTML y clases de `assets/custom.scss` (bloque cerca de `.contenedor-iconos`, antes de «teclas de teclado»). Ejemplos reales: `blog/shiny/index.md`, `blog/desarrollo_paquetes/index.md`, `blog/r_introduccion/r_basico/intro_basica.qmd`. Preferir estos diagramas para esquemas simples y consistentes con el estilo del blog (fondo morado translúcido); Mermaid para grafos más complejos.
+
+**Reglas de escritura**
+- **En `.qmd`**: envolver todo el diagrama en un raw block ```` ```{=html} ```` (si no, Pandoc descarta los `<div>` y sus clases; ver «HTML y bloques crudos en `.qmd`»). En `.md` van directo, sin raw block.
+- Dentro del HTML **no funciona markdown**: usar `<code>`, `<em>`, `<b>`/`<strong>`.
+- No indentar con 4+ espacios líneas que sigan a una línea en blanco (en `.md` se interpretan como bloque de código). Indentar con 2 espacios y cerrar siempre cada `<div>`.
+- Después del diagrama, poner una `{{< bajada "..." >}}` si necesita leyenda (en `.qmd`, fuera del raw block).
+- Colores: nunca hardcodear; las clases ya los traen (`#A985C640` claro translúcido, `#9069c0ff` oscuro con texto `#EAD1FA`). Íconos: Font Awesome (`<i class='fas fa-file-code'></i>`).
+- Estilos en línea solo para ajustes puntuales (`flex-wrap`, `min-width`, `text-align`); si un patrón se repite, pasarlo a `custom.scss`.
+
+**Clases disponibles**
+
+| Clase | Qué hace |
+|---|---|
+| `.cuadro` | Caja morada translúcida, `padding` 12×14, `margin` 12, borde redondeado. Se puede anidar (caja dentro de caja) |
+| `.cuadro-vertical` | Caja centrada, `min-width: 200px`, para flujos verticales |
+| `.cuadro-vertical-oscuro` | Igual, pero morado oscuro con texto claro (para destacar pasos de inicio/fin) |
+| `.flecha` | Flecha `↓` entre cuadros verticales |
+| `.cuadros-verticales` | Contenedor flex en columna, centrado, `max-width: 400px` |
+| `.cuadros-horizontales` | Contenedor flex en fila, centrado, `gap: 12px` (no hace wrap: agregar `style="flex-wrap: wrap"` si hay más de 3 cuadros) |
+| `.icono-v` | Ícono grande (200%) con texto en negrita debajo, en columna |
+| `.icono-cuadro` | Caja morada que agrupa varios `.icono-v` en fila (`gap: 24px`) |
+| `.contenedor-iconos` | `inline-flex` en columna; sirve para poner un título (carpeta) sobre un `.icono-cuadro`. Va dentro de `<div style="text-align: center;">` |
+
+### 1. Flujo vertical (arriba hacia abajo)
+
+```html
+<div class="cuadros-verticales">
+  <div class="cuadro-vertical">script</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical">comandos</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical">consola ejecuta</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical">resultado en consola</div>
+</div>
+```
+
+Variante: alternar `.cuadro-vertical-oscuro` (primer y último paso) con `.cuadro-vertical` (pasos intermedios), como en `desarrollo_paquetes`. Para texto con código: `<div class="cuadro-vertical"><code>renderText()</code> crea la salida</div>`.
+
+### 2. Flujo horizontal (izquierda a derecha)
+
+```html
+<div class="cuadros-horizontales">
+  <div class="cuadro"><code>selectInput("selector")</code></div>
+  <span style="font-size: 1.6em;">→</span>
+  <div class="cuadro"><code>input$selector</code></div>
+</div>
+```
+
+Para más de 3 pasos: `<div class="cuadros-horizontales" style="flex-wrap: wrap; text-align: center;">` (en pantallas angostas conviene preferir el flujo vertical).
+
+### 3. Cajas dentro de cajas (jerarquía)
+
+Anidar `.cuadro`; el título del contenedor va como `<b>` dentro del cuadro exterior:
+
+```html
+<div style="max-width: 400px; margin: auto;">
+  <div class="cuadro">
+    <b>Global:</b> código general que aplica a toda la app
+    <div class="cuadro"><b>Interfaz (UI):</b> disposición de los elementos visuales</div>
+    <div class="cuadro"><b>Server:</b> lógica y cálculos</div>
+  </div>
+</div>
+```
+
+Un título con ícono sobre la caja (como el archivo `app.R` en el post de Shiny):
+
+```html
+<div style="margin-left: 22px;">
+  <i class='fas fa-file-code' style='font-size: 200%; vertical-align: middle;'></i>
+  <span style="padding: 4px; font-weight: bold;">App.R</span>
+</div>
+```
+
+### 4. Cajas anidadas con flechas (esquema de relaciones)
+
+Combinar `.cuadro` con `display: flex` en línea (patrón de «app → UI ⇄ server» en `shiny`):
+
+```html
+<div style="display: flex; justify-content: center; margin: 24px 0;">
+  <div class="cuadro" style="margin: 0; text-align: center;">
+    <strong>app</strong>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+      <div class="cuadro" style="margin: 0; text-align: center; min-width: 90px;">
+        <strong>UI</strong>
+        <div class="cuadro" style="margin: 8px 0 0 0;">inputs</div>
+        <div class="cuadro" style="margin: 8px 0 0 0;">outputs</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 1.4em; padding: 0 4px;">
+        <span>→</span>
+        <span>←</span>
+      </div>
+      <div class="cuadro" style="margin: 0; text-align: center; min-width: 90px;">
+        <strong>server</strong>
+        <div class="cuadro" style="margin: 8px 0 0 0;">render</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+Dentro de un cuadro que contiene otros cuadros, poner `margin: 0` (o `margin: 8px 0 0 0` en los hijos) para que no se acumulen márgenes de 12px.
+
+### 5. Archivos y carpetas con íconos
+
+Un archivo suelto:
+
+```html
+<div class="icono-v">
+  <i class='fas fa-file-code'></i>
+  <span>app.R</span>
+</div>
+```
+
+Carpeta con archivos dentro (título arriba, archivos agrupados en caja):
+
+```html
+<div style="text-align: center;">
+  <div class="contenedor-iconos">
+    <div>
+      <i class='fas fa-folder' style='font-size: 200%; vertical-align: middle;'></i>
+      <span style="padding: 4px; font-weight: bold;">Proyecto</span>
+    </div>
+    <div class="icono-cuadro">
+      <div class="icono-v"><i class='fas fa-file-code'></i><span>app.R</span></div>
+      <div class="icono-v"><i class='fas fa-file'></i><span>funciones.R</span></div>
+      <div class="icono-v"><i class='fas fa-file-excel'></i><span>datos.xls</span></div>
+    </div>
+  </div>
+</div>
+```
+
+Íconos usados: `fa-folder`, `fa-file`, `fa-file-code`, `fa-file-alt`, `fa-file-excel`.
+
+### 6. Lista de archivos con descripción (estructura de un paquete)
+
+`.icono-cuadro` en columna, con una fila flex por elemento: ícono con ancho mínimo fijo (para alinear) y texto al lado.
+
+```html
+<div style="text-align: center;">
+  <div class="contenedor-iconos">
+    <div>
+      <i class='fas fa-folder' style='font-size: 200%; vertical-align: middle;'></i>
+      <span style="padding: 4px; font-weight: bold;">paquete</span>
+    </div>
+    <div class="icono-cuadro" style="flex-direction: column; gap: 16px; text-align: left;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="icono-v" style="min-width: 110px;">
+          <i class='fas fa-file-alt'></i>
+          <span>DESCRIPTION</span>
+        </div>
+        <span>Metadatos y dependencias del paquete.</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="icono-v" style="min-width: 110px;">
+          <i class='fas fa-folder'></i>
+          <span>R/</span>
+        </div>
+        <span>Carpeta con scripts de las funciones del paquete.</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Verificación
+
+Tras renderizar un `.qmd`, abrir el `index.md` y confirmar que los `<div class="...">` siguen ahí (si desaparecieron, falta el raw block `{=html}`). Revisar el resultado con `blogdown::serve_site()`, incluyendo un ancho de pantalla angosto. Si se agrega una clase nueva, ponerla en `assets/custom.scss` (no inline) y agregarla a la tabla de arriba.
 
 
 ## Diagramas Mermaid

@@ -302,6 +302,42 @@ div.cuadros-verticales code {
 }
 
 
+/* teclas de teclado (estilo Apple) */
+$teclas-fondo: #EAD1FA;
+$teclas-tecla: #D1B2E7;
+$teclas-texto: #684A84;
+
+.teclas {
+  background-color: $teclas-fondo;
+  border-radius: 8px;
+  padding: 18px 14px;
+  margin: 20px 0 0 0;
+  display: flex; justify-content: center; gap: 10px;
+}
+
+.tecla {
+  position: relative;
+  box-sizing: border-box;
+  width: 96px; height: 84px;
+  background-color: $teclas-tecla;
+  color: $teclas-texto;
+  border-radius: 14px;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  line-height: 1;
+
+  .tecla-nombre {
+    position: absolute; bottom: 8px; left: 12px; font-size: 15px;
+  }
+  .tecla-simbolo {
+    position: absolute; top: 8px; right: 12px; font-size: 18px;
+  }
+}
+
+.tecla-centro {
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+}
+
+
 .shiny-fake {
   background-color: white;
   padding: 12px;

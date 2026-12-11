@@ -709,12 +709,12 @@ Hasta ahora tenemos algo como esto:
 <div class="cuadros-verticales">
   <div class="cuadro">
     <code>output$casos_region</code> que identifica la salida para poder usarla
-  <div class="cuadro">
-    <code>renderText()</code> que <em>renderiza</em> el código de R en una salida HTML para la app
-  <div class="cuadro">
-  código de R que produce lo que queremos mostrar
-  </div>
-  </div>
+    <div class="cuadro">
+      <code>renderText()</code> que <em>renderiza</em> el código de R en una salida HTML para la app
+      <div class="cuadro">
+        código de R que produce lo que queremos mostrar
+      </div>
+    </div>
   </div>
 </div>
 
@@ -741,22 +741,19 @@ Pasamos a tener esto:
 
 <div class="cuadros-verticales">
   <div class="cuadro">
-    app.R
-  
-  <div class="cuadro">
-  <b>UI</b>
-   <div class="cuadro">
-    <code>textOutput()</code> que ubica la salida en la interfaz de la app
-   </div>
-  </div>
-  
-  <div class="cuadro">
-  <b>server</b>
-   <div class="cuadro">
-    <code>renderText()</code> que <em>renderiza</em> la salida a partir de código R
-   </div>
-  </div>
-  
+    <b>app.R</b>
+    <div class="cuadro">
+      <b>UI</b>
+      <div class="cuadro">
+        <code>textOutput()</code> que ubica la salida en la interfaz de la app
+      </div>
+    </div>
+    <div class="cuadro">
+      <b>server</b>
+      <div class="cuadro">
+        <code>renderText()</code> que <em>renderiza</em> la salida a partir de código R
+      </div>
+    </div>
   </div>
 </div>
 

@@ -3,6 +3,7 @@ title: Introducción al lenguaje de programación R
 subtitle: Tutorial paso a paso para empezar a programar en R desde cero
 author: Bastián Olea Herrera
 date: '2024-11-16'
+modified: '2026-12-11'
 format:
   hugo-md:
     output-file: index
@@ -24,8 +25,6 @@ execute:
 ---
 
 
-## Introducción a R
-
 {{< icono-lateral "fa-brands fa-r-project" >}}
 
 Este tutorial contiene instrucciones paso a paso para aprender los aspectos más básicos del lenguaje R. Va dirigida a personas **sin ningún conocimiento previo** de R, así que si quieres aprender R desde cero, ¡sigue este tutorial!
@@ -38,17 +37,19 @@ Si sigues estas instrucciones de principio a fin, aprenderás a:
 - Comprender los distintos [tipos de datos](#tipos-de-datos) que existen en R,
 - Manejar las [operaciones fundamentales](#primeras-operaciones-en-r) para todo análisis en R: objetos, comparaciones, asignaciones, vectores, y funciones.
 
-La idea de esta guía es aproximarnos a los **principios básicos de R**, en partes pequeñas y con ejemplos simples, para poder entenderlos más fácilmente.
+{{< cuadro "La idea de esta guía es aproximarnos a los **principios básicos de R**, en partes pequeñas y con ejemplos simples, para poder entenderlos más fácilmente." >}}
 
 {{< icono "star" >}} Una vez que entendamos estos principios básicos, veremos que son aplicables a bases de datos de cientos o millones de observaciones simultáneamente, sin demasiada diferencia!
 
-Entender estos aspectos básicos del lenguaje es fundamental para que, en un futuro cercano, puedas usar R para analizar datos, [crear visualizaciones](/blog/ggplot2/), [generar reportes](/blog/quarto_reportes/), [hacer tablas de datos](/blog/tablas_gt/), [desarrollar aplicaciones](/blog/shiny/), y mucho más!
+Entender estos aspectos básicos del lenguaje es fundamental para que, en un futuro cercano, puedas usar R para analizar datos, [crear visualizaciones](./blog/ggplot2/), [generar reportes](./blog/quarto_reportes/), [hacer tablas de datos](./blog/tablas_gt/), [desarrollar aplicaciones](./blog/shiny/), y mucho más!
+
+{{< imagen "featured.png" >}}
 
 ### Instalación de R
 
 {{< icono-lateral "circle-down" >}}
 
-Para **instalar R**, el lenguaje de programación, y además RStudio, el programa que te ayuda a trabajar con el lenguaje, dirígete a este post donde doy todas las instrucciones: [Primer paso: Instalar R](/blog/r_introduccion/instalar_r/)
+Para **instalar R**, el lenguaje de programación, y además RStudio, el programa que te ayuda a trabajar con el lenguaje, dirígete a este post donde doy todas las instrucciones: [Primer paso: Instalar R](./blog/r_introduccion/instalar_r/)
 
 Pero en resumen, lo que necesitamos es instalar el lenguaje de programación R:
 
@@ -61,9 +62,7 @@ Y luego, instalar también el programa RStudio para poder usar el lenguaje de pr
 
 ### RStudio
 
-{{< icono-lateral "desktop" >}}
-
-RStudio es el programa (o IDE) que instalarás en tu computadora para usar el lenguaje R. Una vez que [hayamos instalado R y R Studio](/blog/r_introduccion/instalar_r/), abrimos RStudio.
+RStudio es el programa (o IDE) que instalarás en tu computadora para usar el lenguaje R. Una vez que [hayamos instalado R y R Studio](./blog/r_introduccion/instalar_r/), abrimos RStudio.
 
 {{< info "Si por cualquier motivo no puedes instalar RStudio, puedes usarlo en la nube mediante un navegador web con el servicio [Posit Cloud](https://posit.cloud)." >}}
 
@@ -71,31 +70,60 @@ En tu computador, RStudio debería verse más o menos así:
 
 ![](rstudio.png)
 
-Vemos que RStudio tiene cuatro paneles. Si al abrirlo solo ves tres, es porque todavía no hay ningún script abierto; en la siguiente sección vamos a crear uno. De izquierda a derecha, y de arriba a abajo, los paneles principales son:
+Vemos que RStudio tiene cuatro paneles.
+
+{{< aviso "Si solo ves tres paneles, es porque todavía no hay ningún _script_ abierto. En la siguiente sección vamos a crear uno!" >}}
+
+De izquierda a derecha, y de arriba a abajo, los paneles principales son:"
 
 1.  **Panel de scripts:** aquí tenemos nuestros archivos de texto con nuestro código. Podemos tener varias pestañas de distintos archivos de texto.
 2.  **Panel de entorno:** acá veremos los objetos que vayamos creando, que pueden ser números, texto, tablas de datos, funciones, gráficos y otros.
 3.  **Panel de consola:** en la consola se imprimen los resultados que arroja R a partir del código que ejecutamos en los scripts. También podemos ejecutar código directamente en la consola.
 4.  **Panel de archivos:** en este panel podemos navegar los archivos y carpetas de nuestro proyecto y/o computador. Este panel también tiene pestañas para ver los gráficos que creemos (*Plots*), los paquetes instalados (*Packages*) y la ayuda de R (*Help*).
 
-{{< cuadro "Recientemente, se agregó un [asistente de IA a RStudio](/blog/posit_assistant/), llamado Posit Assistant, que te puede ayudar a programar e interpretar datos y resultados!" >}}
+{{< cuadro "Recientemente, se agregó un [asistente de IA a RStudio](/blog/posit_assistant/), llamado Posit Assistant, que te puede ayudar a programar e interpretar datos y resultados! Puedes abrirlo con el botón en la parte superior derecha. " >}}
 {{< relacionada "/blog/posit_assistant/" >}}
 
 ### Scripts
 
 {{< icono-lateral "file-code" >}}
 
-Al trabajar en R, realizamos nuestros análisis y pruebas mediante scripts. Los **scripts** son archivos de texto que terminan en `.R`. En estos archivos de texto escribimos nuestro código, intentando tener una instrucción por línea.
+Al trabajar en R, realizamos nuestros análisis y pruebas mediante *scripts.* Los **scripts** son archivos de texto que terminan en `.R`. En estos archivos de texto escribimos nuestro código, intentando tener una instrucción por línea.
 
-{{< icono "keyboard" >}} Para crear un script, en el menú superior de RStudio vamos a *File \> New File \> R Script*, o presionamos las teclas `comando + shift + N` en Mac y `control + shift + N` en Windows. También puedes usar el botón *New Blank File* del panel de archivos. Para guardarlo, presionamos `comando + S` en Mac o `control + S` en Windows, y le ponemos un nombre que termine en `.R`.
+{{< icono "keyboard" >}} Para crear un script, en el menú superior de RStudio vamos a *File \> New File \> R Script*, o presionamos las teclas `comando + shift + N` en Mac y `control + shift + N` en Windows. Para guardarlo, presionamos `comando + S` en Mac o `control + S` en Windows, y le ponemos un nombre que termine en `.R`.
 
-Una vez que tenemos el script abierto, ejecutamos las instrucciones línea por línea, poniendo el cursor de texto en la línea que deseamos ejecutar, y presionando el botón *"Run"* (arriba a la derecha en el panel de scripts), o bien, presionando las teclas `comando + enter` en Mac y `control + enter` en Windows.
+Una vez que tenemos el script abierto, ejecutamos las instrucciones línea por línea, poniendo el cursor de texto en la línea que deseamos ejecutar, y presionando el **botón *"Run"*** (arriba a la derecha en el panel de scripts), o bien, presionando las teclas `comando + enter` en Mac y `control + enter` en Windows.
 
-Al ejecutar una línea o instrucción, el comando se va a enviar a la consola, que es el panel de abajo donde se muestran las operaciones realizadas, y la consola va a retornar la respuesta o resultado.
+<div class="teclas">
+<div class="tecla"><span class="tecla-simbolo">&#8984;</span><span class="tecla-nombre">command</span></div>
+<div class="tecla"><span class="tecla-simbolo">&#8617;</span><span class="tecla-nombre">enter</span></div>
+</div>
+{{< bajada "Atajo de teclado para ejecutar la línea actual en Mac" >}}
+<div class="teclas">
+<div class="tecla"><span class="tecla-simbolo">&#8963;</span><span class="tecla-nombre">control</span></div>
+<div class="tecla"><span class="tecla-simbolo">&#8617;</span><span class="tecla-nombre">enter</span></div>
+</div>
+{{< bajada "Atajo de teclado para ejecutar la línea actual en Windows" >}}
 
-La **consola** es la forma directa de interactuar con el lenguaje R. En ella, las instrucciones se escriben, un comando a la vez, y se presiona *enter* para enviar los comandos. La consola va a responder un resultado efímero, que sirve para que lo puedas revisar de forma rápida, pero no queda registrado en ninguna parte.
+Al **ejecutar** una línea o instrucción, el comando se va a enviar a la **consola**, que es el panel de abajo donde se muestran las operaciones realizadas, y la consola va a retornar la respuesta o resultado.
 
-Si escribimos nuestros comandos en scripts, los comandos van a quedar guardados en texto para que los puedas volver a ejecutar, revisar, etc.
+La **consola** es la forma directa de interactuar con el lenguaje R. En ella, las instrucciones se escriben, un comando a la vez, y se presiona *enter* para enviar los comandos.
+
+{{< info "La consola va a dar un resultado efímero, que sirve para que lo puedas ver rápido, pero no queda guardado. Tú tienes que escribir código que guarde tus resultados!" >}}
+<div class="cuadros-verticales">
+  <div class="cuadro-vertical">Script de R</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical-oscuro">Escribir comandos</div>
+  <div class="flecha">↓</div>
+    <div class="cuadro-vertical-oscuro">Ejecutar comandos</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical">R procesa en la consola</div>
+  <div class="flecha">↓</div>
+  <div class="cuadro-vertical">La consola entrega el resultado</div>
+</div>
+{{< bajada "Flujo de ejecución: los comandos del script se envían a la consola de R, que los ejecuta y muestra el resultado" >}}
+
+Si escribimos nuestros comandos en scripts, los comandos van a quedar guardados en texto para que los puedas volver a ejecutar, revisar, etc. Así vas a poder [reproducir tus análisis!](./blog/2025-11-13/)
 
 {{< relacionada "/blog/r_introduccion/proyectos/" >}}
 
@@ -103,7 +131,9 @@ Si escribimos nuestros comandos en scripts, los comandos van a quedar guardados 
 
 {{< icono-lateral "comment" >}}
 
-Una particularidad de los scripts, es que si una línea contiene un signo gato `#`, todo lo que esté después del gato se transformará en un **comentario**. Esto significa que lo que esté después del signo **no se ejecuta**, y por lo tanto, puedes escribir lo que quieras. Los comentarios pueden ir en una línea propia, o al final de una línea de código:
+Si una línea de tus scripts contiene un *signo gato* `#`, todo lo que esté después del gato se transformará en un **comentario**. Esto significa que lo que esté después del signo **no se ejecuta**, y por lo tanto, puedes escribir lo que quieras.
+
+Los comentarios pueden ir en una línea propia, o al final de una línea de código:
 
 ``` r
 # esto es un comentario, R no lo ejecuta
@@ -112,7 +142,8 @@ Una particularidad de los scripts, es que si una línea contiene un signo gato `
 
     [1] 4
 
-{{< info "Se recomienda que dejes comentarios en tus scripts (iniciando una línea con el _signo gato_), para ir dejando registro de las cosas que estás haciendo, tus ideas y objetivos, correcciones, preguntas, y aclaraciones, debido a que es muy fácil confundirse o olvidarse de lo que se está haciendo. Para convertir una línea en comentario (o quitarle el comentario) rápidamente, selecciónala y presiona `comando + shift + C` en Mac, o `control + shift + C` en Windows." >}}
+{{< cuadro "Se recomienda que dejes comentarios en tus scripts (iniciando una línea con el _signo gato_), para ir dejando registro de las cosas que estás haciendo, tus ideas y objetivos, ya que es muy fácil olvidarse de lo que se está haciendo." >}}
+{{< info "Para convertir una línea en comentario (o quitarle el comentario) rápidamente, selecciónala y presiona `comando + shift + C` en Mac, o `control + shift + C` en Windows." >}}
 
 ## Primeras operaciones en R
 
@@ -124,11 +155,11 @@ Ahora que tenemos nuestro R y RStudio preparados, empezaremos a utilizar R para 
 
 {{< icono-lateral "square-poll-vertical" >}}
 
-Un *dato* es una unidad mínima de información. Puede ser un número, una palabra, o incluso un dato que falta o que se desconoce (más adelante veremos cómo se representa esto). Esta clasificación es lo que se denomina el *tipo* de un dato, y el tipo de un dato determina, en cierto modo, lo que podemos hacer con él.
+Un *dato* es una unidad mínima de información. Puede ser un número, una palabra, o incluso un dato que falta o que se desconoce (`NA`). Esta clasificación es lo que se denomina el *tipo* de un dato, y el tipo de un dato determina, en cierto modo, lo que podemos hacer con él.
 
 Los tipos principales son:
 
-*Numéricos:*
+***Numéricos:***
 
 ``` r
 1
@@ -140,24 +171,28 @@ Con los datos numéricos se pueden realizar todo tipo de operaciones matemática
 
 {{< aviso "En R el separador de decimales es el **punto**, no la coma: el número tres coma uno se escribe `3.1`. Si escribes `3,1`, R va a entender otra cosa y probablemente obtendrás un error." >}}
 
-*Carácter* o *texto:*
+\_\*\*Carácter\_ o \_texto:\*\*\_
 
 ``` r
 "hola"
 ```
 
-Los textos van entre comillas, y pueden contener cualquier carácter dentro.
+Los textos van entre comillas, y pueden contener cualquier carácter dentro. Pueden representar nombres de ciudades, de personas, categorías de alguna variable, etc.
 
-*Lógicos:*
+***Lógicos:*** <span id="tipo-logico"></span>
 
 ``` r
 TRUE
 FALSE
 ```
 
-Los datos de tipo lógico son una forma de representar una condición verdadera o falsa.
+Los datos de tipo lógico son una forma de representar una condición verdadera o falsa. Por ejemplo, si una variable se llama `tiene_mascota`, `TRUE` o `FALSE` indicarían si se cumple o no para cada caso.
 
-En el lenguaje R, todo lo que existe es un **objeto**: los números, los textos y, como veremos más adelante, también las tablas de datos, los gráficos y las funciones. En lo que hemos visto hasta ahora, el objeto y su contenido son equivalentes (`1` es igual a `1`), pero pronto veremos cómo ponerle un *nombre* a un dato para guardarlo y reutilizarlo.
+{{< detalles "Sobre los objetos" >}}
+
+En el lenguaje R, todo lo que existe es un **objeto**: los números, los textos y, como veremos más adelante, también las tablas de datos, los gráficos y las funciones. En lo que hemos visto hasta ahora, el objeto y su contenido son equivalentes (`1` es igual a `1`), pero pronto veremos cómo ponerle un *nombre* a un dato para guardarlo y reutilizarlo!
+
+{{< /detalles >}}
 
 ### Operaciones matemáticas
 
@@ -199,7 +234,7 @@ En estos dos bloques, el primero es la operación que hicimos, y el segundo es e
 
 Si escribimos estas operaciones en un script, podemos ejecutar las instrucciones en cualquier orden y cuando deseemos. Sólo debemos ir poniendo el cursor de texto en la línea que queramos y ejecutarla. O bien, podemos seleccionar varias líneas y ejecutarlas todas al mismo tiempo, teniendo cuidado de seleccionar las operaciones completas[^1].
 
-Como el tipo de los datos determina las operaciones que podemos realizar, veremos que hay ciertas operaciones que no podemos hacer con ciertos datos. Si intentamos sumar dos datos de tipo carácter (texto), obtenemos un error, que dice que estamos usando un dato que no es numérico.
+Como el tipo de los datos determina las operaciones que podemos realizar, veremos que hay ciertas operaciones que no podemos hacer con ciertos datos. Si intentamos sumar dos datos de tipo carácter (texto), obtenemos un **error**, que dice que estamos usando un dato que no es numérico.
 
 ``` r
 "1" + "1"
@@ -208,19 +243,15 @@ Como el tipo de los datos determina las operaciones que podemos realizar, veremo
     Error in `"1" + "1"`:
     ! non-numeric argument to binary operator
 
-{{< info "R te va a entregar tres tipos de mensajes: los **errores**, que detienen la ejecución (como el de arriba); las **advertencias** (_warnings_), que avisan que algo podría estar mal pero igualmente entregan un resultado; y los **mensajes**, que solo entregan información. Ante un error, lo más útil es leer el mensaje con calma: casi siempre dice qué fue lo que pasó." >}}
-
-Es importante saber con qué tipo de datos estamos trabajando, para poder saber las herramientas que tenemos de nuestra disposición, o bien, para planificar qué hacer para poder hacer lo que necesitamos con los datos que tenemos.
-
-Con esta primera operaciones matemáticas podemos entender que en un script escribimos instrucciones y las vamos ejecutando. Al ir ejecutando operaciones consecutivas vamos estructurando nuestro análisis.
+{{< info "La consola de R te va a entregar tres tipos de mensajes: los **errores**, que detienen la ejecución (como el de arriba); las **advertencias** (_warnings_), que solamente avisan que algo podría estar mal, y los **mensajes**, que solo entregan información." >}}
 
 ### Comparaciones
 
 {{< icono-lateral "scale-unbalanced" >}}
 
-Las comparaciones son una de las operaciones computacionales más básicas, pero a su vez pueden ser muy poderosas.
+Las comparaciones son una de las **operaciones computacionales más básicas**, pero a su vez pueden ser muy poderosas.
 
-En una comparación, se utilizan símbolos específicos que realizan operaciones, llamados operadores, para pedirle a R que compare distintos datos.
+En una comparación, se utilizan símbolos específicos que realizan operaciones, llamados **operadores**, para pedirle a R que compare distintos datos.
 
 Al comparar datos, la respuesta obtenida siempre va a ser `TRUE` o `FALSE`, dependiendo de si la comparación se cumple o no.
 
@@ -232,9 +263,11 @@ Por ejemplo: ¿es 1 igual a 1?
 
     [1] TRUE
 
-La *igualdad* se escribe `==`, y se usa para evaluar si dos cifras son iguales. En este caso, la comparación entre 1 y 1 retorna `TRUE` (verdadero), porque 1 es igual a 1.
+La *igualdad* se escribe `==`, y se usa para evaluar si dos cifras son iguales. En este caso, la comparación entre 1 y 1 retorna `TRUE` (verdadero), porque 1 es igual a 1!
 
-{{< aviso "Un error muy común es escribir un solo signo igual (`=`) cuando queremos comparar. El signo `=` sirve para asignar o para entregar argumentos a una función, mientras que para **comparar** siempre hay que usar dos signos iguales (`==`)." >}}
+{{< aviso "Un error común es escribir un solo signo igual (`=`) cuando queremos comparar. Para **comparar** siempre hay que usar dos signos iguales (`==`)!" >}}
+
+Intentemos otra comparación:
 
 ``` r
 1 == 2
@@ -294,7 +327,7 @@ También existen los operadores mayor o igual, y menor o igual:
 
     [1] TRUE
 
-Además, podemos combinar varias comparaciones con los operadores lógicos: `&` (*y*: se deben cumplir ambas condiciones), `|` (*o*: se debe cumplir al menos una) y `!` (*no*: invierte el resultado).
+Además, podemos combinar varias comparaciones con los operadores lógicos: `&` (el operador *y* que significa que se deben cumplir ambas condiciones a la vez), `|` (operador *o* que significa que se debe cumplir al menos una) y `!` (operador *no*, que invierte el resultado).
 
 ``` r
 5 > 3 & 5 < 10 # 5 es mayor que 3 y menor que 10
@@ -318,32 +351,46 @@ Además, podemos combinar varias comparaciones con los operadores lógicos: `&` 
 
 {{< icono-lateral "file-circle-plus" >}}
 
-Anteriormente, mencionamos que los datos son objetos. Un objeto puede contener información de cualquier tipo, y lo relevante es que podemos crear todos los objetos que queramos para realizar nuestros análisis.
+Un **objeto** en R puede contener información de cualquier tipo, y la gracia es que podemos crear todos los objetos que queramos para realizar nuestros análisis.
 
-¿Cómo crear un objeto? Creamos un objeto *asignando* un dato o valor a un nombre. Es decir, tenemos un dato, y queremos que ese dato esté contenido en un nuevo objeto, el cual tendrá un nombre específico.
+*¿Cómo crear un objeto?* Creamos un objeto *asignando* un dato o valor a un *nombre.* Es decir, tenemos un dato, y queremos que ese dato esté contenido en un nuevo objeto, el cual tendrá un nombre específico. Así podemos llamar al nombre para obtener lo que asignamos en él.
 
-Para crear un objeto usamos el **operador de asignación**: `<-`. Es una flecha que apunta desde el dato hacia el nombre, y se lee como *"guarda este dato en este nombre"*.
+Para **crear un objeto** usamos el operador de **asignación**: `<-`. Es una flecha que apunta desde el dato hacia el nombre, y se lee como *"guarda en este nombre estos datos"*.
 
-{{< icono "keyboard" >}} Escribir la flecha a mano es incómodo, así que RStudio tiene un atajo de teclado: `option + -` en Mac, y `alt + -` en Windows.
+Por ejemplo:
 
-<!-- {{< imagen "atajo_asignacion.png" "400px" >}} -->
-<!-- {{< bajada "Atajos de teclado para escribir el operador de asignación en Mac (arriba) y en Windows (abajo)" >}} -->
+``` r
+nombre <- "Basti"
+```
 
-En R también se puede asignar con un signo igual (`=`), pero por convención se prefiere usar la flecha `<-`, para no confundirlo con la comparación `==` ni con los argumentos de las funciones, que veremos más adelante.
+{{< bajada "En el objeto `nombre`, guarda el dato que contiene el texto `'Basti'`." >}}
+{{< info "Los nombres de objetos no pueden contener espacios ni símbolos extraños, solo letras, números y guiones bajos." >}}
 
-Al crear un objeto nuevo, el objeto va a tener un nombre: el símbolo que va a contener el dato, y por medio del cual vamos a llamar el dato contenido en el objeto.
+#### Crear objetos
 
-Todos los objetos tienen un nombre, el cual debe ser una sola palabra sin espacios, y puede contener símbolos como guión bajo, tildes, eñes y números, pero **no puede empezar con un número**. Además, R distingue entre mayúsculas y minúsculas: `edad` y `Edad` serían dos objetos distintos.
+Al crear un objeto nuevo, el objeto va a tener un nombre: el *símbolo* que va a contener el dato, y por medio del cual vamos a llamar al dato contenido en el objeto.
 
-{{< info "Una buena práctica es escribir los nombres en minúscula y separar las palabras con guión bajo, como en `edad_promedio` o `precio_total`. Esto se conoce como _snake case_, y hace que el código sea más fácil de leer." >}}
+``` r
+nombre <- "Basti"
 
-*Crear objeto:*
+nombre
+```
+
+    [1] "Basti"
+
+La consola retorna el dato contenido en el objeto!
+
+{{< info "Una buena práctica es escribir los nombres en minúscula y separar las palabras con guión bajo, como en `edad_promedio` o `precio_total`. También que los nombres sean descriptivos! La idea es que sepas más o menos lo que contienen." >}}
+
+Creemos otro objeto:
 
 ``` r
 año <- 1993
 ```
 
-De este modo, podemos *guardar* un dato en un objeto para usarlo más adelante.
+De esta forma guardamos un dato para usarlo más adelante.
+
+{{< info "Al crear un objeto, aparece en el panel de entorno o _Environment,_ en el panel superior derecho de RStudio." >}}
 
 Para ver los contenidos del objeto, simplemente lo llamamos por su nombre:
 
@@ -352,8 +399,6 @@ año
 ```
 
     [1] 1993
-
-Al crear un objeto, aparece en el panel de entorno o *Environment,* en el panel superior derecho de RStudio.
 
 Podemos usar los objetos para realizar operaciones matemáticas, porque llamar a un objeto reutiliza el dato que está dentro de ese objeto:
 
@@ -364,19 +409,32 @@ año + 10
     [1] 2003
 
 ``` r
-2024 - año
+2027 - año
 ```
 
-    [1] 31
+    [1] 34
 
 Podemos crear un nuevo objeto a partir de un cálculo, escribiendo un cálculo y asignándolo a un nuevo objeto:
 
 ``` r
-edad <- 2024 - año
+edad <- 2027 - año
 edad
 ```
 
-    [1] 31
+    [1] 34
+
+{{< icono "keyboard" >}} Escribir la flecha a mano es incómodo, así que RStudio tiene un atajo de teclado: `option + -` en Mac, y `alt + -` en Windows.
+
+<div class="teclas">
+<div class="tecla"><span class="tecla-simbolo">&#8997;</span><span class="tecla-nombre">option</span></div>
+<div class="tecla tecla-centro">-</div>
+</div>
+{{< bajada "Atajo de teclado para escribir el operador de asignación en Mac" >}}
+<div class="teclas">
+<div class="tecla"><span class="tecla-nombre">alt</span></div>
+<div class="tecla tecla-centro">-</div>
+</div>
+{{< bajada "Atajo de teclado para escribir el operador de asignación en Windows" >}}
 
 ### Ejemplos de objetos
 
@@ -386,15 +444,17 @@ Para practicar con la idea de que los objetos son símbolos que contienen datos,
 
 En este ejemplo, definiremos unas cifras que representan el cálculo de un presupuesto.
 
-Primero, definimos varios datos. Cuando un dato hace referencia a un aspecto real de algo, ya sea una propiedad o cualidad, se le denomina *variable,* debido a que estas cualidades no son fijas, sino que cambian en las distintas situaciones, contextos o realidades.
+Primero, definimos varios datos. Cuando un dato hace referencia a un aspecto real de algo, ya sea una propiedad o cualidad, se le denomina *variable,* debido a que estas cualidades no son fijas, sino que cambian en las distintas observaciones, contextos o realidades.
+
+{{< info "En estadística, una _variable_ es una característica que medimos (como la edad o el ingreso) y que, en una tabla de datos, corresponderá a una **columna**." >}}
+
+Creamos un `presupuesto`, y definimos dos objetos más: `pizza` y `bebida`, cada una con su precio.
 
 ``` r
 presupuesto <- 100000
 pizza <- 12000
 bebida <- 2500
 ```
-
-{{< info "La palabra _variable_ se usa con dos sentidos. En programación, a veces se le dice _variable_ a un objeto que guarda un valor, como `pizza`. En estadística, una _variable_ es una característica que medimos (como la edad o el ingreso) y que, en una tabla de datos, corresponde a una **columna**. En este tutorial usamos la palabra en el primer sentido, pero cuando empieces a trabajar con tablas de datos la vas a ver casi siempre en el segundo." >}}
 
 Restamos todos los objetos para ver cuánto queda de presupuesto:
 
@@ -467,7 +527,7 @@ restante
 
 {{< icono "lightbulb" >}} La gracia de hacerlo así es que facilita la posibilidad de ir modificando los precios de los objetos, sus cantidades, y luego volver a ejecutar todas las líneas para llegar al resultado actualizado.
 
-{{< icono "pencil" >}} *Ejercicio:*
+{{< icono "pencil" >}} ***Ejercicio:***
 
 - Intenta volver al principio del ejemplo, donde se definen las variables, y modifica el precio de alguna. Luego, vuelve a ejecutar los cálculos para llegar al nuevo monto restante.
 - Intenta reescribir este último ejemplo, pero haciendo que las cantidades de pizzas y bebidas sean también variables que se definan al principio del cálculo, junto con el resto de las variables. Define estas nuevas variables con valores distintos, y llega al nuevo resultado.
@@ -482,32 +542,29 @@ bebida <- 2500
 cantidad_pizzas <- 3
 cantidad_bebidas <- 4
 
-total <- pizza * cantidad_pizzas + bebida * cantidad_bebidas
+total <- (pizza * cantidad_pizzas) + (bebida * cantidad_bebidas)
 restante <- presupuesto - total
 restante
 ```
 
 {{< /detalles >}}
-
-------------------------------------------------------------------------
-
-Si bien estos ejemplos pueden parecer muy básicos, la estructura de análisis más complejos sigue patrones bastante similares a los que estamos viendo ahora.
-
-------------------------------------------------------------------------
+{{< cuadro "🍕 Si bien estos ejemplos pueden parecer muy básicos estamos aprendiendo las bases que nos permitirán realizar procesos de análisis más complejos siguiendo los mismos principios!" >}}
 
 ## Vectores
 
 {{< icono-lateral "chart-column" >}}
 
-Hasta este punto, hemos visto operaciones sobre un solo dato a la vez; es decir, sobre objetos que contienen un solo elemento. Pero en la vida real, probablemente queremos realizar cálculos sobre múltiples datos a la vez, ya sea desde hojas de cálculos, planillas o bases de datos.
+Hasta este punto, hemos visto operaciones sobre un solo dato a la vez; es decir, sobre objetos que contienen un solo elemento.
 
-Los objetos en R pueden tener múltiples propiedades. Una de estas es su largo. Un objeto que contiene un solo dato es un objeto de largo 1. Los **vectores** en R son objetos que contienen una secuencia de datos, una cadena de valores.
+Pero en la vida real, probablemente queremos realizar cálculos sobre múltiples datos a la vez, ya sea desde planillas Excel o enormes bases de datos.
 
-{{< info "En R no existen los datos sueltos: un número como `5` es, en realidad, un vector de largo 1. Por eso todo lo que veremos sobre vectores también aplica a los datos individuales que hemos usado hasta ahora." >}}
+Los **vectores** en R son objetos que contienen una secuencia de datos, una cadena de valores. Una propiedad de los vectores es su *largo:* un vector que contiene un solo dato es un objeto de largo 1.
 
-Los vectores tienen elementos, tienen un largo, y tienen un tipo.
+Los vectores tienen elementos, tienen un largo, y tienen un [tipo](#tipos-de-datos).
 
-Podemos crear un vector de forma manual con la función `c()`:
+#### Crear vectores
+
+Podemos **crear un vector** con la función `c()`:
 
 ``` r
 c(1, 2, 3, 4, 5, 6, 7, 8)
@@ -515,9 +572,9 @@ c(1, 2, 3, 4, 5, 6, 7, 8)
 
     [1] 1 2 3 4 5 6 7 8
 
-En este bloque de código hemos creado un vector, una secuencia de valores que tiene ocho elementos.
+La función `c()` *combina* valores en un vector que los contiene. En la línea de código anterior creamos un vector, una secuencia de valores, que tiene 8 elementos.
 
-En un vector podemos almacenar datos arbitrarios, siempre y cuando sean todos del mismo tipo.
+{{< icono "circle-info" >}} En un vector podemos almacenar cualquier dato, siempre y cuando sean **todos del mismo tipo**.
 
 ``` r
 c(40, 2, 7, 345)
@@ -531,7 +588,9 @@ c("a", "b", "c", "d")
 
     [1] "a" "b" "c" "d"
 
-Si queremos crear un vector que contenga una secuencia continua de números, podemos usar el operador `:` entre el número de inicio y el número final de la secuencia:
+#### Secuencias de números
+
+Si queremos crear un vector que contenga una **secuencia continua de números**, podemos usar el operador `:` entre el número de inicio y el número final de la secuencia:
 
 ``` r
 1:10 # números de 1 al 10
@@ -545,6 +604,8 @@ Si queremos crear un vector que contenga una secuencia continua de números, pod
 
      [1] 1990 1991 1992 1993 1994 1995 1996 1997 1998 1999 2000 2001 2002 2003 2004
     [16] 2005 2006 2007 2008 2009 2010
+
+#### Operaciones sobre vectores
 
 Podemos realizar **operaciones** sobre los vectores, dado que son secuencias de datos, y la operación se va a aplicar a todos sus elementos:
 
@@ -606,7 +667,9 @@ edades == 30
 
     [1] FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
 
-Para acceder a uno de los valores específicos de un vector, usamos las sintaxis de corchetes. Dentro de corchetes ponemos el elemento o elementos del vector que queremos extraer.
+#### Filtrar vectores
+
+<span id="filtrar-vectores"></span>Para acceder a uno de los valores específicos de un vector, usamos las sintaxis de **corchetes**. Dentro de corchetes ponemos el elemento o elementos del vector que queremos extraer.
 
 ``` r
 edades[3]
@@ -620,9 +683,39 @@ edades[1:3]
 
     [1] 25 27 30
 
+Aquí obtuvimos el tercer elemento del vector `edades`, y luego los elementos del 1 al 3, usando un vector.
+
+Así como accedemos a los elementos de un vector usando corchetes con el número de la posición del elemento, también podemos **filtrar un vector** entregando en los corchetes un [vector lógico](#tipo-logico) (`TRUE`/`FALSE`):
+
+``` r
+ejemplo <- c(1, 2, 3)
+
+ejemplo[c(FALSE, FALSE, TRUE)]
+```
+
+    [1] 3
+
+Creamos un vector de 3 elementos, y le entregamos *falso, falso,* y *verdadero*, por lo que el resultado es solamente el tercer elemento del vector.
+
+¿Para qué sirve esto? Para usar el resultado de una comparación u otra operación para filtrar los vectores!
+
+``` r
+filtro <- edades > 30
+
+edades[filtro]
+```
+
+    [1] 45 37 46 54
+
+En este ejemplo filtramos el vector `edades` para que solamente nos entregue aquellas que son mayores a 30!
+
+{{< info "Este es el mismo principio que usaremos luego para filtrar bases de datos!" >}}
+
 ### Tipos de datos en vectores
 
 Por definición, los valores de los vectores en R son todos de un mismo tipo. Esto se debe a que queremos realizar operaciones sobre los vectores, y como las operaciones dependen del tipo de cada dato (no podríamos sumar letras), garantizar que los vectores sean de un mismo tipo permite que siempre podamos realizar operaciones en todos sus elementos.
+
+{{< info "Éste es uno de esos casos donde R limita lo que puedes hacer para evitarte dolores de cabeza más adelante. Créeme!" >}}
 
 Cuando creamos un vector de distintos tipos de datos, R va a reducirlo por defecto a un solo tipo, mediante un proceso llamado **coerción**:
 
@@ -632,7 +725,7 @@ c(1, 2, 3, 4, "cinco")
 
     [1] "1"     "2"     "3"     "4"     "cinco"
 
-Si notamos la salida de la consola, podemos ver que los números aparecen envueltos en comillas, porque la presencia de un elemento de tipo carácter dentro del vector hizo que todos los demás elementos fueran convertidos a carácter.
+Si notamos la salida de la consola, podemos ver que los números aparecen envueltos en comillas, porque la presencia de un elemento de tipo carácter dentro del vector hizo que todos los demás elementos fueran convertidos a carácter!
 
 La coerción sigue un orden: los datos lógicos se convierten a numéricos, y los numéricos se convierten a carácter, porque el texto es el tipo que puede representar a todos los demás:
 
@@ -647,6 +740,8 @@ c(1, "a", TRUE) # todo pasa a ser texto
 ```
 
     [1] "1"    "a"    "TRUE"
+
+Mish!
 
 ### Ejemplos de vectores
 
@@ -665,8 +760,8 @@ edades
 Si el objeto resultante le sumamos 10, podemos obtener las edades que tendrían estas personas 10 años después.
 
 ``` r
-edades_en_10_años <- edades + 10
-edades_en_10_años
+edades_futuras <- edades + 10
+edades_futuras
 ```
 
     [1] 42 37 48 54 35
@@ -676,16 +771,61 @@ edades_en_10_años
 Tenemos un vector con precios de productos, y un objeto que contiene un determinado valor, que sería el presupuesto que tenemos. Queremos saber qué productos son más baratos que el presupuesto. Entonces, comparamos los elementos del vector `precios` con el `presupuesto`:
 
 ``` r
+# definir precios
 precios <- c(10500, 26990, 9900, 56700, 12350, 12000, 24990)
+
+# definir presupuesto
 presupuesto <- 15000
-precios < presupuesto
+
+# ver qué precios son menores al presupuesto
+comparacion <- precios < presupuesto
+
+comparacion
 ```
 
     [1]  TRUE FALSE  TRUE FALSE  TRUE  TRUE FALSE
 
 El resultado es un vector de valores lógicos que indican si el precio es menor o no que el presupuesto.
 
-Podemos usar ese resultado para filtrar el vector `precios`, porque cada valor verdadero o falso se corresponde con el valor de la misma posición en el vector original. Es decir, el primer elemento del vector `precios` es menor al `presupuesto`, el segundo no, el tercero sí, etc. Así podemos obtener exactamente los datos que cumplen la condición:
+Podemos usar ese resultado para [**filtrar** el vector](#filtrar-vectores) `precios`, porque cada valor verdadero o falso se corresponde con el valor de la misma posición en el vector original. Es decir, el primer elemento del vector `precios` es menor al `presupuesto`, el segundo no, el tercero sí, etc. Comprobémoslo:
+
+``` r
+precios
+```
+
+    [1] 10500 26990  9900 56700 12350 12000 24990
+
+``` r
+comparacion
+```
+
+    [1]  TRUE FALSE  TRUE FALSE  TRUE  TRUE FALSE
+
+Veamos el primer valor de `precios`:
+
+``` r
+precios[1]
+```
+
+    [1] 10500
+
+El primer valor es 10500, y el primer elemento del vector `comparacion` es:
+
+``` r
+comparacion[1]
+```
+
+    [1] TRUE
+
+Y como la comparación retorna puros verdaderos o falsos...
+
+``` r
+precios < presupuesto
+```
+
+    [1]  TRUE FALSE  TRUE FALSE  TRUE  TRUE FALSE
+
+Entonces podemos obtener exactamente los precios que cumplen la condición si les entregamos la comparación de precios como filtro del vector `precios`:
 
 ``` r
 precios[precios < presupuesto]
@@ -703,19 +843,19 @@ Esto funciona porque, como habíamos mencionado antes, se pueden seleccionar ele
 
 {{< icono-lateral "magnifying-glass-chart" >}}
 
-Las **funciones** son pequeños programas que se aplican a nuestros objetos o vectores.
+Las **funciones** son pequeños programas que podemos aplicar a nuestros objetos o vectores, y posteriormente a columnas de nuestras bases de datos, o a las bases de datos completas.
 
-El uso de funciones es la ventana que nos abre posibilidades a nuevas herramientas y análisis, porque dentro de ellas se pueden ejecutar operaciones e instrucciones mucho más complejas que las que hemos visto hasta el momento.
+{{< icono "star" >}} Las funciones nos van a permitir crear herramientas útiles y realizar procesos complejos sobre nuestros datos, porque dentro de ellas se pueden ejecutar operaciones mucho más complejas que las que hemos visto hasta el momento!
 
-Una función es una herramienta que recibe ciertos datos de entrada, llamados **argumentos**, y a partir de ellos entrega un resultado.
+Una función es una herramienta que recibe ciertos datos de entrada, llamados **argumentos**, y a partir de ellos entrega un resultado. Por ejemplo:
 
 ``` r
 funcion(argumento_1, argumento_2, ...)
 ```
 
-Dependiendo de lo que haga la función, dentro de ella podemos poner varias cosas: uno o varios vectores, tablas de datos, u objetos más complejos que veremos adelante.
+Dependiendo de lo que haga la función, en sus argumentos podemos poner varias cosas: uno o varios vectores, tablas de datos, u objetos más complejos que veremos adelante.
 
-Una función sencilla es la función `mean()`, que calcula el promedio de los valores de un vector:
+Una función sencilla es la función `mean()`, que calcula el **promedio** de los valores de un vector:
 
 ``` r
 mean(c(10, 20, 39))
@@ -723,12 +863,16 @@ mean(c(10, 20, 39))
 
     [1] 23
 
+Ejemplo con un vector:
+
 ``` r
 cifras <- c(1, 5, 4, 7, 8, 4, 3, 2, 9, 0, 2)
 mean(cifras)
 ```
 
     [1] 4.090909
+
+Ahora un ejemplo con años, con los que se calculan edades, y luego se calcula el promedio de edad:
 
 ``` r
 años <- c(1992, 1997, 1986, 1980, 1999, 2010, 1993, 1976)
@@ -772,7 +916,7 @@ sum(edades) # suma
 
 {{< relacionada "/blog/estadisticos_descriptivos/" >}}
 
-También hay funciones que no realizan cálculos sobre los datos, sino que nos dicen otra cosa sobre ellos:
+También hay funciones que no realizan cálculos sobre los datos, sino que nos dicen *cosas* sobre ellos. Por ejemplo, el **largo** de un vector:
 
 ``` r
 length(edades)
@@ -780,7 +924,7 @@ length(edades)
 
     [1] 8
 
-Algo que podría ser importante de confirmar, como hemos visto, sería el tipo de un vector. Para esto, existen varias funciones:
+Algo que podría ser importante de confirmar, como hemos visto, sería el **tipo** de un vector. Para esto, existen varias funciones:
 
 ``` r
 class(edades)
@@ -788,7 +932,7 @@ class(edades)
 
     [1] "numeric"
 
-La función permite saber la clase de un objeto, que es una propiedad de los objetos relacionada a su tipo. En este caso retorna *numeric,* porque se trata de números, pero en realidad el tipo es otro:
+La función `class()` permite saber la clase de un objeto, que es una propiedad de los objetos relacionada a su *tipo.* En este caso retorna *numeric,* porque se trata de números, pero en realidad el tipo es otro:
 
 ``` r
 typeof(edades)
@@ -796,9 +940,9 @@ typeof(edades)
 
     [1] "double"
 
-Esto ocurre porque los números pueden ser de distintos tipos: los números enteros se guardan como *integer*, y el resto de los números, que pueden tener decimales, como *double*. Pero es suficiente con saber si es o no numérico para la mayoría de los casos.
+Esto ocurre porque los **números en R** pueden ser de distintos tipos: los números enteros se guardan como *integer*, y el resto de los números, que pueden tener decimales, como *double* (y hay varios tipos más complejos!). Pero en general suficiente con saber si un objeto es o no numérico.
 
-{{< detalles "Ver más sobre integer y double" >}}
+{{< detalles "Ver más sobre _integer_ y _double_" >}}
 
 El tipo *double* es el formato que usa R por defecto para los números: se llama así porque es un número de *doble precisión*, y puede guardar tanto decimales como números enteros. Por eso `c(1, 2)` es de tipo *double*, aunque no tenga decimales. El tipo *integer* aparece, por ejemplo, cuando creamos secuencias con el operador `:`:
 
@@ -816,6 +960,7 @@ typeof(1:2)
 
 En ambos casos `is.numeric()` retorna `TRUE`, por lo que en la práctica se pueden usar de la misma forma.
 
+{{< relacionada "/blog/2026-07-21/" >}}
 {{< /detalles >}}
 
 Otras funciones permiten consultar si un objeto es de un tipo específico:
@@ -847,7 +992,7 @@ numeros_2
 
     [1]  1  2  3  4 NA
 
-{{< icono "triangle-exclamation" >}} Notamos que R nos entrega una alerta: dice que hay `NA` introducidos por coerción. Los valores **`NA`** son también llamados valores *perdidos* o *ausentes*, y representan información que falta o que se desconoce. En este caso, el último elemento del vector es convertido a un dato perdido, porque el texto *perro* no se corresponde realmente con ningún número.
+{{< icono "triangle-exclamation" >}} R nos entrega una **alerta**: dice que hay `NA` introducidos por *coerción.* Los valores **`NA`** son también llamados valores *perdidos* o *ausentes*, y representan información que falta o que se desconoce. En este caso, el último elemento del vector es convertido a un dato perdido, porque el texto *perro* no puede convertirse a ningún número 🐕
 
 Para saber si un dato es `NA` usamos la función `is.na()`. Esto es importante porque comparar con `NA` usando `==` no funciona: el resultado de cualquier comparación con un dato desconocido es también desconocido.
 
@@ -920,7 +1065,7 @@ numeros <- 1:10000000
 sample(numeros, size = 1)
 ```
 
-    [1] 7929306
+    [1] 5720430
 
 La función recibe como primer argumento el vector de elementos, y como segundo argumento la cantidad de elementos que queremos obtener al azar.
 
@@ -934,7 +1079,7 @@ Los argumentos se pueden entregar **por nombre** (como en `size = 1`) o **por po
 sample(numeros, size = 4)
 ```
 
-    [1] 2234720 4921365 1273838 7056345
+    [1] 5325278 7928545 2983272 5448968
 
 {{< /detalles >}}
 
@@ -1032,7 +1177,7 @@ animales <- c("gato", "mapache", "castor", "pollo", "ratón", "pudú")
 paste("el animal más lindo es el", sample(animales, 1))
 ```
 
-    [1] "el animal más lindo es el pollo"
+    [1] "el animal más lindo es el castor"
 
 ### Redondear datos
 
