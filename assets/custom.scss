@@ -537,6 +537,12 @@ $teclas-texto: #684A84;
 
 
 /* diagramas mermaid */
+svg.mermaid-js {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 .nodes .label, .nodes rect, .nodes path {
   fill: #553a75 !important;
   stroke: #553a75 !important;
@@ -568,6 +574,23 @@ $teclas-texto: #684A84;
 
 .nodes .cluster-label span p {
   color: #543A73 !important;
+}
+
+.node rect, .node circle, .node ellipse, .node polygon, .node path {
+  fill: #553a75 !important;
+  stroke: #553a75 !important;
+  stroke-width: 0;
+}
+
+.nodeLabel code {
+  background-color: #8a6ab0 !important;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+
+.edgeLabel p {
+  background-color: #DEC4F2 !important;
+  color: #543A74 !important;
 }
 
 

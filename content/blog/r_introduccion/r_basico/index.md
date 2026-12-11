@@ -8,6 +8,8 @@ format:
   hugo-md:
     output-file: index
     output-ext: md
+    mermaid:
+      theme: neutral
 weight: 3
 series: Introducción a R
 slug: []
@@ -25,6 +27,11 @@ execute:
   error: true
 ---
 
+
+<meta name="mermaid-theme" content="neutral"/>
+<script  src="intro_basica_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script  src="intro_basica_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link  href="intro_basica_files/libs/quarto-diagram/mermaid.css" rel="stylesheet" />
 
 {{< icono-lateral "fa-brands fa-r-project" >}}
 
@@ -44,7 +51,7 @@ Si sigues estas instrucciones de principio a fin, aprenderás a:
 
 Entender estos aspectos básicos del lenguaje es fundamental para que, en un futuro cercano, puedas usar R para analizar datos, [crear visualizaciones](/blog/ggplot2/), [generar reportes](/blog/quarto_reportes/), [hacer tablas de datos](/blog/tablas_gt/), [desarrollar aplicaciones](/blog/shiny/), y mucho más!
 
-{{< imagen "featured.png" >}}
+{{< imagen "featured.png" "400px" >}}
 
 ### Instalación de R
 
@@ -1066,7 +1073,7 @@ numeros <- 1:10000000
 sample(numeros, size = 1)
 ```
 
-    [1] 3766485
+    [1] 7620307
 
 La función recibe como primer argumento el vector de elementos, y como segundo argumento la cantidad de elementos que queremos obtener al azar.
 
@@ -1080,7 +1087,7 @@ Los argumentos se pueden entregar **por nombre** (como en `size = 1`) o **por po
 sample(numeros, size = 4)
 ```
 
-    [1] 8553235   59173 8059965 1109489
+    [1] 2361344  276004 8467224 5239520
 
 {{< /detalles >}}
 
@@ -1178,7 +1185,7 @@ animales <- c("gato", "mapache", "castor", "pollo", "ratón", "pudú")
 paste("el animal más lindo es el", sample(animales, 1))
 ```
 
-    [1] "el animal más lindo es el pudú"
+    [1] "el animal más lindo es el castor"
 
 ### Redondear datos
 
@@ -1199,26 +1206,36 @@ round(mean(edades), digits = 1)
 
 {{< icono-lateral "code-branch" >}}
 
-Una función condicional permite hacer algo si se cumple o no una condición. Esto que puede sonar sencillo puede resultar tremendamente útil.
+Una función condicional permite hacer algo si se cumple o no una condición. Esto es un principio de lógica demasiado útil para procesar datos y programar. Las condicionales sirven para **recodificar** datos (cambiar ciertos valores por otros), para corregir datos (si se cumple una condición, parchar con otro valor), o **crear nuevas variables**.
 
-En la función `ifelse()`, el primer argumento es una comparación, y luego hay que especificar dos argumentos más: el primero es lo que queremos si la comparación es *verdadera*, y lo segundo es lo que queremos si la comparación es *falsa*. La expresión *"if else"* viene del inglés y significa en castellano "si se cumple esto, haz esto; si no, haz esto otro".
+La expresión *"if else"* significa "si se cumple esto, haz esto; si no, haz esto otro". En R, la función `ifelse()` tiene como primer argumento una **comparación**, y luego hay dos argumentos más: el primero es lo que queremos si la comparación es *verdadera*, y lo segundo es lo que queremos si la comparación es *falsa*.
 
-La función `ifelse()` evalúa la condición en cada elemento de un vector, por lo que sirve para clasificar datos. Es distinta de la sentencia `if () {} else {}`, que sirve para controlar el flujo de un programa y evalúa una sola condición a la vez.
+<figure class=''>
 
-Por ejemplo, evaluamos si un número es mayor a 5, y si es así, retornamos la palabra *alto,* y si no, retornamos la palabra *bajo*:
+<pre class="mermaid mermaid-js">flowchart TD
+  I[&quot;&lt;code&gt;ifelse()&lt;/code&gt;&quot;] --&gt; A{&quot;comparación&lt;br&gt;&lt;code&gt;numero &gt; 4&lt;/code&gt;&quot;}
+  A --&gt;|&quot;sí (&lt;code&gt;TRUE&lt;/code&gt;)&quot;| B[&quot;&lt;code&gt;#34;alto#34;&lt;/code&gt;&quot;]
+  A --&gt;|&quot;no (&lt;code&gt;FALSE&lt;/code&gt;)&quot;| C[&quot;&lt;code&gt;#34;bajo#34;&lt;/code&gt;&quot;]
+</pre>
+
+</figure>
+
+Por ejemplo, evaluamos si un número es mayor a 4, y si es así, retornamos la palabra *alto,* y si no, retornamos la palabra *bajo*:
 
 ``` r
 numero <- 10
-ifelse(numero > 5, 
-       yes = "alto", no = "bajo")
+ifelse(numero > 4, 
+       yes = "alto", 
+       no = "bajo")
 ```
 
     [1] "alto"
 
 ``` r
 numero <- 3
-ifelse(numero > 5, 
-       yes = "alto", no = "bajo")
+ifelse(numero > 4, 
+       yes = "alto", 
+       no = "bajo")
 ```
 
     [1] "bajo"
@@ -1247,7 +1264,9 @@ sum(dulces_2 == "muchos") # cantidad de personas que comieron "muchos" dulces
 
 {{< info "Esto funciona porque, al hacer operaciones matemáticas, R trata los valores lógicos como números: `TRUE` vale 1 y `FALSE` vale 0. Por eso, sumar el resultado de una comparación cuenta cuántos elementos cumplen la condición." >}}
 
-Con este otro ejemplo, aprenderemos a usar el operador de inclusión, `%in%`, que determina si cada elemento de un vector está dentro de otro conjunto de elementos. Creamos un vector con colores, y un segundo vector que contiene un subgrupo de esos colores: los que yo considero más lindos. Luego, usamos `%in%` para saber cuáles de los elementos del primer vector están dentro del grupo de colores lindos:
+Con este otro ejemplo, aprenderemos a usar el **operador de inclusión**, `%in%`, que determina si cada elemento de un vector está dentro de otro conjunto de elementos.
+
+Creamos un vector con colores, y un segundo vector que contiene un subgrupo de esos colores: los que yo considero más lindos. Luego, usamos `%in%` para saber cuáles de los elementos del primer vector están dentro del grupo de colores lindos:
 
 ``` r
 colores <- c("rojo", "verde", "azul", "rosado", "amarillo", 
@@ -1259,7 +1278,7 @@ colores %in% lindos
 
      [1] FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE FALSE FALSE FALSE
 
-Luego, aplicaremos el mismo principio, pero dentro de un `ifelse()`, para asignarle la categoría lindo o feo a cada uno de los colores:
+Luego, aplicaremos el mismo principio pero dentro de un `ifelse()`, para asignarle la categoría *lindo* o *feo* a cada uno de los colores:
 
 ``` r
 opinión <- ifelse(colores %in% lindos, 
@@ -1272,9 +1291,10 @@ opinión
      [1] "feos"   "feos"   "feos"   "lindos" "feos"   "lindos" "feos"   "feos"  
      [9] "feos"   "feos"  
 
-Finalmente, podemos hacer una tabla con los resultados, o una suma condicionada, para saber cuántos colores caen en cada categoría:
+Finalmente, podemos hacer una tabla para ver los conteos, y suma condicionada para saber cuántos colores caen en cada categoría:
 
 ``` r
+# tabla
 table(opinión)
 ```
 
@@ -1283,28 +1303,26 @@ table(opinión)
          8      2 
 
 ``` r
+# texto con resultados
 paste("Hay", sum(opinión == "feos"), "colores feos,",
       "y", sum(opinión == "lindos"), "colores lindos")
 ```
 
     [1] "Hay 8 colores feos, y 2 colores lindos"
 
-{{< info "La función `ifelse()` es parte de R base, es decir, viene incluida en R sin instalar nada. Cuando trabajamos con tablas de datos, el paquete `{dplyr}` ofrece `if_else()`, una versión más estricta con los tipos de datos, y `case_when()`, que permite evaluar varias condiciones a la vez en vez de solo dos." >}}
 {{< relacionada "/blog/r_introduccion/dplyr_mutate/" >}}
-
-------------------------------------------------------------------------
 
 ## Conclusión
 
-Si bien en estas instrucciones no aprendimos a analizar datos, **comprender los principios de programación es fundamental para pasar al análisis de datos**, porque así tienes las herramientas para resolver dudas recurrentes y una familiaridad con elementos básicos del lenguaje que es necesaria. Por ejemplo, saber lo que es un vector, o entender las particularidades de los tipos o clases, ahorra caer en los errores más recurrentes de personas que entran a R a trabajar directamente con tablas de datos sin entender qué está pasando internamente.
+Si bien en estas instrucciones no aprendimos a analizar datos, **comprender los principios de programación es fundamental para pasar al análisis de datos**, porque así tienes las herramientas para resolver dudas recurrentes y una familiaridad con elementos básicos del lenguaje que es necesaria.
 
-El entender cómo funcionan estas pequeñas herramientas, y familiarizarse con su uso nos facilitará bastante la aplicación del lenguaje al procesamiento de tablas, bases de datos, y otras situaciones en las que podemos aplicar R para ayudarnos y para producir resultados.
+Esto nos **evita caer en errores comunes** que pasan cuando nos tiramos a trabajar directamente con bases de datos sin entender qué está pasando por debajo.
 
 {{< etiqueta "básico" >}}
-{{< cuadro "Si entendiste este tutorial y quieres pasar al siguiente nivel, revisa [**Herramientas básicas para programar con R**](/blog/r_introduccion/r_intermedio) para aprender cómo aplicar lo que aprendiste dentro de flujos de procesamiento de datos más complejos. Luego podrías atreverte a intentar con este otro tutorial, en el cual se abarcan herramientas básicas de manipulación de datos: [**Introducción a {dplyr} con datos de población**](/blog/r_introduccion/tutorial_dplyr_censo/)." >}}
+{{< cuadro "Si entendiste este tutorial y quieres pasar al siguiente nivel, revisa [**Herramientas básicas para programar con R**](/blog/r_introduccion/r_intermedio) para aprender cómo aplicar lo que aprendiste dentro de flujos de procesamiento de datos más complejos. Luego podrías atreverte a intentar con este otro tutorial sobre trabajo con datos en R: [**Introducción a `dplyr` con datos de población**](/blog/r_introduccion/tutorial_dplyr_censo/)." >}}
 {{< relacionada "/blog/r_introduccion/r_intermedio/" >}}
 {{< relacionada "/blog/r_introduccion/dplyr_intro/" >}}
-{{< relacionada "/blog/r_introduccion/recursos_r/" "Para seguir aprendiendo" >}}
+{{< categoria "tutoriales" >}}
 {{< cafecito >}}
 {{< cursos >}}
 
