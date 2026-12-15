@@ -15,6 +15,10 @@ tags:
   - loops
   - automatización
   - gráficos
+excerpt: >-
+  Usa un bucle o _loop_ de R para generar títulos, párrafos y gráficos de forma
+  automática dentro de un reporte Quarto, en vez de escribir cada sección a
+  mano. Muy útil para generar reportes repetitivos de forma eficiente!
 ---
 
 
@@ -135,19 +139,19 @@ for (especie in unique(iris$Species)) {
 
 ### Especie setosa
 
-<img loading="lazy" src="quarto_loop.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-1.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-1.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **setosa** es: 1.9
 
 ### Especie versicolor
 
-<img loading="lazy" src="quarto_loop.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-2.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-2.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **versicolor** es: 5.1
 
 ### Especie virginica
 
-<img loading="lazy" src="quarto_loop.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-3.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-3.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **virginica** es: 6.9
 

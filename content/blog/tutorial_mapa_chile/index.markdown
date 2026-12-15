@@ -607,7 +607,7 @@ datos_regiones |>
 ```
 
 ```
-## ℹ A partir de la limpieza de texto, se limpiaron 13 de 16 regiones: Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Coquimbo, Valparaíso, Metropolitana de Santiago, Ñuble, La Araucanía, Los Ríos, Los Lagos, Aysén del General Carlos Ibáñez del Campo y Magallanes y de la Antártica Chilena
+## ℹ A partir de la limpieza de texto, se limpiaron 13 de 16 regiones: Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Coquimbo, Valparaíso, Metropolitana de Santiago, Ñuble, La Araucanía, Los Ríos y 3 comunas más
 ```
 
 ```
@@ -663,6 +663,11 @@ datos_regiones |>
 ## 15 Aysén del General Carlos Ibáñez del Campo   1502            11
 ## 16 Magallanes y de la Antártica Chilena        2485            12
 ```
+
+{{< paquete "Paquete `{territorial}`"
+  "https://bastianolea.github.io/territorial/"
+  "https://bastianolea.github.io/territorial/logo.png"
+  "Herramientas para facilitar el procesamiento de datos de comunas y regiones de Chile con R, ofreciendo funciones para validación de comunas, limpiar nombres de comunas, ordenar regiones, y más." >}}
 
 
 #### Unir datos con mapa

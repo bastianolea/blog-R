@@ -15,6 +15,7 @@ tags:
   - loops
   - automatización
   - gráficos
+excerpt: "Usa un bucle o _loop_ de R para generar títulos, párrafos y gráficos de forma automática dentro de un reporte Quarto, en vez de escribir cada sección a mano. Muy útil para generar reportes repetitivos de forma eficiente!"
 ---
 
 
@@ -30,36 +31,17 @@ Dentro de un _chunk_ de código, podemos usar funciones que entreguen como outpu
 
 Usaremos el paquete `{pander}` para que el chunk de R retorne contenido en Markdown que Quarto interpretará como parte del documento gracias a la opción `#| results: "asis"` que tenemos que definir al principio del chunk:
 
-
-``` r
+```{r}
+#| warning: false
 library(dplyr)
-```
-
-```
-## 
-## Attaching package: 'dplyr'
-```
-
-```
-## The following objects are masked from 'package:stats':
-## 
-##     filter, lag
-```
-
-```
-## The following objects are masked from 'package:base':
-## 
-##     intersect, setdiff, setequal, union
-```
-
-``` r
 library(pander)
 ```
 
 Como primer ejemplo, tendremos un vector que contiene tres elementos de texto. Para generar el contenido de nuestro documento, queremos generar un título y un párrafo por cada elemento de texto del vector. Entonces, hacemos un loop que vaya iterando por cada elemento del vector, y para cada elemento va a crear un título, un pequeño párrafo, e insertar un emoji:
 
+```{r}
+#| results: asis
 
-``` r
 animales <- c("gato", "mapache", "castor")
 
 # unir nombres de columnas en un texto
@@ -83,36 +65,6 @@ for (animal in animales) {
 ```
 
 
-#### Título: gato
-
-
-Este texto fue generado por `{pander}` dentro de un _for loop_ para el animalito gato
-
-
-
-🐈‍⬛
-
-
-#### Título: mapache
-
-
-Este texto fue generado por `{pander}` dentro de un _for loop_ para el animalito mapache
-
-
-
-🦝
-
-
-#### Título: castor
-
-
-Este texto fue generado por `{pander}` dentro de un _for loop_ para el animalito castor
-
-
-
-🦫
-
-
 ----
 
 Como podemos ver, el contenido anterior se generó automáticamente como resultado del loop. 
@@ -121,8 +73,13 @@ Las funciones `pandoc.header()` y `pandoc.p()` sumadas a la opción `results: as
 
 En este segundo ejemplo, iteraremos por los valores de una variable de un dataframe (la variable `Species` de `iris`, que tiene 3 valores posibles) y por cada valor crearemos un título, un gráfico que destaque dicho valor, y un texto que indique una cifra relacionada al valor. Luego del código veremos el contenido resultante, generado de forma automática:
 
+```{r}
+#| results: asis
+#| warning: false
+#| message: false
+#| eval: true
+#| echo: true
 
-``` r
 library(ggplot2)
 library(pander)
 library(dplyr)
@@ -168,24 +125,6 @@ for (especie in unique(iris$Species)) {
   # pandoc.horizontal.rule()
 }
 ```
-
-
-### Especie setosa
-<img src="/blog/quarto_loop/quarto_loop_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" />
-
-La observación más alta en largo de pétalos en la especie **setosa** es: 1.9
-
-
-### Especie versicolor
-<img src="/blog/quarto_loop/quarto_loop_files/figure-html/unnamed-chunk-3-2.png" alt="" width="672" />
-
-La observación más alta en largo de pétalos en la especie **versicolor** es: 5.1
-
-
-### Especie virginica
-<img src="/blog/quarto_loop/quarto_loop_files/figure-html/unnamed-chunk-3-3.png" alt="" width="672" />
-
-La observación más alta en largo de pétalos en la especie **virginica** es: 6.9
 
 Si no te funciona, recuerda que el chunk tiene que tener `#| results: "asis"` definido al principio para que el output sea el correcto.
 

@@ -13,8 +13,8 @@ categories:
 links:
   - icon: chalkboard-user
     icon_pack: fas
-    name: Participa
-    url: https://santiagorusers.github.io/posts/taller_julio_2026/
+    name: Tutorial
+    url: /blog/quarto_blog/
   - icon: video
     name: Grabación
     url: https://www.youtube.com/watch?v=S76UQMeUTuE
@@ -30,6 +30,8 @@ Para su reunión mensual del mes de julio, el [grupo de usuarias/os de R de Sant
 
 [Ya está disponible la **grabación** del taller!](#grabación-del-taller)
 
+{{< relacionada "/blog/quarto_blog/" "Sigue el tutorial" >}}
+
 Durante el taller aprenderás a crear una página web utilizando Quarto, una herramienta sencilla y potente que te permitirá mostrar tu trabajo, proyectos, publicaciones, portafolio y mucho más, y también veremos cómo subir esta página a tu propio sitio gracias a GitHub Pages, para que cualquier persona pueda verla.
 
 <i class='fas fa-laptop-code' style='font-size: 130%'></i> Antes de la reunión, asegúrate de tener:
@@ -38,6 +40,9 @@ Durante el taller aprenderás a crear una página web utilizando Quarto, una her
 * El software **Git** en tu computador [(descargar aquí)](https://git-scm.com)
 * El paquete de R **Quarto** instalado: `install.packages("quarto")`
 * Una cuenta de **GitHub** creada, ya que la utilizaremos para publicar nuestra página web!
+
+
+{{< boton "Ver tutorial del taller" "/blog/quarto_blog/" "link" >}}
 
 {{< boton "Ver diapositivas" "https://santiagorusers.github.io/taller_quarto_blog/" "fas fa-chalkboard-user" >}}
 
@@ -49,5 +54,6 @@ Durante el taller aprenderás a crear una página web utilizando Quarto, una her
 
 <iframe width="100%" height="420" style="border-radius:6px;" src="https://www.youtube.com/embed/S76UQMeUTuE?si=7vLtHwu_aA_cQYfA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
+[Los contenidos del taller fueron transcritos y organizados en este tutorial!](/blog/quarto_blog/)
 
 Nos puedes ayudar difundiendo nuestras actividades [en LinkedIn](https://www.linkedin.com/company/santiagorusers) y en [Twitter/X](https://x.com/SantiagoRusers/)

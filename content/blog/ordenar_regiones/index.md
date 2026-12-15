@@ -85,22 +85,22 @@ regiones
     # A tibble: 16 × 2
        codigo_region nombre_region                            
                <dbl> <chr>                                    
-     1             1 Tarapacá                                 
-     2             2 Antofagasta                              
-     3             3 Atacama                                  
-     4             4 Coquimbo                                 
-     5             5 Valparaíso                               
-     6             6 Libertador General Bernardo O'Higgins    
-     7             7 Maule                                    
-     8             8 Biobío                                   
-     9             9 La Araucanía                             
-    10            10 Los Lagos                                
-    11            11 Aysén del General Carlos Ibáñez del Campo
-    12            12 Magallanes y de la Antártica Chilena     
-    13            13 Metropolitana de Santiago                
-    14            14 Los Ríos                                 
-    15            15 Arica y Parinacota                       
-    16            16 Ñuble                                    
+     1            15 Arica y Parinacota                       
+     2             1 Tarapacá                                 
+     3             2 Antofagasta                              
+     4             3 Atacama                                  
+     5             4 Coquimbo                                 
+     6             5 Valparaíso                               
+     7            13 Metropolitana de Santiago                
+     8             6 Libertador General Bernardo O'Higgins    
+     9             7 Maule                                    
+    10            16 Ñuble                                    
+    11             8 Biobío                                   
+    12             9 La Araucanía                             
+    13            14 Los Ríos                                 
+    14            10 Los Lagos                                
+    15            11 Aysén del General Carlos Ibáñez del Campo
+    16            12 Magallanes y de la Antártica Chilena     
 
 Para **ordenar geográficamente las regiones de Chile** podemos crear una variable nueva, que use el código de las regiones para asignar un nuevo número que ordene las regiones de norte a sur:
 
@@ -190,7 +190,7 @@ regiones |>
   territorial::ordenar_regiones(limpiar = FALSE)
 ```
 
-{{< relacionada "/blog/territorial/" >}}
+{{< paquete "Paquete `{territorial}`"   "https://bastianolea.github.io/territorial/"   "https://bastianolea.github.io/territorial/logo.png"   "Herramientas para facilitar el procesamiento de datos de comunas y regiones de Chile con R, ofreciendo funciones para validación de comunas, limpiar nombres de comunas, ordenar regiones, y más." >}}
 
 ## Gráfico de regiones ordenadas
 
@@ -298,7 +298,7 @@ tibble::tribble(
 ```
 
 {{< relacionada "/blog/left_join/" >}}
-{{< relacionada "/blog/territorial/" >}}
+{{< paquete "Paquete `{territorial}`"   "https://bastianolea.github.io/territorial/"   "https://bastianolea.github.io/territorial/logo.png"   "Herramientas para facilitar el procesamiento de datos de comunas y regiones de Chile con R, ofreciendo funciones para validación de comunas, limpiar nombres de comunas, ordenar regiones, y más." >}}
 {{< etiqueta "mapas" >}}
 
 [^1]: Por ejempo, *Valparaíso* puede encontrarse como *Región de Valparaíso*, *De Valparaíso*, *V región de Valparaíso,* etc., y para qué hablar de O'Higgins...

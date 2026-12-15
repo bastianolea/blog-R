@@ -429,6 +429,11 @@ datos_regiones |>
   mutate(codigo_region = as_codigo_region(nombre_region))
 ```
 
+{{< paquete "Paquete `{territorial}`"
+  "https://bastianolea.github.io/territorial/"
+  "https://bastianolea.github.io/territorial/logo.png"
+  "Herramientas para facilitar el procesamiento de datos de comunas y regiones de Chile con R, ofreciendo funciones para validación de comunas, limpiar nombres de comunas, ordenar regiones, y más." >}}
+
 
 #### Unir datos con mapa
 

@@ -37,7 +37,7 @@ En este tutorial aprenderemos a realizar las tres tareas más comunes del uso de
 
 ----
 
-## Clonar un repositorio código de R en GitHub
+## Clonar un repositorio con código de R desde GitHub
 
 _Clonar_ significa descargar a tu computadora una copia idéntica de un repositorio de código alojado en la web.
 

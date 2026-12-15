@@ -560,6 +560,8 @@ datos_regiones |>
     15 Aysén del General Carlos Ibáñez del Campo   1502            11
     16 Magallanes y de la Antártica Chilena        2485            12
 
+{{< paquete "Paquete `{territorial}`"   "https://bastianolea.github.io/territorial/"   "https://bastianolea.github.io/territorial/logo.png"   "Herramientas para facilitar el procesamiento de datos de comunas y regiones de Chile con R, ofreciendo funciones para validación de comunas, limpiar nombres de comunas, ordenar regiones, y más." >}}
+
 #### Unir datos con mapa
 
 Luego de crear la variable de códigos regionales, podemos hacer la unión entre ambas tablas de datos, mapas y datos regionales, usando `left_join()`:

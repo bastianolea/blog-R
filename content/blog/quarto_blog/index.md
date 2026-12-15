@@ -88,7 +88,7 @@ Como vamos a publicar nuestro blog a través de GitHub, el primer paso es tener 
 
 Si quieres profundizar en Git y GitHub más allá de lo necesario para este tutorial, revisa mi [tutorial de Git y GitHub para R](/blog/tutorial_github/), o el libro [*Happy Git and GitHub for the useR*](https://happygitwithr.com).
 
-{{< relacionada "blog/r_introduccion/tutorial_github/" >}}
+{{< relacionada "/blog/tutorial_github/" >}}
 
 ### Configurar cuenta GitHub
 

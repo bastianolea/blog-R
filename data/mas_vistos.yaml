@@ -191,7 +191,7 @@ publicaciones:
   visitas: 34
 - ruta: /blog/left_join/
   visitas: 34
-- ruta: /blog/r_introduccion/tutorial_github/
+- ruta: /blog/tutorial_github/
   visitas: 34
 - ruta: /blog/tutorial_shinyapps/
   visitas: 33
@@ -382,7 +382,7 @@ visitas_totales:
   visitas: 123
 - ruta: /blog/unpivotr/
   visitas: 119
-- ruta: /blog/r_introduccion/tutorial_github/
+- ruta: /blog/tutorial_github/
   visitas: 118
 - ruta: /blog/nubes_de_palabras/
   visitas: 115
@@ -744,7 +744,7 @@ visitas_totales:
   visitas: 1
 - ruta: /blog/tutorial_mapa_chile/&sa=U&ved=2ahUKEwi4us6ag7qLAxU7MjQIHbOBBIMQFnoFCKIGEAE&usg=AOvVaw3RxHKYWKy9p7yla1ol94Tj/
   visitas: 1
-- ruta: /blog/quarto_blog/blog/r_introduccion/tutorial_github/
+- ruta: /blog/quarto_blog/blog/tutorial_github/
   visitas: 1
 - ruta: /blog/r_introduccion/web_scraping/blog/tutorial_gt/
   visitas: 1
