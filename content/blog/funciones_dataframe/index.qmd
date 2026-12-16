@@ -1,0 +1,23 @@
+---
+title: Crear funciones en R que afecten o modiquen un _dataframe_
+author: Bastián Olea Herrera
+date: '2026-12-16'
+slug: []
+categories: []
+tags:
+  - funciones
+draft: true
+format:
+  hugo-md:
+    output-file: index
+    output-ext: md
+execute:
+  message: false
+  warning: false
+excerpt: Resumen del post
+links:
+  - icon: file-code
+    icon_pack: fas
+    name: Código
+    url: https://github.com/bastianolea
+---

@@ -30,9 +30,9 @@ crear_publicacion(
 # crear un post con nombre
 crear_publicacion(
   title = "Blog",
-  file = "blog/lematizador/index.qmd",
-  tags = c("paquetes"),
-  categories = c("Paquetes")
+  file = "blog/funciones_dataframe/index.qmd",
+  tags = c("funciones"),
+  # categories = c("Paquetes")
 )
 
 
