@@ -8,6 +8,7 @@ categories: []
 tags:
   - quarto
   - consejos
+  - reportes
 excerpt: Si tus documentos Quarto salen pesados por tener muchos gráficos, intenta cambiar en el `YAML` el siguiente argumento para que los gráficos incluidos vayan en formato `.jpg` en vez de `.png`.
 ---
 

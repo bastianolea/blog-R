@@ -1,5 +1,5 @@
 ---
-title: Convertir un script de R con comentarios a un documento Quarto
+title: Convertir un script de R con comentarios a un reporte Quarto
 author: Bastián Olea Herrera
 date: '2024-11-10'
 slug: []
@@ -7,6 +7,7 @@ categories: []
 tags:
   - consejos
   - Quarto
+  - reportes
 links:
 - icon: r-project
   icon_pack: fab

@@ -15,6 +15,7 @@ tags:
   - loops
   - automatización
   - gráficos
+  - reportes
 excerpt: >-
   Usa un bucle o _loop_ de R para generar títulos, párrafos y gráficos de forma
   automática dentro de un reporte Quarto, en vez de escribir cada sección a

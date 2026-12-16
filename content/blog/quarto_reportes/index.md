@@ -11,6 +11,7 @@ categories:
   - Tutoriales
 tags:
   - quarto
+  - reportes
 excerpt: >-
   Quarto es una herramienta que te permite generar documentos y reportes de
   manera muy sencilla utilizando bloques de código de R. En estos reportes

@@ -9,6 +9,7 @@ tags:
   - Quarto
   - loops
   - automatización
+  - reportes
 draft: false
 format:
   hugo-md:

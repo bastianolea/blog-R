@@ -8,6 +8,7 @@ categories:
 tags:
   - quarto
   - loops
+  - reportes
 ---
 
 En este tutorial aprenderemos a crear [reportes parametrizados](https://posit.co/blog/parameterized-quarto/) con [Quarto](/blog/quarto_reportes/). Un reporte parametrizado es un reporte diseñado para que el contenido, incluyendo textos, gráficos y más, cambien al modificar una variable en su encabezado. En este sentido, por _parámetro_ nos referimos a un valor que podremos cambiar para alterar el resultado obtenido por un mismo reporte.
