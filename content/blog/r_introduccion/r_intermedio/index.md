@@ -25,8 +25,8 @@ excerpt: >-
   nuestras capacidades de análisis de datos: crear nuestras propias herramientas
   (funciones), decidir qué ocurre en nuestros procesos según los datos (control
   de flujo), y repetir operaciones automáticamente (iteraciones o _loops_).
-  Continuamos los ejemplos del tutorial de introducción a R, así que es ideal
-  para seguir aprendiendo.
+  Continuamos los ejemplos del [tutorial de introducción a
+  R](/blog/r_introduccion/r_basico/), así que es ideal para seguir aprendiendo.
 execute:
   error: true
 ---
@@ -65,7 +65,7 @@ A lo largo del tutorial vamos a ir retomando varios de los ejemplos del [tutoria
 
 {{< icono-lateral "screwdriver-wrench" >}}
 
-La creación de funciones nos abre todo un nuevo mundo en el uso de R para analizar datos: ya no dependerás de las herramientas existentes, sino que vas a **crear nuevas herramientas** adaptadas a tus necesidades!
+La creación de funciones nos abre todo un nuevo mundo en el uso de R para analizar datos: en vez de depender de las herramientas existentes, vas a poder **crear nuevas herramientas** adaptadas a tus necesidades!
 
 Con funciones vas a poder **personalizar** tus herramientas para analizar datos, y vas a poder realizar tus análisis mucho **más rápido** al recurrir a funciones que [condensen acciones repetitivas.](/blog/repetirse/)
 
@@ -469,7 +469,7 @@ edades
 
     [1] 18 24 29 31 34 36 45 49 52
 
-En este ejemplo, se aplica el [filtro al vector](/blog/r_introduccion/r_basico/#filtrar-vectores) sólo si los datos cumplen un cierto criterio.
+En este ejemplo, se aplica el [filtro al vector](/blog/r_introduccion/r_basico/#filtrar-vectores) sólo si los datos cumplen un cierto criterio. Además se emite un *warning*, una alerta que avisa al usuario/a sobre el problema sin detener la ejecución.
 
 {{< info "Se usa la función `any()` para detectar si es que existe _cualquier_ elemento dentro del vector que cumpla con el criterio de comparación." >}}
 
@@ -516,7 +516,7 @@ En el tutorial anterior aprendimos a usar [la función `ifelse()`](/blog/r_intro
 
 La diferencia es que `ifelse()` evalúa la condición para **cada elemento** de un vector, y entrega un vector de resultados, mientras que `if` necesita recibir **un solo** `TRUE` o `FALSE`, porque decide si se ejecuta o no un **bloque de código** completo.
 
-Es decir, `ifelse()` opera para todos los elementos de un vector, mienrtras que el operador `if` opera en un nivel más *general*, donde puedes hacer cosas ilimitadas dentro, incluyendo modificar el vector completo o reemplazarlo por otro.
+Es decir, `ifelse()` opera para todos los elementos de un vector, mientras que el operador `if` opera en un nivel más *general*, donde puedes hacer cosas ilimitadas dentro, incluyendo modificar el vector completo o reemplazarlo por otro.
 
 Veamos qué pasa si le entregamos a `if` una comparación sobre un vector de varios elementos:
 
@@ -597,6 +597,31 @@ Dependiendo del resultado de la comparación dentro de la función, se ejecuta s
 
 También podemos crear nuevos **argumentos** en la función que se usen en condicionales `if` para alterar la operación de la función. Así puedes hacer que tu función trabaje de forma distinta dependiendo de lo que le especifiques.
 
+Por ejemplo:
+
+``` r
+saludar <- function(
+    persona = "amistad",
+    enfasis = FALSE) {
+  
+  if (enfasis) {
+    paste("¡Hola ", persona, "!", sep = "")
+  } else if (!enfasis) {
+    paste("Hola", persona)
+  }
+}
+
+saludar("Alejandra")
+```
+
+    [1] "Hola Alejandra"
+
+``` r
+saludar("Alejandra", enfasis = TRUE)
+```
+
+    [1] "¡Hola Alejandra!"
+
 ### Varias condiciones con `else if`
 
 Para evaluar más de dos posibilidades, podemos encadenar condiciones con `else if`: si la primera condición no se cumple, se prueba la siguiente, y así sucesivamente. Al final, un `else` captura todos los casos que no coincidieron con ninguna de las condiciones anteriores.
@@ -666,13 +691,13 @@ Veamos un ejemplo:
 ``` r
 saludar <- function(
     persona = "amistad"
-    ) {
+) {
   
   if (is.numeric(persona)) {
     stop("Prohibido saludar robots")
   }
   
-  if (persona == "mapache") {
+  if (any(persona == "mapache")) {
     stop("Prohibido saludar mapaches")
   }
   
@@ -686,7 +711,7 @@ saludar("mapache")
     ! Prohibido saludar mapaches
 
 ``` r
-saludar(00101110010)
+saludar(101110010)
 ```
 
     Error in `saludar()`:
@@ -697,26 +722,6 @@ En este caso usamos dos `if` para *validar* que el argumento cumpla ciertos crit
 Esto podría servir para avisarnos claramente de problemas en nuestros datos. Validar los datos es una muy buena práctica para evitar errores!
 
 {{< relacionada "/blog/validacion_basica/" >}}
-<!-- {{< icono "pencil" >}} _**Ejercicio:**_ -->
-<!-- En el tutorial anterior [clasificamos las cantidades de dulces](/blog/r_introduccion/r_basico/#condicionales) que comieron unas personas en _muchos_ o _normal_. Crea una función llamada `clasificar_dulces()` que reciba una cantidad de dulces, y que usando `if`, `else if` y `else` entregue `"pocos"` si la cantidad es 2 o menos, `"normal"` si es 4 o menos, y `"muchos"` en cualquier otro caso. -->
-<!-- {{< detalles "Ver una posible solución" >}} -->
-<!-- ```{r clasificar_dulces} -->
-<!-- clasificar_dulces <- function(cantidad) { -->
-<!--   if (cantidad <= 2) { -->
-<!--     "pocos" -->
-<!--   } else if (cantidad <= 4) { -->
-<!--     "normal" -->
-<!--   } else { -->
-<!--     "muchos" -->
-<!--   } -->
-<!-- } -->
-<!-- clasificar_dulces(1) -->
-<!-- clasificar_dulces(3) -->
-<!-- clasificar_dulces(7) -->
-<!-- ``` -->
-<!-- Fíjate que, como usamos `if`, esta función solamente sirve para **una cantidad a la vez**. ¿Cómo podríamos aplicarla a muchas cantidades? Eso lo veremos en la siguiente sección! -->
-<!-- {{< /detalles >}} -->
-<!-- {{< etiqueta "control de flujo" >}} -->
 
 ## Bucles
 
@@ -727,11 +732,11 @@ Los bucles o *loops* son operaciones extremadamente útiles que permiten repetir
 En un *loop*, se hace una operación múltiples veces en base a un **vector** que entregues. Por cada elemento del vector, el código se ejecutará una vez. Entonces, el bucle tendrá tantos **pasos** como elementos tenga el vector.
 
 <div class="cuadros-horizontales" style="flex-wrap: wrap; text-align: center;">
-  <div class="cuadro"><b>Elementos</b><br><code>1:4</code></div>
-  <span style="font-size: 1.6em;">→</span>
-  <div class="cuadro"><b>Operación</b></div>
-  <span style="font-size: 1.6em;">→</span>
-  <div class="cuadro"><b>Repetir</b><br>4 veces</div>
+<div class="cuadro"><b>Elementos</b><br><code>1:4</code></div>
+<span style="font-size: 1.6em;">→</span>
+<div class="cuadro"><b>Operación</b></div>
+<span style="font-size: 1.6em;">→</span>
+<div class="cuadro"><b>Repetir</b><br>4 veces</div>
 </div>
 
 Cuando entregas un vector al bucle, también indicas cómo se va a llamar la **variable que representa al paso**; es decir, el objeto que va a contener el valor del vector que corresponde al paso que se está ejecutando.
@@ -767,7 +772,7 @@ for (paso in números) {
 <div class="flecha">↓</div>
 <div class="cuadro-vertical-oscuro">Fin del <em>loop</em></div>
 </div>
-{{< bajada "Funcionamiento de un loop: el código se repite una vez por cada elemento del vector" >}}
+{{< bajada "Funcionamiento de un _loop_: el código se repite una vez por cada elemento del vector" >}}
 
 En este ejemplo, creamos un vector `números` que contiene números del 1 al 4. Luego, definimos un bucle con el operador `for`, que en español se leería *"por cada"*. Lo primero que definimos luego del `for` es el nombre que tendrá cada paso, luego `in`, y luego el vector. Entonces, se leería *"por cada `paso` en `números`, ejecutar..."*.
 
@@ -781,7 +786,7 @@ Usamos *loops* cuando necesitamos repetir una operación varias veces, por ejemp
 
 - Cuando queremos guardar varios archivos con resultados separados
 - Cuando queremos cargar varios archivos distintos
-- Cuando cada paso puede fallar, y queremos tomar medidas para reparar o remediar esos erorres
+- Cuando cada paso puede fallar, y queremos tomar medidas para reparar o remediar esos errores
 - Cuando hay que hacer varias operaciones pesadas o lentas, tomando ciertas medidas como ir guardando el avance o agregar tiempo de espera entre cada una
 
 Todavía no llegamos a trabajar con datos en R (eso lo empezaremos a ver [en este tutorial](/blog/r_introduccion/dplyr_intro)), pero imaginemos que tenemos varios elementos que queremos guardar en archivos separados:
@@ -790,11 +795,11 @@ Todavía no llegamos a trabajar con datos en R (eso lo empezaremos a ver [en est
 regiones <- c("Santiago", "Valparaíso", "Coquimbo", "Atacama") 
 ```
 
-Creamos un loop que, para cada elemento, lo guarda en un archivo:
+Creamos un *loop* que, para cada elemento, lo guarda en un archivo:
 
 ``` r
 for (region in regiones) {
- 
+  
   nombre_archivo <- paste0("Datos ", region, ".csv")
   
   message(paste("guardando datos de", region, "en archivo:", nombre_archivo))
@@ -847,7 +852,7 @@ for (persona in personas) {
 
 En este caso pusimos una excepción con un `if` para que, en un paso específico del *loop*, el comportamiento sea distinto.
 
-También podemos hacer que el *loop* se salte un paso, si las condiciones lo ameritan, con la función `next()`, que hace que el loop simplemente pase al siguiente elemento:
+También podemos hacer que el *loop* se salte un paso, si las condiciones lo ameritan, con la función `next()`, que hace que el *loop* simplemente pase al siguiente elemento:
 
 ``` r
 for (persona in personas) {
@@ -942,7 +947,7 @@ Ahora usaremos un *loop* para describir varios grupos. Para eso, guardaremos los
 datos <- list(
   "curso de R" = c(1992, 1997, 1986, 1980, 1999, 1981),
   "club de tejido" = c(1960, 1971, 1975, 1968, 2000),
-  "ciclistas" = c(2001, 19933, 1998, 1970, 2005, 2002)
+  "ciclistas" = c(2001, 1993, 1998, 1970, 2005, 2002)
 )
 ```
 
@@ -961,7 +966,7 @@ datos
     [1] 1960 1971 1975 1968 2000
 
     $ciclistas
-    [1]  2001 19933  1998  1970  2005  2002
+    [1] 2001 1993 1998 1970 2005 2002
 
 Conocer información sobre ella, como su largo y sus nombres:
 
@@ -985,7 +990,7 @@ datos[["curso de R"]]
 
     [1] 1992 1997 1986 1980 1999 1981
 
-Ahora, para el *loop*, en cada paso tendremos el nombre del elemento de la lista, obtenemos los años del grupo correspondiente usando su nombre, para luego entregárselos a nuestra función:
+Ahora, para el *loop*, en cada paso tendremos el nombre del elemento de la lista, así que obtenemos los años del grupo correspondiente usando su nombre, para luego entregárselos a nuestra función:
 
 ``` r
 for (grupo in names(datos)) {
@@ -1000,7 +1005,7 @@ for (grupo in names(datos)) {
 
     [1] "El grupo 'curso de R' tiene 6 personas, con un promedio de edad de 36.8 años: un grupo más bien joven."
     [1] "El grupo 'club de tejido' tiene 5 personas, con un promedio de edad de 51.2 años: un grupo más bien adulto."
-    [1] "El grupo 'ciclistas' tiene 6 personas, con un promedio de edad de -2958.8 años: un grupo más bien joven."
+    [1] "El grupo 'ciclistas' tiene 6 personas, con un promedio de edad de 31.2 años: un grupo más bien joven."
 
 Con unas pocas líneas obtuvimos una descripción redactada de cada grupo, y si mañana llegan datos nuevos, solamente tenemos que volver a ejecutar el código. Este es el principio que nos permite automatizar análisis y reportes completos!
 
