@@ -1,7 +1,8 @@
 
 
 ## 2026/12/16
-- Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.
+
+- [Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.](/blog/2026-12-16/)
 
 ## 2026/12/03
 
