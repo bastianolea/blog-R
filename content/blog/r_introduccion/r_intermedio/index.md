@@ -39,9 +39,9 @@ execute:
 
 {{< imagen "r_intermedio_featured.png" "400px" >}}
 
-{{< icono "circle-info" >}} Este es el segundo tutorial de una [serie de materiales introductorios](./blog/r_introduccion/) para aprender el lenguaje de programación R orientado al análisis de datos.
+{{< icono "circle-info" >}} Este es el segundo tutorial de una [serie de materiales introductorios](/blog/r_introduccion/) para aprender el lenguaje de programación R orientado al análisis de datos.
 
-[En el tutorial anterior vimos los principios más fundamentales del lenguaje R](./blog/r_introduccion/r_basico/): objetos, vectores, comparaciones y funciones, para familiarizarnos con R y entender su funcionamiento básico.
+[En el tutorial anterior vimos los principios más fundamentales del lenguaje R](/blog/r_introduccion/r_basico/): objetos, vectores, comparaciones y funciones, para familiarizarnos con R y entender su funcionamiento básico.
 
 {{< relacionada "/blog/r_introduccion/r_basico/" "Tutorial anterior" >}}
 
@@ -55,7 +55,7 @@ Aprenderemos a:
 
 {{< cuadro "Hasta ahora hemos **usado** las herramientas que R trae incluidas, como `mean()`, `paste()` o `ifelse()`. En este tutorial daremos el salto a **crear nuestras propias herramientas**, y a combinarlas para automatizar nuestro trabajo." >}}
 
-A lo largo del tutorial vamos a ir retomando varios de los ejemplos del [tutorial anterior](./blog/r_introduccion/r_basico/), para ver cómo estas nuevas herramientas nos permiten resolverlos de mejor manera.
+A lo largo del tutorial vamos a ir retomando varios de los ejemplos del [tutorial anterior](/blog/r_introduccion/r_basico/), para ver cómo estas nuevas herramientas nos permiten resolverlos de mejor manera.
 
 {{< indice >}}
 
@@ -69,7 +69,7 @@ La creación de funciones nos abre todo un nuevo mundo en el uso de R para anali
 
 {{< info "Recordemos que [las funciones en R](/blog/r_introduccion/r_basico/#funciones) son pequeños programas que puedes usar para que ejecuten una _funcionalidad_ sobre tus datos." >}}
 
-Con funciones vas a poder **personalizar** tus herramientas para analizar datos, y vas a poder realizar tus análisis mucho **más rápido** al recurrir a funciones que [condensen acciones repetitivas.](./blog/repetirse/)
+Con funciones vas a poder **personalizar** tus herramientas para analizar datos, y vas a poder realizar tus análisis mucho **más rápido** al recurrir a funciones que [condensen acciones repetitivas.](/blog/repetirse/)
 
 Las funciones también ayudan a **simplificar** un proceso largo y complejo en una elegante función llamada `procesar_datos()` o similar, o poder generar un gráfico detallado y atractivo tan sólo con llamar algo como `graficar()`!
 
@@ -91,11 +91,11 @@ Toda función tiene tres partes: los **argumentos**, que son los datos que entra
 </div>
 </div>
 
-Para **crear una función** se usa, valga la redundancia, la función `function()`. Dentro de los paréntesis de `function()` se definen los **argumentos**, que, [como vimos en el tutorial anterior](./blog/r_introduccion/r_basico/#funciones), son los elementos que pasamos *dentro* de la función, como datos, opciones y otros.
+Para **crear una función** se usa, valga la redundancia, la función `function()`. Dentro de los paréntesis de `function()` se definen los **argumentos**, que, [como vimos en el tutorial anterior](/blog/r_introduccion/r_basico/#funciones), son los elementos que pasamos *dentro* de la función, como datos, opciones y otros.
 
 Luego de `function()` se abren unas llaves `{ }`, dentro de las cuales definiremos el **cuerpo** de la función, que es lo que hará con los argumentos que le entregamos, y lo que retornará. Con **retornar** nos referimos al producto final de esta función; es decir, lo que nos entrega al ejecutarla.
 
-Finalmente, la función se [asigna](./blog/r_introduccion/r_basico/#asignaciones) a un nombre con `<-`, igual que cualquier otro objeto en R.
+Finalmente, la función se [asigna](/blog/r_introduccion/r_basico/#asignaciones) a un nombre con `<-`, igual que cualquier otro objeto en R.
 
 ``` r
 nombre_de_la_funcion <- function(argumento) {
@@ -159,7 +159,7 @@ multiplicar_mil(c(32, 65, 87))
 
     [1] 32000 65000 87000
 
-Por otro lado, como las [operaciones sobre vectores](./blog/r_introduccion/r_basico/#vectores) se aplican a todos sus elementos, nuestra función también funciona con un vector de varios números!
+Por otro lado, como las [operaciones sobre vectores](/blog/r_introduccion/r_basico/#vectores) se aplican a todos sus elementos, nuestra función también funciona con un vector de varios números!
 
 Hagamos otro ejemplo de función:
 
@@ -173,7 +173,7 @@ saludar("Caro")
 
     [1] "¡Hola Caro!"
 
-En esta función, el argumento `persona` es puesto dentro de [la función `paste()`](./blog/r_introduccion/r_basico/#redactar-textos), que genera un texto a partir de los argumentos.
+En esta función, el argumento `persona` es puesto dentro de [la función `paste()`](/blog/r_introduccion/r_basico/#redactar-textos), que genera un texto a partir de los argumentos.
 
 ``` r
 personas <- c("Basti", "Paula", "Catherine", "Luis", "María José")
@@ -219,7 +219,7 @@ En este caso, dentro del cuerpo de la función estamos realizando **varias opera
 
 {{< info "Los objetos que crees dentro de las funciones no salen a tu entorno de R! Solamente sale el resultado de la función (a menos que uses el operador `<<-`)" >}}
 
-En el ejemplo, el argumento `persona` de la función es transformado a mayúsculas con `toupper()`, y luego se inserta dentro del texto con `paste()`. Después, con [la función `sample()`](./blog/r_introduccion/r_basico/#números-al-azar) se crea un vector de números al azar que contiene tantos números como elementos tenga el vector que viene del argumento, para que haya un número por persona. Finalmente, se usa nuevamente `paste()` para agregar el número aleatorio, y se entrega el objeto final, que será lo que la función retorna.
+En el ejemplo, el argumento `persona` de la función es transformado a mayúsculas con `toupper()`, y luego se inserta dentro del texto con `paste()`. Después, con [la función `sample()`](/blog/r_introduccion/r_basico/#números-al-azar) se crea un vector de números al azar que contiene tantos números como elementos tenga el vector que viene del argumento, para que haya un número por persona. Finalmente, se usa nuevamente `paste()` para agregar el número aleatorio, y se entrega el objeto final, que será lo que la función retorna.
 
 ### Funciones con varios argumentos
 
@@ -286,7 +286,7 @@ Ahora la función no tira un error si no se definen los argumentos!
 
 Los argumentos por defecto son más útiles cuando representan un valor que **casi siempre** va a ser el mismo, pero que en algunos casos podríamos querer cambiar.
 
-[En el tutorial anterior calculamos edades](./blog/r_introduccion/r_basico/#ejemplos-de-vectores) restándole los años de nacimiento al año actual. Convirtamos ese cálculo en una función, donde el año actual tenga un valor por defecto:
+[En el tutorial anterior calculamos edades](/blog/r_introduccion/r_basico/#ejemplos-de-vectores) restándole los años de nacimiento al año actual. Convirtamos ese cálculo en una función, donde el año actual tenga un valor por defecto:
 
 ``` r
 calcular_edad <- function(año, año_actual = 2026) {
@@ -310,7 +310,7 @@ calcular_edad(años, año_actual = 2030)
 
 ### Ejemplo de función
 
-En el tutorial anterior hicimos un ejercicio de [calcular un presupuesto](./blog/r_introduccion/r_basico/#ejemplos-de-objetos) para comprar pizzas y bebidas. Para cambiar las cantidades o los precios teníamos que modificar los objetos y volver a ejecutar todas las líneas.
+En el tutorial anterior hicimos un ejercicio de [calcular un presupuesto](/blog/r_introduccion/r_basico/#ejemplos-de-objetos) para comprar pizzas y bebidas. Para cambiar las cantidades o los precios teníamos que modificar los objetos y volver a ejecutar todas las líneas.
 Ahora podemos guardar todo ese procedimiento dentro de una función:
 
 ``` r
@@ -335,7 +335,7 @@ calcular_presupuesto(presupuesto = 100000, pizzas = 4, bebidas = 2)
 
     [1] 47000
 
-Obtuvimos el mismo resultado que en el [tutorial anterior](./blog/r_introduccion/r_basico/#ejemplos-de-objetos), pero ahora con una sola línea!
+Obtuvimos el mismo resultado que en el [tutorial anterior](/blog/r_introduccion/r_basico/#ejemplos-de-objetos), pero ahora con una sola línea!
 
 Si queremos probar con otras cantidades, o si sube el precio de las pizzas, solamente cambiamos los argumentos:
 
@@ -356,9 +356,9 @@ Luego, al principio de tu script principal, cargas todas tus funciones con la fu
 source("funciones.R")
 ```
 
-Esto funciona mejor si trabajas con [proyectos de RStudio](./blog/r_introduccion/proyectos/), para que las rutas a los archivos siempre funcionen.
+Esto funciona mejor si trabajas con [proyectos de RStudio](/blog/r_introduccion/proyectos/), para que las rutas a los archivos siempre funcionen.
 
-{{< icono "star" >}} Eventualmente puedes guardar una o varias funciones en [un paquete de R](./blog/desarrollo_paquetes/) para poder compartirlas de mejor forma con la comunidad!
+{{< icono "star" >}} Eventualmente puedes guardar una o varias funciones en [un paquete de R](/blog/desarrollo_paquetes/) para poder compartirlas de mejor forma con la comunidad!
 
 {{< /detalles >}}
 
@@ -409,7 +409,7 @@ Las estructuras de control de flujo son el conjunto de reglas que hacen que, den
 - {{< icono "right-left" >}} Si una columna viene en un tipo que no es el esperado, convertirla al apropiado.
 - {{< icono "hand" >}} Si los datos no cumplen con ciertos criterios, detener el procesamiento para poder solucionarlo.
 
-En la práctica, esta técnica permite **crear condicionalidad en la ejecución del código** usando una [comparación](./blog/r_introduccion/r_basico/#comparaciones), cuyo resultado (`TRUE`/`FALSE`) decide si el código siguiente se ejecutará o no. El código dentro de la condición sólo se ejecuta si la comparación retorna `TRUE`.
+En la práctica, esta técnica permite **crear condicionalidad en la ejecución del código** usando una [comparación](/blog/r_introduccion/r_basico/#comparaciones), cuyo resultado (`TRUE`/`FALSE`) decide si el código siguiente se ejecutará o no. El código dentro de la condición sólo se ejecuta si la comparación retorna `TRUE`.
 
 La estructura de un `if` es la siguiente: después de `if` va la condición entre paréntesis, y luego, entre llaves, el código que se ejecutará si la condición es verdadera. Opcionalmente, después se agrega `else` con el código que se ejecutará si la condición es falsa:
 
@@ -469,7 +469,7 @@ edades
 
     [1] 18 24 29 31 34 36 45 49 52
 
-En este ejemplo, se aplica el [filtro al vector](./blog/r_introduccion/r_basico/#filtrar-vectores) sólo si los datos cumplen un cierto criterio.
+En este ejemplo, se aplica el [filtro al vector](/blog/r_introduccion/r_basico/#filtrar-vectores) sólo si los datos cumplen un cierto criterio.
 
 {{< info "Se usa la función `any()` para detectar si es que existe _cualquier_ elemento dentro del vector que cumpla con el criterio de comparación." >}}
 
@@ -512,7 +512,7 @@ En el `else` podemos especificar el código que se ejecutará si la condición q
 
 ### Diferencias entre `if` e `ifelse()`
 
-En el tutorial anterior aprendimos a usar [la función `ifelse()`](./blog/r_introduccion/r_basico/#condicionales), que también evalúa una condición.
+En el tutorial anterior aprendimos a usar [la función `ifelse()`](/blog/r_introduccion/r_basico/#condicionales), que también evalúa una condición.
 
 La diferencia es que `ifelse()` evalúa la condición para **cada elemento** de un vector, y entrega un vector de resultados, mientras que `if` necesita recibir **un solo** `TRUE` o `FALSE`, porque decide si se ejecuta o no un **bloque de código** completo.
 
@@ -780,7 +780,7 @@ En el ejemplo anterior, lo que se ejecutará es solamente imprimir el valor de c
 
 Imprimir resultados en la consola sirve para ver lo que está pasando, pero normalmente lo que queremos es **guardar** los resultados de cada paso para usarlos después.
 
-Para esto, primero creamos un vector vacío, y en cada paso del *loop* vamos agregando un resultado en la posición correspondiente, usando la [sintaxis de corchetes](./blog/r_introduccion/r_basico/#filtrar-vectores) que vimos en el tutorial anterior.
+Para esto, primero creamos un vector vacío, y en cada paso del *loop* vamos agregando un resultado en la posición correspondiente, usando la [sintaxis de corchetes](/blog/r_introduccion/r_basico/#filtrar-vectores) que vimos en el tutorial anterior.
 
 Para recorrer las posiciones de un vector, usamos la función `seq_along()`, que crea una secuencia desde 1 hasta el largo del vector:
 
@@ -1031,7 +1031,7 @@ Como puedes ver, la creación de funciones, el control de flujo, y los bucles o 
 
 ## Siguientes pasos
 
-Luego de haber aprendido los contenidos de este tutorial, podemos [dar el siguiente paso, que es adentrarnos a los datos tabulares o *dataframes*](./blog/r_introduccion/dplyr_intro), e introducirnos al uso de R para el análisis de datos!
+Luego de haber aprendido los contenidos de este tutorial, podemos [dar el siguiente paso, que es adentrarnos a los datos tabulares o *dataframes*](/blog/r_introduccion/dplyr_intro), e introducirnos al uso de R para el análisis de datos!
 
 {{< relacionada "/blog/r_introduccion/dplyr_intro" "Siguiente tutorial" >}}
 {{< cafecito >}}
