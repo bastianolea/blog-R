@@ -1,4 +1,8 @@
 
+
+## 2026/12/16
+- Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.
+
 ## 2026/12/03
 
 - [Nueva lista de correos](https://bastianolea-lista-correos.share.connect.posit.cloud/), donde iré mandando periodicamente publicaciones desctacadas y otras noticias. Se agregan botones y links a la lista de correos en varias partes del blog.

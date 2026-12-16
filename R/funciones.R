@@ -495,6 +495,47 @@ agregar_lazy_figuras <- function(carpeta = "content/blog") {
 }
 
 
+# git ----
+
+#' Avisar si hay commits en GitHub pendientes de pull
+#'
+#' Revisa el repositorio remoto con `git fetch` y avisa si hay commits
+#' que aún no están en local. Diseñada para agregarse a .Rprofile, de
+#' forma que se ejecute automáticamente al iniciar la sesión de R.
+#'
+#' @returns Cantidad de commits pendientes
+#' @export
+revisar_pull_git <- function() {
+  # descargar referencias del remoto sin tocar archivos locales
+  system2(
+    "git",
+    c("fetch", "--quiet"),
+    stdout = FALSE,
+    stderr = FALSE,
+    timeout = 15
+  )
+
+  # contar commits del remoto que no están en local
+  pendientes <- suppressWarnings(
+    system2(
+      "git",
+      c("rev-list", "--count", "HEAD..@{u}"),
+      stdout = TRUE,
+      stderr = FALSE
+    )
+  ) |>
+    as.integer()
+
+  if (isTRUE(pendientes > 0)) {
+    cli::cli_alert_info(
+      "Hay {pendientes} commit{?s} nuevos en GitHub. Recuerda hacer pull!"
+    )
+  }
+
+  invisible(pendientes)
+}
+
+
 # publicaciones más vistas ----
 
 # consulta la api de goatcounter y guarda las visitas de las publicaciones en
@@ -549,7 +590,9 @@ consultar_visitas_goatcounter <- function(token, fecha_inicio, fecha_fin) {
 
     visitas <- c(visitas, respuesta$hits)
     ids_recibidos <- c(ids_recibidos, purrr::map_int(respuesta$hits, "path_id"))
-    cli::cli_alert_info("{length(ids_recibidos)} rutas recibidas ({fecha_inicio} a {fecha_fin})")
+    cli::cli_alert_info(
+      "{length(ids_recibidos)} rutas recibidas ({fecha_inicio} a {fecha_fin})"
+    )
 
     if (!isTRUE(respuesta$more)) break
   }

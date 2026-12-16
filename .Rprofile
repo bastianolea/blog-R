@@ -41,3 +41,8 @@ options(
 
 # fix Hugo version
 options(blogdown.hugo.version = "0.164.0")
+
+# revisar si hay cambios en github pendientes de pull
+if (interactive()) {
+  revisar_pull_git()
+}
