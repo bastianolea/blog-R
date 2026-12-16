@@ -100,6 +100,16 @@ Caja informativa con ícono de info.
 ```
 - Fondo claro (#DEC4F2), ícono `fa-info-circle`
 
+### `definicion`
+Caja de definición de un concepto, con ícono de libro (`fa-book`). Usa el estilo `.cuadro-info`, igual que `info`.
+```
+{{</* definicion "Concepto" "Texto de la definición" */>}}
+{{</* definicion "Concepto" "Texto de la definición" "https://enlace.com" */>}}
+```
+- Param 0: nombre del concepto (se muestra en negrita)
+- Param 1: texto de la definición (admite markdown)
+- Param 2 (opcional): URL; agrega un enlace «Leer más sobre {concepto}» (abre en pestaña nueva)
+
 ### `detalles`
 Sección colapsable (HTML `<details>`).
 ```

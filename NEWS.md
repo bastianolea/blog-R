@@ -3,6 +3,11 @@
 ## 2026/12/16
 
 - [Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.](/blog/2026-12-16/)
+- Nuevo shortcode `definicion` con un nombre de concepto, descripción, y enlace opcional
+
+## 2026/12/15
+
+- Se excluyen publicaciones de Cursos (categoría y etiqueta _cursos_) del shortcode `etiqueta` cuando se usa `básico`
 
 ## 2026/12/03
 

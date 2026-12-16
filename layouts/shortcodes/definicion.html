@@ -1,0 +1,19 @@
+{{/*
+  Definición de un concepto, con ícono de libro y la misma caja que `info`.
+  0: nombre del concepto, 1: texto de la definición, 2 (opcional): enlace para leer más.
+  El HTML se colapsa a una línea para que sobreviva a `markdownify` dentro de otros shortcodes.
+*/}}
+{{- $concepto := .Get 0 | markdownify | plainify -}}
+{{- $enlace := .Get 2 -}}
+{{- $html := printf `
+<div class="cuadro-info">
+  <div style="flex-shrink: 0;">
+    <i class="fas fa-book" style="font-size: 190%%; margin-left: 2px; opacity: 1; color: #9069C0;"></i>
+  </div>
+  <aside style="font-size: 90%%;">
+    <p style="margin: 0; color: #9069C0; font-weight: bold;">%s</p>
+    <p style="margin: 4px 0 0 0;">%s</p>
+    %s
+  </aside>
+</div>` $concepto (.Get 1 | markdownify) (cond (ne $enlace "") (printf `<p style="margin: 4px 0 0 0;"><a href="%s" target="_blank">Leer más sobre %s</a></p>` $enlace $concepto) "") -}}
+{{- $html | replaceRE `\s*\n\s*` " " | safeHTML -}}

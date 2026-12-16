@@ -1,6 +1,6 @@
 ---
-title: Herramientas básicas para programar con R
-subtitle: Tutorial para programar en R, nivel intermedio
+title: 'Herramientas básicas para programar con R: funciones, _if else_ y _loops_'
+subtitle: Tutorial del lenguaje de programación R, nivel intermedio
 author: Bastián Olea Herrera
 date: '2025-02-14'
 modified: '2026-12-16'
@@ -67,9 +67,9 @@ A lo largo del tutorial vamos a ir retomando varios de los ejemplos del [tutoria
 
 La creación de funciones nos abre todo un nuevo mundo en el uso de R para analizar datos: ya no dependerás de las herramientas existentes, sino que vas a **crear nuevas herramientas** adaptadas a tus necesidades!
 
-{{< info "Recordemos que [las funciones en R](/blog/r_introduccion/r_basico/#funciones) son pequeños programas que puedes usar para que ejecuten una _funcionalidad_ sobre tus datos." >}}
-
 Con funciones vas a poder **personalizar** tus herramientas para analizar datos, y vas a poder realizar tus análisis mucho **más rápido** al recurrir a funciones que [condensen acciones repetitivas.](/blog/repetirse/)
+
+{{< definicion "Funciones" "Las funciones en R son pequeños programas que puedes usar para que ejecuten una _funcionalidad_ sobre tus datos." "/blog/r_introduccion/r_basico/#funciones" >}}
 
 Las funciones también ayudan a **simplificar** un proceso largo y complejo en una elegante función llamada `procesar_datos()` o similar, o poder generar un gráfico detallado y atractivo tan sólo con llamar algo como `graficar()`!
 
@@ -771,161 +771,101 @@ for (paso in números) {
 
 En este ejemplo, creamos un vector `números` que contiene números del 1 al 4. Luego, definimos un bucle con el operador `for`, que en español se leería *"por cada"*. Lo primero que definimos luego del `for` es el nombre que tendrá cada paso, luego `in`, y luego el vector. Entonces, se leería *"por cada `paso` en `números`, ejecutar..."*.
 
+{{< info "Es muy común usar `i` como nombre del paso de un _loop_, pero puedes usar cualquier nombre. Un nombre descriptivo, como `persona` o `precio`, hace que el código sea más fácil de entender!" >}}
+
 En el ejemplo anterior, lo que se ejecutará es solamente imprimir el valor de cada paso. Es decir, en el primer paso se imprime el valor 1 de `números`, en el segundo paso el valor 2, y así sucesivamente.
 
 {{< info "Dentro de un _loop_, la consola **no muestra** los resultados automáticamente, como sí ocurre cuando ejecutamos una línea suelta. Por eso usamos la función `print()`, que imprime explícitamente un objeto en la consola, o `message()`" >}}
-{{< info "Es muy común usar `i` como nombre del paso de un _loop_, pero puedes usar cualquier nombre. Un nombre descriptivo, como `persona` o `precio`, hace que el código sea más fácil de entender." >}}
 
-### Guardar los resultados de un loop
+Usamos *loops* cuando necesitamos repetir una operación varias veces, por ejemplo:
 
-Imprimir resultados en la consola sirve para ver lo que está pasando, pero normalmente lo que queremos es **guardar** los resultados de cada paso para usarlos después.
+- Cuando queremos guardar varios archivos con resultados separados
+- Cuando queremos cargar varios archivos distintos
+- Cuando cada paso puede fallar, y queremos tomar medidas para reparar o remediar esos erorres
+- Cuando hay que hacer varias operaciones pesadas o lentas, tomando ciertas medidas como ir guardando el avance o agregar tiempo de espera entre cada una
 
-Para esto, primero creamos un vector vacío, y en cada paso del *loop* vamos agregando un resultado en la posición correspondiente, usando la [sintaxis de corchetes](/blog/r_introduccion/r_basico/#filtrar-vectores) que vimos en el tutorial anterior.
-
-Para recorrer las posiciones de un vector, usamos la función `seq_along()`, que crea una secuencia desde 1 hasta el largo del vector:
+Todavía no llegamos a trabajar con datos en R (eso lo empezaremos a ver [en este tutorial](/blog/r_introduccion/dplyr_intro)), pero imaginemos que tenemos varios elementos que queremos guardar en archivos separados:
 
 ``` r
-precios <- c(10500, 26990, 9900, 56700, 12350, 12000, 24990)
-
-seq_along(precios)
+regiones <- c("Santiago", "Valparaíso", "Coquimbo", "Atacama") 
 ```
 
-    [1] 1 2 3 4 5 6 7
-
-Ahora usamos estas posiciones para recorrer el vector de precios. En cada paso, si el precio es mayor a \$20.000, le aplicamos un descuento de 10%, y guardamos el precio final en un nuevo vector:
+Creamos un loop que, para cada elemento, lo guarda en un archivo:
 
 ``` r
-# crear un vector vacío para guardar los resultados
-precios_finales <- c()
-
-for (i in seq_along(precios)) {
+for (region in regiones) {
+ 
+  nombre_archivo <- paste0("Datos ", region, ".csv")
   
-  # obtener el precio del paso actual
-  precio <- precios[i]
+  message(paste("guardando datos de", region, "en archivo:", nombre_archivo))
   
-  # aplicar descuento si el precio es mayor a 20 mil
-  if (precio > 20000) {
-    precio <- precio * 0.9
-  }
-  
-  # guardar el resultado en la posición i
-  precios_finales[i] <- precio
-}
-
-precios_finales
-```
-
-    [1] 10500 24291  9900 51030 12350 12000 22491
-
-En cada paso, `i` toma el valor de una posición (1, 2, 3...), con `precios[i]` obtenemos el precio de esa posición, y con `precios_finales[i] <- precio` guardamos el resultado en la misma posición del nuevo vector.
-
-{{< info "Muchas operaciones en R son **vectorizadas**, es decir, se aplican automáticamente a todos los elementos de un vector, como vimos en el tutorial anterior con `edades - 40`. Por ejemplo, el mismo resultado se puede obtener con `ifelse(precios > 20000, precios * 0.9, precios)`. Por eso, antes de hacer un _loop_, conviene preguntarse si existe una forma vectorizada de hacer lo mismo, que suele ser más corta y rápida. Los _loops_ son más útiles para operaciones complejas que no se pueden vectorizar." >}}
-<!-- Ahora podemos resolver el problema del ejercicio anterior: la función `clasificar_dulces()` solamente servía para una cantidad a la vez, pero con un _loop_ podemos aplicarla a muchas cantidades: -->
-<!-- ```{r loop_dulces} -->
-<!-- dulces <- c(3, 2, 4, 3, 5, 6, 5, 7, 6, 2, 1, 2, 3, 2) -->
-<!-- clasificación <- c() -->
-<!-- for (i in seq_along(dulces)) { -->
-<!--   clasificación[i] <- clasificar_dulces(dulces[i]) -->
-<!-- } -->
-<!-- clasificación -->
-<!-- table(clasificación) -->
-<!-- ``` -->
-
-### Loops con funciones propias
-
-Los *loops* se vuelven aún más útiles cuando los combinamos con nuestras propias funciones. Volviendo al ejemplo del presupuesto, imaginemos que queremos saber cuánto nos sobraría con distintos presupuestos posibles:
-
-``` r
-presupuestos <- c(50000, 80000, 100000)
-
-for (presupuesto in presupuestos) {
-  
-  restante <- calcular_presupuesto(presupuesto, pizzas = 4, bebidas = 2)
-  
-  if (restante >= 0) {
-    print(paste0("Con $", presupuesto, " sobran $", restante))
-  } else {
-    print(paste0("Con $", presupuesto, " no alcanza: faltan $", -restante))
-  }
+  # guardar
+  write.csv(region, file = nombre_archivo)
 }
 ```
 
-    [1] "Con $50000 no alcanza: faltan $3000"
-    [1] "Con $80000 sobran $27000"
-    [1] "Con $100000 sobran $47000"
+    guardando datos de Santiago en archivo: Datos Santiago.csv
 
-En cada paso, el *loop* toma uno de los presupuestos, lo entrega a nuestra función `calcular_presupuesto()`, y dependiendo del resultado, redacta un texto distinto. Aquí estamos usando las tres herramientas de este tutorial al mismo tiempo!
+    guardando datos de Valparaíso en archivo: Datos Valparaíso.csv
 
-### Condicionales dentro de loops
+    guardando datos de Coquimbo en archivo: Datos Coquimbo.csv
 
-Dentro de una iteración también podemos controlar el flujo del código con `if` y `else`, para que ciertos pasos se comporten de forma distinta:
+    guardando datos de Atacama en archivo: Datos Atacama.csv
+
+Por cada `region` que forma parte del vector `regiones`, se crea un nombre de archivo, se emite un mensaje, y se guardan los datos en formato CSV en tu computador. Podemos confirmarlo con la función `dir()`, que muestra los archivos en una carpeta:
+
+``` r
+dir(pattern = "csv")
+```
+
+    [1] "Datos Atacama.csv"    "Datos Coquimbo.csv"   "Datos Santiago.csv"  
+    [4] "Datos Valparaíso.csv"
+
+### Condicionales dentro de *loops*
+
+Dentro de una iteración también podemos controlar el flujo del código con `if` y `else`, para que ciertos pasos se comporten de forma distinta. Volviendo al ejemplo de la función `saludar()`:
+
+``` r
+personas <- c("Caro", "Ina", "Simón", "Ale")
+
+for (persona in personas) {
+  
+  saludo <- paste("Hola", persona)
+  
+  if (persona == "Ale") {
+    saludo <- paste("Hola amiguita", persona)
+  }
+  
+  print(saludo)
+}
+```
+
+    [1] "Hola Caro"
+    [1] "Hola Ina"
+    [1] "Hola Simón"
+    [1] "Hola amiguita Ale"
+
+En este caso pusimos una excepción con un `if` para que, en un paso específico del *loop*, el comportamiento sea distinto.
+
+También podemos hacer que el *loop* se salte un paso, si las condiciones lo ameritan, con la función `next()`, que hace que el loop simplemente pase al siguiente elemento:
 
 ``` r
 for (persona in personas) {
   
   saludo <- paste("Hola", persona)
   
-  if (persona == "María José") {
-    saludo <- paste0("¡Hola amiguita ", persona, "!")
+  # omitir un paso
+  if (persona == "Simón") {
+    next()
   }
   
   print(saludo)
 }
 ```
 
-    [1] "Hola Basti"
-    [1] "Hola Paula"
-    [1] "Hola Catherine"
-    [1] "Hola Luis"
-    [1] "¡Hola amiguita María José!"
-
-En este caso, ponemos una excepción con un `if` para que, en un paso específico del *loop*, el comportamiento sea distinto.
-
-También podemos usar `else if` para que haya múltiples condiciones, y que en cada condición se haga algo distinto:
-
-``` r
-for (persona in personas) {
-  
-  if (persona == "Basti") {
-    saludo <- "¡Hola a todes!"
-    
-  } else if (persona == "Catherine") {  
-    saludo <- "Excelente pregunta, Catherine"
-    
-  } else if (persona == "Luis") {
-    saludo <- sample(c("Serpiente", "Perro", "Gato", "Rata", "Gallina", "Pez"), 1)
-    
-  } else {
-    saludo <- paste("Hola", persona)
-  }
-  
-  print(saludo)
-}
-```
-
-    [1] "¡Hola a todes!"
-    [1] "Hola Paula"
-    [1] "Excelente pregunta, Catherine"
-    [1] "Perro"
-    [1] "Hola María José"
-
-Por cada paso, el objeto `persona` asume el valor del elemento correspondiente del vector `personas`. El código avanza dentro del *loop* probando si `persona` coincide con alguna de las condiciones dadas, y si no coincide, prueba la siguiente con `else if`. Al final, si el valor no coincidió con ninguna de las comparaciones específicas, se realiza una operación general para todos los demás casos en `else`.
-
-{{< detalles "Alternativas a los _loops_" >}}
-
-Además de `for`, en R existen otras formas de aplicar una operación a cada elemento de un vector. Una de las más usadas es la función `map()` del paquete `{purrr}`, que recibe un vector y una función, y aplica la función a cada elemento:
-
-``` r
-library(purrr)
-
-# aplicar presupuesto() a cada presupuesto
-map(presupuestos, \(presupuesto) calcular_presupuesto(presupuesto, pizzas = 4, bebidas = 2))
-```
-
-La expresión `\(presupuesto)` crea una función *anónima* (sin nombre) que se aplica a cada elemento. La ventaja de `map()` es que guarda automáticamente los resultados, sin tener que crear un vector vacío ni usar posiciones. Es una forma muy cómoda de trabajar, por ejemplo, para generar muchos gráficos a la vez:
-
-{{< relacionada "/blog/ggplot_purrr/" >}}
-{{< /detalles >}}
+    [1] "Hola Caro"
+    [1] "Hola Ina"
+    [1] "Hola Ale"
 
 *¿En qué casos sería útil usar bucles o loops?*
 
@@ -933,22 +873,21 @@ La expresión `\(presupuesto)` crea una función *anónima* (sin nombre) que se 
 - Si realizaste un análisis, pero tienes que volver a realizar este mismo análisis sobre muchas versiones distintas de un conjunto de datos (por ejemplo, cuando los datos vienen separados en distintos archivos por mes o por año).
 - Si tienes la ubicación de muchos archivos, y quieres cargarlos todos al mismo tiempo.
 - Si tienes un conjunto de datos que puedes filtrar por una variable, y quieres generar múltiples visualizaciones a partir del filtrado de cada una de las categorías de dicha variable. Por ejemplo, si tienes un conjunto de datos de 10 países, puedes iterar por los nombres de los países para generar 10 gráficos, uno para cada país.
-- Si tienes un conjunto de datos con muchas variables, y a todas las variables quieres calcularle estadísticos descriptivos, defines el cálculo de los estadísticos descriptivos una vez, y lo pones dentro de una iteración que vaya por todas las columnas de la tabla.
 
 Por ejemplo, en esta publicación usamos una iteración para cargar los datos de todas las hojas de un archivo Excel:
 
 {{< relacionada "/blog/excel_unir_hojas/" >}}
 
-Y en esta otra usamos *loops* para generar contenido automáticamente dentro de un reporte:
+Y en esta otra usamos *loops* para generar gráficos a partir de filtros de una tabla de datos:
 
-{{< relacionada "/blog/quarto_loop/" >}}
+{{< relacionada "/blog/ggplot_purrr/" >}}
 {{< etiqueta "loops" >}}
 
-## Juntando todo
+## Conclusión
 
 {{< icono-lateral "puzzle-piece" >}}
 
-Para terminar, hagamos un ejemplo que combine las tres herramientas que aprendimos: una función que usa control de flujo, y que luego aplicamos dentro de un *loop*.
+Para terminar, hagamos un ejemplo que **combine las tres herramientas** que aprendimos: una función que usa control de flujo, y que luego aplicamos dentro de un *loop*.
 
 Creamos una función que recibe los años de nacimiento de un grupo de personas, y redacta un texto que describe al grupo. Dentro de la función reutilizamos las funciones que creamos antes, `calcular_edad()` y `promedio_redondeado()`, validamos que los datos sean numéricos, y adaptamos el texto según el promedio de edad:
 
@@ -976,13 +915,17 @@ describir_grupo <- function(años, nombre_grupo) {
          " personas, con un promedio de edad de ", promedio,
          " años: ", etapa, ".")
 }
-
-describir_grupo(c(1992, 1997, 1986, 1980, 1999), "curso de R")
 ```
 
-    [1] "El grupo 'curso de R' tiene 5 personas, con un promedio de edad de 35.2 años: un grupo más bien joven."
+Ahora probamos la función:
 
-Si le entregamos datos incorrectos, la función se detiene y nos avisa:
+``` r
+describir_grupo(c(1993, 1997, 1986, 1980, 1999, 2000, 1994), "curso de R")
+```
+
+    [1] "El grupo 'curso de R' tiene 7 personas, con un promedio de edad de 33.3 años: un grupo más bien joven."
+
+Si le entregamos datos incorrectos, la función se detiene y nos avisa, gracias al `if` que usa `stop()` para detener la función.
 
 ``` r
 describir_grupo(c("1992", "1997"), "prueba")
@@ -991,48 +934,84 @@ describir_grupo(c("1992", "1997"), "prueba")
     Error in `describir_grupo()`:
     ! los años tienen que ser numéricos
 
-Ahora usamos un *loop* para describir varios grupos. En cada paso, usamos `if` y `else if` para obtener los años de nacimiento del grupo correspondiente, y luego se los entregamos a nuestra función:
+### Listas
+
+Ahora usaremos un *loop* para describir varios grupos. Para eso, guardaremos los años de nacimiento de cada grupo en una **lista**:
 
 ``` r
-grupos <- c("curso de R", "club de ajedrez", "equipo de fútbol")
+datos <- list(
+  "curso de R" = c(1992, 1997, 1986, 1980, 1999, 1981),
+  "club de tejido" = c(1960, 1971, 1975, 1968, 2000),
+  "ciclistas" = c(2001, 19933, 1998, 1970, 2005, 2002)
+)
+```
 
-for (grupo in grupos) {
+{{< definicion "Listas" "Una lista en R es una estructura de datos avanzada que te permite guardar varios elementos dentro de ella. En este caso, la lista contiene tres vectores numéricos dentro." >}}
+
+Podemos revisar lo que contiene la lista imprimiéndola:
+
+``` r
+datos
+```
+
+    $`curso de R`
+    [1] 1992 1997 1986 1980 1999 1981
+
+    $`club de tejido`
+    [1] 1960 1971 1975 1968 2000
+
+    $ciclistas
+    [1]  2001 19933  1998  1970  2005  2002
+
+Conocer información sobre ella, como su largo y sus nombres:
+
+``` r
+length(datos)
+```
+
+    [1] 3
+
+``` r
+names(datos)
+```
+
+    [1] "curso de R"     "club de tejido" "ciclistas"     
+
+Y podemos acceder a sus elementos por su nombre:
+
+``` r
+datos[["curso de R"]]
+```
+
+    [1] 1992 1997 1986 1980 1999 1981
+
+Ahora, para el *loop*, en cada paso tendremos el nombre del elemento de la lista, obtenemos los años del grupo correspondiente usando su nombre, para luego entregárselos a nuestra función:
+
+``` r
+for (grupo in names(datos)) {
   
-  # definir los años de nacimiento de cada grupo
-  if (grupo == "curso de R") {
-    años <- c(1992, 1997, 1986, 1980, 1999)
-    
-  } else if (grupo == "club de ajedrez") {
-    años <- c(1960, 1971, 1975, 1968)
-    
-  } else {
-    años <- c(2001, 2003, 1998, 2005, 2000, 2002)
-  }
+  # obtener los años de nacimiento del grupo
+  años <- datos[[grupo]]
   
   # describir el grupo
   print(describir_grupo(años, grupo))
 }
 ```
 
-    [1] "El grupo 'curso de R' tiene 5 personas, con un promedio de edad de 35.2 años: un grupo más bien joven."
-    [1] "El grupo 'club de ajedrez' tiene 4 personas, con un promedio de edad de 57.5 años: un grupo más bien adulto."
-    [1] "El grupo 'equipo de fútbol' tiene 6 personas, con un promedio de edad de 24.5 años: un grupo más bien joven."
+    [1] "El grupo 'curso de R' tiene 6 personas, con un promedio de edad de 36.8 años: un grupo más bien joven."
+    [1] "El grupo 'club de tejido' tiene 5 personas, con un promedio de edad de 51.2 años: un grupo más bien adulto."
+    [1] "El grupo 'ciclistas' tiene 6 personas, con un promedio de edad de -2958.8 años: un grupo más bien joven."
 
 Con unas pocas líneas obtuvimos una descripción redactada de cada grupo, y si mañana llegan datos nuevos, solamente tenemos que volver a ejecutar el código. Este es el principio que nos permite automatizar análisis y reportes completos!
 
 {{< relacionada "/blog/redactar_texto/" >}}
 {{< relacionada "/blog/2025-10-21b/" >}}
 
-## Conclusión
-
-Como puedes ver, la creación de funciones, el control de flujo, y los bucles o iteraciones son herramientas complementarias. Muchas veces, lo que podemos hacer con una función queda mejor dentro de un bucle, o un bucle que diseñamos puede ser insertado en una función para nuestra conveniencia, y dentro de funciones o de bucles siempre vamos a estar usando el control de flujo para poder adaptarnos a todos los casos posibles que encontremos en nuestros datos.
-
-{{< etiqueta "básico" >}}
-
 ## Siguientes pasos
 
 Luego de haber aprendido los contenidos de este tutorial, podemos [dar el siguiente paso, que es adentrarnos a los datos tabulares o *dataframes*](/blog/r_introduccion/dplyr_intro), e introducirnos al uso de R para el análisis de datos!
 
 {{< relacionada "/blog/r_introduccion/dplyr_intro" "Siguiente tutorial" >}}
+{{< etiqueta "básico" >}}
 {{< cafecito >}}
 {{< cursos >}}

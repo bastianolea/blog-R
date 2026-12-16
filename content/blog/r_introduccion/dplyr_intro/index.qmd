@@ -28,6 +28,8 @@ editor_options:
 
 Luego de haber aprendido las [funcionalidades básicas del lenguaje R](/blog/r_introduccion/r_basico/), y habernos familiarizado con [herramientas un poco más avanzadas de la programación](/blog/r_introduccion/r_intermedio/) en este lenguaje, ahora podemos aplicar estos aprendizajes a los datos. 
 
+{{< imagen "featured.png" "340px" >}}
+
 En este tutorial aprenderemos a explorar, comprender, y navegar tablas de datos, tanto en la forma nativa de trabajar con R, como con la ayuda del paquete `dplyr`.
 
 
