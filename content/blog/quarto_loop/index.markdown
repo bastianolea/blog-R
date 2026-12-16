@@ -11,7 +11,7 @@ format:
     output-file: "index"
     output-ext: "md"
 tags:
-  - quarto
+  - Quarto
   - loops
   - automatización
   - gráficos
@@ -188,12 +188,16 @@ La observación más alta en largo de pétalos en la especie **versicolor** es: 
 
 La observación más alta en largo de pétalos en la especie **virginica** es: 6.9
 
-Si no te funciona, recuerda que el chunk tiene que tener `#| results: "asis"` definido al principio para que el output sea el correcto.
+{{< aviso "Si no te funciona, recuerda que el chunk tiene que tener `#| results: "asis"` definido al principio para que el output sea el correcto." >}}
 
 Usando esta técnica podemos producir documentos muy extensos con poco código, lo que nos vuelve más eficientes y también nos ayuda para actualizar y retocar los reportes, dado que un cambio hecho una sola vez se replica en todos los elementos generados por el loop.
 
 Esto puede sernos útil si es que estamos generando un documento en el que estamos presentando resultados y tenemos que repetir varias veces contenido similar para los distintos valores de una variable, o si tenemos que mostrar muchos gráficos similares para distintas variables, etc.
 
-{{< etiqueta "quarto" >}}
+**Por ejemplo**, [aquí hay un ejemplo de un reporte Quarto](/blog/2026-12-15/) que genera títulos y subtítulos para todas las regiones y comunas de Chile.
+
+{{< relacionada "/blog/2026-12-15/" >}}
+
+{{< etiqueta "Quarto" >}}
 
 {{< cafecito >}}

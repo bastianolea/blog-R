@@ -8,7 +8,8 @@ tags:
   - Chile
   - Quarto
   - loops
-draft: true
+  - automatización
+draft: false
 format:
   hugo-md:
     output-file: index
@@ -16,7 +17,7 @@ format:
 execute:
   message: false
   warning: false
-excerpt: Plantilla de reporte Quarto hecho en R, que genera un documento de texto HTML con títulos por cada región, y subtítulos por cada comuna, con un índice interactivo para navegar datos de regiones y comunas de Chile.
+excerpt: Este documento Quarto genera un reporte de texto HTML con títulos por cada región, y subtítulos por cada comuna, con un índice interactivo para navegar datos de regiones y comunas de Chile. Sirve como plantilla para tus propios [reportes generados con _loops_.](/blog/quarto_loop/)
 links:
   - icon: file-code
     icon_pack: fas
