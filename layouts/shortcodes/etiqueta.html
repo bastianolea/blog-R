@@ -14,6 +14,11 @@
   {{/* Excluir la página actual para evitar recursión infinita */}}
   {{- $currentPage := .Page -}}
   {{- $filtered := where $tagPage.Pages.ByDate.Reverse "RelPermalink" "ne" $currentPage.RelPermalink -}}
+  {{/* Excluir publicaciones de la sección/categoría clases */}}
+  {{- $filtered = where $filtered "Section" "ne" "clases" -}}
+  {{- $filtered = complement (where $filtered "Params.categories" "intersect" (slice "clases" "Clases")) $filtered -}}
+  {{/* Excluir publicaciones con la etiqueta cursos */}}
+  {{- $filtered = complement (where $filtered "Params.tags" "intersect" (slice "cursos" "Cursos")) $filtered -}}
   {{- $pages := $filtered | first 5 -}}
 
   <div style="margin: 28px 0;">

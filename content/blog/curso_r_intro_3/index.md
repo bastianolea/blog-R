@@ -8,6 +8,7 @@ draft: false
 tags:
   - blog
   - básico
+  - cursos
 links:
 # - icon: file-pen
 #   icon_pack: fas

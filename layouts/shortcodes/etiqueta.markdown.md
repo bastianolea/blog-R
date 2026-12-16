@@ -3,7 +3,9 @@
 {{- with $termino -}}
 **{{ $.Get 1 | default (printf "Publicaciones sobre %s" $nombre) }}:**
 
-{{ range where .Pages.ByDate.Reverse "RelPermalink" "ne" $.Page.RelPermalink | first 5 -}}
+{{- $f := where (where .Pages.ByDate.Reverse "RelPermalink" "ne" $.Page.RelPermalink) "Section" "ne" "clases" -}}
+{{- $f = complement (where $f "Params.tags" "intersect" (slice "cursos" "Cursos")) $f -}}
+{{ range $f | first 5 -}}
 {{- $url := .Permalink -}}
 {{- with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end -}}
 - [{{ .Title | markdownify | plainify | htmlUnescape }}]({{ $url }})

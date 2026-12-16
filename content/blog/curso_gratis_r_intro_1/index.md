@@ -10,6 +10,7 @@ tags:
   - blog
   - básico
   - videos
+  - cursos
 links:
 - icon: video
   icon_pack: fas
