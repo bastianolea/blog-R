@@ -1,5 +1,5 @@
 ---
-title: Desarrollo de paquetes con R
+title: Desarrollo de paquetes en R
 subtitle: Crea tus propias herramientas para trabajar con datos en R y compártelas!
 author: Bastián Olea Herrera
 date: '2026-08-25'
@@ -21,6 +21,8 @@ links:
     url: https://devtools.r-lib.org
 excerpt: "En este tutorial veremos cómo crear tu propio paquete de R, para agrupar funciones y datos en un software que puedes usar a través de varios proyectos y compartir con otras personas. El desarrollo de paquetes es en cierto modo el objetivo final del lenguaje R, donde puedes cristalizar tus ideas, herramientas y procesos en su propio programa, pasando de ser un simple usuari@ a ser parte activa de la construcción de la comunidad de R por medio de tus contribuciones!"
 ---
+
+{{< imagen "r_package_featured.png" "240px" >}}
 
 En este tutorial veremos cómo crear tu propio paquete de R, para agrupar funciones y datos en un software que puedes usar a través de varios proyectos y compartir con otras personas. 
 

@@ -1,5 +1,8 @@
 ---
-title: Introducción al manejo de datos con `{dplyr}`
+title: Introducción al manejo de datos con `dplyr`
+subtitle: >-
+  Aprende a usar R para analizar tablas de datos con funciones amigables y
+  encadenables
 author: Bastián Olea Herrera
 date: '2025-02-15'
 format:
@@ -24,7 +27,7 @@ excerpt: >-
   programación](/blog/r_introduccion/r_intermedio/) en este lenguaje, ahora
   podemos aplicar estos aprendizajes a los datos. Aprenderemos a explorar,
   comprender, y navegar tablas de datos, tanto en la forma nativa de trabajar
-  con R, como con la ayuda del paquete `{dplyr}`.
+  con R, como con la ayuda del paquete `dplyr`.
 execute:
   error: true
   eval: true
@@ -33,17 +36,19 @@ editor_options:
 ---
 
 
-Luego de haber aprendido las [funcionalidades básicas del lenguaje R](../../../../blog/r_introduccion/r_basico/), y habernos familiarizado con [herramientas un poco más avanzadas de la programación](../../../../blog/r_introduccion/r_intermedio/) en este lenguaje, ahora podemos aplicar estos aprendizajes a los datos. Aprenderemos a explorar, comprender, y navegar tablas de datos, tanto en la forma nativa de trabajar con R, como con la ayuda del paquete {dplyr}.
+Luego de haber aprendido las [funcionalidades básicas del lenguaje R](../../../../blog/r_introduccion/r_basico/), y habernos familiarizado con [herramientas un poco más avanzadas de la programación](../../../../blog/r_introduccion/r_intermedio/) en este lenguaje, ahora podemos aplicar estos aprendizajes a los datos.
+
+En este tutorial aprenderemos a explorar, comprender, y navegar tablas de datos, tanto en la forma nativa de trabajar con R, como con la ayuda del paquete `dplyr`.
 
 ## `{dplyr}`
 
 <img src = dplyr.png style = "float: left; max-width: 128px; margin-right: 20px;">
 
-La herramienta que utilizaremos para explorar, manipular, y transformar datos será [el paquete `{dplyr}`](https://dplyr.tidyverse.org/articles/dplyr.html). Este paquete, parte central del [conjunto *Tidyverse* de herramientas para el análisis de datos con R](https://www.tidyverse.org), es uno de los más usados por la comunidad de R por su facilidad de uso.
+La herramienta que utilizaremos para explorar, manipular, y transformar datos será [el paquete `dplyr`](https://dplyr.tidyverse.org/articles/dplyr.html). Este paquete, parte central del [conjunto *Tidyverse* de herramientas para el análisis de datos con R](https://www.tidyverse.org), es uno de los más usados por la comunidad de R por su facilidad de uso.
 
 Se caracteriza porque casi todas sus funciones son escritas por medio de *verbos*, lo que hace que su sintaxis sea muy legible, ya que cada función se corresponde con una acción que estamos realizando sobre nuestros datos.
 
-##### Nota sobre el uso de `{dplyr}`
+##### Nota sobre el uso de `dplyr`
 
 Probablemente el 98% de las cosas que necesitemos hacer con tablas de datos en R puedan hacerse por medio de `{dplyr}` y otros paquetes adyacentes a él. En mi opinión esto es bueno, porque creo que `{dplyr}` hace todo más sencillo, ordenado y fácil de interpretar. Sin embargo, creo que también es importante entender cómo se realizan las operaciones básicas sobre los datos con **R base**. Esto porque un entendimiento aunque sea básico de R base nos va a ayudar a comprender mejor el funcionamiento del lenguaje, y nos puede sacar de posibles problemas que encontremos. Es por esto que en este tutorial iremos viendo cómo realizar las operaciones básicas de manipulación de datos primero con R base y luego con `{dplyr}`.
 
@@ -313,7 +318,7 @@ select(tabla, "tipo")
 
 Otra forma de extraer una columna de una tabla de datos es *abrir* la tabla usando el operador `$`. Al escribir el nombre de la tabla de datos seguido del operador `$`, RStudio sugerirá los nombres de las columnas para que puedas extraerlas:
 
-{{< imagen "dplyr_1.png" >}}
+{{< imagen "dplyr_1.png" "300" >}}
 
 ``` r
 tabla$animal
@@ -708,11 +713,18 @@ tribble(~días,    ~n, ~caso,
 
 Simplemente escribe los nombres de las columnas con una colita de chancho antes (`~`) en la primera fila, y hacia abajo puedes ir rellenando los valores de cada columna.
 
-------------------------------------------------------------------------
+## Conclusión
 
 En ese tutorial nuevamente aprendimos herramientas básicas de R, esta vez orientadas a trabajar con datos en forma de tabla. Para esto, combinamos varios de los aprendizajes anteriores que habíamos aplicado a vectores, para reutilizarlos en esta nueva forma de organizar la información. Con los conocimientos obtenidos hasta ahora, ya sería posible llevar a cabo la mayor parte de las operaciones necesarias para la exploración de datos!
 
-**El siguiente paso** es aprender a [transformar datos con `{dplyr}` y `{tidyr}`](../../../../blog/r_introduccion/dplyr_intermedio/), o bien puedes pasar a los tutoriales aplicados, donde practicaremos estos aprendizajes en conjunto de datos reales: con [datos de proyecciones de población provenientes del Censo](../../../../blog/r_introduccion/tutorial_dplyr_censo/), y con [datos de un catastro de asentamientos de vivienda informales](../../../../blog/r_introduccion/tutorial_dplyr_campamentos/).
+## Siguientes pasos
+
+Si entendiste bien este tutorial, el siguiente paso es aprender a [transformar datos con `dplyr` y `tidyr`](../../../../blog/r_introduccion/dplyr_intermedio/), o bien puedes pasar a los tutoriales aplicados, donde practicaremos estos aprendizajes en conjunto de datos reales: con [datos de proyecciones de población provenientes del Censo](../../../../blog/r_introduccion/tutorial_dplyr_censo/), y con [datos de un catastro de asentamientos de vivienda informales](../../../../blog/r_introduccion/tutorial_dplyr_campamentos/).
+
+{{< relacionada "/blog/r_introduccion/dplyr_intermedio/" "Siguiente paso" >}}
+{{< relacionada "/blog/r_introduccion/tutorial_dplyr_censo/" "Ejemplo con datos reales" >}}
+
+------------------------------------------------------------------------
 
 {{< etiqueta "básico" >}}
 {{< cafecito >}}

@@ -25,7 +25,7 @@ excerpt: >-
 
 Una de las gracias de generar documentos en Quarto es que podemos combinar la redacción con el código. Pero esto puede ir más allá que simplemente escribir un párrafo de texto y seguido de un párrafo de código. Podemos usar código para literalmente generar texto, títulos y más.
 
-En otros tutoriales vimos cómo podemos [incluir resultados del código dentro de nuestros párrafos de texto](./blog/quarto_reportes/#código-entre-el-texto), por ejemplo, para que una cifra que esté dentro de una oración venga directamente del resultado de un cálculo en vez de tener que escribirle de forma manual. Pero en esta guía vamos a ver cómo podemos programar la generación masiva de títulos, párrafos y gráficos en base a una [iteración, bucle o *loop*.](./blog/r_introduccion/r_intermedio/#bucles)
+En otros tutoriales vimos cómo podemos [incluir resultados del código dentro de nuestros párrafos de texto](/blog/quarto_reportes/#código-entre-el-texto), por ejemplo, para que una cifra que esté dentro de una oración venga directamente del resultado de un cálculo en vez de tener que escribirle de forma manual. Pero en esta guía vamos a ver cómo podemos programar la generación masiva de títulos, párrafos y gráficos en base a una [iteración, bucle o *loop*.](/blog/r_introduccion/r_intermedio/#bucles)
 
 {{< relacionada "/blog/quarto_reportes" >}}
 
@@ -140,19 +140,19 @@ for (especie in unique(iris$Species)) {
 
 ### Especie setosa
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-1.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-1.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **setosa** es: 1.9
 
 ### Especie versicolor
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-2.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-2.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **versicolor** es: 5.1
 
 ### Especie virginica
 
-<img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-3.png" width="768" />
+<img loading="lazy" src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-3-3.png" width="768" />
 
 La observación más alta en largo de pétalos en la especie **virginica** es: 6.9
 
@@ -162,7 +162,7 @@ Usando esta técnica podemos producir documentos muy extensos con poco código, 
 
 Esto puede sernos útil si es que estamos generando un documento en el que estamos presentando resultados y tenemos que repetir varias veces contenido similar para los distintos valores de una variable, o si tenemos que mostrar muchos gráficos similares para distintas variables, etc.
 
-**Por ejemplo**, [aquí hay un ejemplo de un reporte Quarto](./blog/2026-12-15/) que genera títulos y subtítulos para todas las regiones y comunas de Chile.
+**Por ejemplo**, [aquí hay un ejemplo de un reporte Quarto](/blog/2026-12-15/) que genera títulos y subtítulos para todas las regiones y comunas de Chile.
 
 {{< relacionada "/blog/2026-12-15/" "Ejemplo aplicado" >}}
 {{< etiqueta "Quarto" >}}

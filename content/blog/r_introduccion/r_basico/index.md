@@ -29,9 +29,9 @@ execute:
 
 
 <meta name="mermaid-theme" content="neutral"/>
-<script  src="intro_basica_files/libs/quarto-diagram/mermaid.min.js"></script>
-<script  src="intro_basica_files/libs/quarto-diagram/mermaid-init.js"></script>
-<link  href="intro_basica_files/libs/quarto-diagram/mermaid.css" rel="stylesheet" />
+<script  src="index_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script  src="index_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link  href="index_files/libs/quarto-diagram/mermaid.css" rel="stylesheet" />
 
 {{< icono-lateral "fa-brands fa-r-project" >}}
 
@@ -1073,7 +1073,7 @@ numeros <- 1:10000000
 sample(numeros, size = 1)
 ```
 
-    [1] 7620307
+    [1] 1947991
 
 La función recibe como primer argumento el vector de elementos, y como segundo argumento la cantidad de elementos que queremos obtener al azar.
 
@@ -1087,7 +1087,7 @@ Los argumentos se pueden entregar **por nombre** (como en `size = 1`) o **por po
 sample(numeros, size = 4)
 ```
 
-    [1] 2361344  276004 8467224 5239520
+    [1] 5753035  995455 2456890 6770901
 
 {{< /detalles >}}
 
@@ -1185,7 +1185,7 @@ animales <- c("gato", "mapache", "castor", "pollo", "ratón", "pudú")
 paste("el animal más lindo es el", sample(animales, 1))
 ```
 
-    [1] "el animal más lindo es el castor"
+    [1] "el animal más lindo es el mapache"
 
 ### Redondear datos
 
@@ -1319,9 +1319,16 @@ Si bien en estas instrucciones no aprendimos a analizar datos, **comprender los 
 Esto nos **evita caer en errores comunes** que pasan cuando nos tiramos a trabajar directamente con bases de datos sin entender qué está pasando por debajo.
 
 {{< etiqueta "básico" >}}
-{{< cuadro "Si entendiste este tutorial y quieres pasar al siguiente nivel, revisa [**Herramientas básicas para programar con R**](/blog/r_introduccion/r_intermedio) para aprender cómo aplicar lo que aprendiste dentro de flujos de procesamiento de datos más complejos. Luego podrías atreverte a intentar con este otro tutorial sobre trabajo con datos en R: [**Introducción a `dplyr` con datos de población**](/blog/r_introduccion/tutorial_dplyr_censo/)." >}}
-{{< relacionada "/blog/r_introduccion/r_intermedio/" >}}
-{{< relacionada "/blog/r_introduccion/dplyr_intro/" >}}
+
+## Siguientes pasos
+
+Si entendiste este tutorial y quieres pasar al siguiente nivel, éstos son los siguientes:
+
+{{< relacionada "/blog/r_introduccion/r_intermedio" "Pasa de lo básico a lo intermedio" >}}
+{{< relacionada "/blog/r_introduccion/dplyr_intro/" "Avanza hacia trabajar con datos en R" >}}
+
+------------------------------------------------------------------------
+
 {{< categoria "tutoriales" >}}
 {{< cafecito >}}
 {{< cursos >}}

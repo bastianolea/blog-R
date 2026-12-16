@@ -1061,11 +1061,15 @@ Esto nos **evita caer en errores comunes** que pasan cuando nos tiramos a trabaj
 
 {{< etiqueta "básico" >}}
 
-{{< cuadro "Si entendiste este tutorial y quieres pasar al siguiente nivel, revisa [**Herramientas básicas para programar con R**](/blog/r_introduccion/r_intermedio) para aprender cómo aplicar lo que aprendiste dentro de flujos de procesamiento de datos más complejos. Luego podrías atreverte a intentar con este otro tutorial sobre trabajo con datos en R: [**Introducción a `dplyr` con datos de población**](/blog/r_introduccion/tutorial_dplyr_censo/)." >}}
+## Siguientes pasos
 
-{{< relacionada "/blog/r_introduccion/r_intermedio/" >}}
+Si entendiste este tutorial y quieres pasar al siguiente nivel, éstos son los siguientes:
 
-{{< relacionada "/blog/r_introduccion/dplyr_intro/" >}}
+{{< relacionada "/blog/r_introduccion/r_intermedio" "Pasa de lo básico a lo intermedio" >}}
+
+{{< relacionada "/blog/r_introduccion/dplyr_intro/" "Avanza hacia trabajar con datos en R" >}}
+
+----
 
 {{< categoria "tutoriales" >}}
 
