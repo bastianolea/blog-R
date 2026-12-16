@@ -101,7 +101,7 @@ Luego de tener el repositorio local, ahora toca subirlo como repositorio remoto 
 usethis::use_github()
 ```
 
-Con este comando se creará un repositorio remoto en tu cuenta de GitHub con el mismo nombre que el proyecto, y se abrirá una ventana de tu navegador con el repositorio subido. Este repositorio puedes enviárselo a otras personas, [y ellos pueden clonar el repositorio](https://bastianolea.rbind.io/blog/tutorial_github/#clonar-un-repositorio-código-de-r-en-github) en sus propias sesiones de R para poder ejecutar tu mismo código.
+Con este comando se creará un repositorio remoto en tu cuenta de GitHub con el mismo nombre que el proyecto, y se abrirá una ventana de tu navegador con el repositorio subido. Este repositorio puedes enviárselo a otras personas, [y ellos pueden clonar el repositorio](https://bastianolea.rbind.io/blog/tutorial_github/#clonar-un-repositorio-con-código-de-r-desde-github) en sus propias sesiones de R para poder ejecutar tu mismo código.
 
 
 ### Crear un archivo `readme.md`

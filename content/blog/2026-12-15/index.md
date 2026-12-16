@@ -126,7 +126,10 @@ install.packages("poblador",
                            "https://cloud.r-project.org"))
 ```
 
-Revisa el [repositorio](https://github.com/bastianolea/quarto_loop_regiones), [clónalo desde RStudio](/blog/tutorial_github/#clonar-un-repositorio-con-código-de-r-desde-github), y úsalo para facilitar tus reportes con R!
+----
+
+
+Revisa el [repositorio](https://github.com/bastianolea/quarto_loop_regiones) de esta plantilla Quarto, [clónala desde RStudio](/blog/tutorial_github/#clonar-un-repositorio-con-código-de-r-desde-github), y úsalo para facilitar tus reportes con R!
 
 {{< etiqueta "quarto" >}}
 

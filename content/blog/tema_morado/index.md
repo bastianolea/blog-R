@@ -32,7 +32,7 @@ También hay una versión en colores claros, que es una variación del tema _Tom
 
 Este tema afecta muchos aspectos de RStudio que cambian con cada actualización, por lo que, idealmente, el tema requiere de una instalación por medio de un script que detecta tu versión de RStudio y adapta el tema a ella. 
 
-1. [Clonar](https://bastianolea.rbind.io/blog/tutorial_github/#clonar-un-repositorio-código-de-r-en-github) en tu computadora [este repositorio](https://github.com/bastianolea/rstudio_purple_dark_theme/) usando Git o RStudio (_File_ > _New Project_ > _Version Control_)
+1. [Clonar](https://bastianolea.rbind.io/blog/tutorial_github/#clonar-un-repositorio-con-código-de-r-desde-github) en tu computadora [este repositorio](https://github.com/bastianolea/rstudio_purple_dark_theme/) usando Git o RStudio (_File_ > _New Project_ > _Version Control_)
 2. Abrir el proyecto con RStudio
 3. Ejecutar el script `aplicar.R` para crear los archivos `.rstheme` y, opcionalmente, aplicarlos a tu IDE:
 
