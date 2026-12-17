@@ -1,9 +1,9 @@
 ---
-title: Guía para programar en R con inteligencia artificial
-subtitle: Compilación de herramientas y alternativas para potenciar el análisis de datos en R usando IA
+title: Guía para analizar datos en R con inteligencia artificial
+subtitle: Compilación de herramientas para potenciar el análisis de datos con inteligencia artificial
 author: Bastián Olea Herrera
 date: '2026-10-13'
-modified: '2026-11-10'
+modified: '2026-12-17'
 slug: []
 categories:
   - Tutoriales
@@ -32,7 +32,7 @@ links:
 
 ## Introducción
 
-Existen muchas formas de usar IA para programar en R, desde el simple [autocompletado de código](#herramientas-de-autocompletado) hasta [asistentes de IA](#integración-directa-con-r-posit-assistant) que pueden leer, ejecutar y modificar código directamente en tu entorno de trabajo. 
+{{< icono-lateral "robot" >}}
 
 En esta publicación veremos las principales herramientas de IA disponibles para potenciar el análisis de datos en R, junto con consejos para sacarles provecho!
 
@@ -40,38 +40,42 @@ Como el mundo de la [inteligencia artificial](/tags/inteligencia-artificial/) es
 
 ### Formas de usar la IA
 
+Estas etiquetas te indican dónde se usan las herramientas que vamos a ver:
+
 | <div style="width:140px">Leyenda</div> | Explicación |
 |----------------------------------------|-------------|
 | {{< tag "Chatbot" "message" >}}          | Herramientas o consejos que funcionan en los chatbots web de IA comunes: las versiones web de ChatGPT, Claude, DeepSeek, etc., donde el uso de la IA es _conversacional_ (preguntas y respuestas) |
-| {{< tag "Arnés de IA" "laptop-code" >}} | Consejo o herramienta que funciona en un _harness_ que coordina a la IA, como Claude Code, Codex, Open Code, etc., que son softwares que coordinan agentes de IA con funcionalidades más potentes que un simple chatbot |
+| {{< tag "Arnés de IA" "laptop-code" >}} | Consejo o herramienta que funciona en un _harness_ que coordina a la IA, como [Posit Assistant](https://assistant.posit.co), [Claude Code](https://claude.com/es/product/claude-code), [Open Code](https://opencode.ai/es), etc., que son softwares que coordinan agentes de IA con funcionalidades más potentes que un simple chatbot |
 
 ### Capacidades de la IA
 
+Estas etiquetas te explicarán qué cosas es capaz de hacer cada herramienta presentada:
+
 | <div style="width:140px">Leyenda</div> | Explicación |
 |----------------------------------------|-------------|
-| {{< tag "Código" "code" >}}      | Herramientas que se usan para asistir la escritura de código en general, escribiendo o completando lo que le pidas, o lo que la IA piense que falta |
-| {{< tag "Archivos" "file" >}}          | Herramientas que permiten que la IA acceda a tus archivos locales, ya sea para leerlos o escribirlos (modificarlos), usualmente pidiendo permiso antes (ten cuidado!) |
-| {{< tag "Loop" "repeat" >}}            | La herramienta de IA revisará distintas posibilidades, repetirá sus intentos, y hará cambios y pruebas hasta lograr su objetivo; es decir, no se limita a responder, sino que se involucra más |
+| {{< tag "Código" "code" >}}    | Herramientas para asistir la escritura de código y programación en general, ya sea escribiendo o autocompletando código |
+| {{< tag "Archivos" "file" >}}  | Herramientas que permiten que la IA acceda a tus archivos locales, ya sea para leerlos o escribirlos (modificarlos), usualmente pidiendo permiso antes (ten cuidado!) |
+| {{< tag "Loop" "repeat" >}}    | La herramienta de IA probará distintas posibilidades, repetirá sus intentos, y hará cambios y pruebas hasta lograr su objetivo |
 | {{< tag "Proyectos" "cube" >}} | El consejo o herramienta funciona dentro de un [proyecto de RStudio](/blog/r_introduccion/proyectos/) o carpetas de Positron, por lo que tiene acceso para leer o modificar a todos los scripts/archivos dentro del mismo, y así es capaz de comprender y hacer más cosas |
 | {{< tag "Entorno de R" "fab fa-r-project" >}} | La IA podrá acceder a tu sesión de R y ejecutar código en ella, logrando una integración completa con tus proyectos; es decir, la IA puede saber lo que tienes cargado, explorar tus datos, revisar la documentación de tus paquetes instalados, usar tus funciones, cargar datos para ti, etc. |
 
 
 ### Acceso al servicio de IA
 
-| <div style="width:140px">Leyenda</div> | Explicación |
+Estas etiquetas te indican cómo acceder a cada herramienta vista:
+
+| <div style="width:160px">Leyenda</div> | Explicación |
 |----------------------------------------|-------------|
+| {{< tag "Gratuito + cuenta" "user" >}} | La funcionalidad se puede usar gratis pero con límites, y usualmente por medio de una cuenta de usuario en el servicio |
 | {{< tag "Llave de API" "key" >}} | La funcionalidad requiere de una [llave de API](/blog/ellmer/#proveedores-de-modelos-de-lenguaje-en-la-nube) para funcionar por medio de un pago por uso de IA, que debes configurar con `usethis::edit_r_environ()` |
-| {{< tag "Posit AI Pass" "ticket" >}} | Puede requerir de una suscripción a [Posit AI Pass](https://posit.ai) para funcionar, un servicio para proveer a RStudio y Positron de múltiples proveedores de IA |
 | {{< tag "IA local" "microchip" >}} | Puede funcionar con [inteligencia artificial local](/blog/ellmer/#modelos-de-lenguaje-locales) (que se ejecuta directamente en tu computador, sin depender de proveedores externos ni de internet) |
+| {{< tag "Posit AI Pass" "ticket" >}} | Puede requerir de una suscripción a [Posit AI Pass](https://posit.ai) para funcionar, un servicio para proveer a RStudio y Positron de múltiples proveedores de IA |
 
 Vamos a ir de lo más simple/básico a lo más completo.
 
 ## Ideas generales al usar inteligencia artificial para análisis de datos
 
-{{< tag "Chatbot" "message" >}}
-
-
-<i class='fas fa-robot icono-lateral'></i>
+{{< tag "Chatbot" "message" >}} {{< tag "Gratuito + cuenta" "user" >}}
 
 La IA está diseñada para responder con algo _estadísticamente similar a lo correcto_. En este sentido, uno de nuestros roles es aumentar esta probabilidad para que la IA nos de mejores resultados.
 
@@ -83,15 +87,15 @@ Para que la IA te responda mejor, recomiendo:
 - **Guiar a la IA** para que resuelva los problemas de manera directa, mencionando lenguajes (como R o Python), herramientas (paquetes del Tidyverse), _frameworks_ (como Shiny para hacer apps o Quarto para reportes o diapositivas), y estrategias (generar código legible, generar código mantenible, etc.)
 - [**Planificar** el trabajo que hará la IA](#modo-planificación) para que los pasos sean claros, los medios usados sean apropiados, y los objetivos sean certeros
 
-{{< info "**Prompt:** son los mensajes que hacemos llegar a la IA para obtener respuestas. Mientras más completo el mensaje, mejor será la respuesta." >}}
+{{< definicion "Prompt" "Son los mensajes que hacemos llegar a la IA para obtener respuestas. Mientras más completo el mensaje, mejor será la respuesta." >}}
 
 <i class='fas fa-file-lines icono-lateral'></i>
 
 La calidad de lo que obtienes de la IA depende directamente de la calidad de lo que le entregas; es decir, la **calidad del contexto** con que la IA cuenta para responderte. 
 
-{{< info "**Contexto:** se le llama así a todo el contenido de texto que usa la IA para poder entregar sus respuestas; mientras más contexto relevante reciba, más fundamentadas serán sus respuestas." >}}
+{{< icono "lightbulb" >}} Recomiendo entregarle textos de apoyo, enlaces web, transcripciones de reuniones o conversaciones, y todo tipo de material para generar mejores respuestas!
 
-{{< icono "lightbulb" >}} Recomiendo entregarle textos de apoyo, enlaces web, transcripciones de reuniones o conversaciones,y todo tipo de material para generar mejores respuestas!
+{{< definicion "Contexto" "Se le llama así a todo el contenido de texto que usa la IA para poder entregar sus respuestas; mientras más contexto relevante reciba, más fundamentadas serán sus respuestas." >}}
 
 Al obtener respuestas de la IA, fíjate en:
 
@@ -103,21 +107,21 @@ Al obtener respuestas de la IA, fíjate en:
 
 ## Herramientas de autocompletado
 
-{{< tag "RStudio" "registered" >}}
 {{< tag "Código" "code" >}}
+{{< tag "RStudio" "registered" >}}
 {{< tag "Posit AI Pass" "ticket" >}}
 
 <i class='fas fa-laptop-code icono-lateral'></i>
 
 La forma más básica de integrar IA en R es usarla para autocompletar; es decir, que a partir de lo que has escrito, sugiera cambios y nuevo código. 
 
-RStudio y Positron integran esta capacidad con _Posit Next Edit Suggestion_, un sistema que usa IA para sugerir código directamente en tu IDE.
+RStudio y Positron integran esta capacidad con [_Posit AI Next Edit Suggestion_](https://positron.posit.co/assistant-completions.html#posit-ai-nes), un sistema que usa IA para sugerir código directamente en tu IDE.
 
 En RStudio puedes activarla en _Tools → Global Options → Assistant → Code Suggestions_
 
 {{< cuadro "RStudio ofrece autocompletado de Posit AI Pass y de [GitHub Copilot](/blog/github_copilot/). En mi experiencia, el [autocompletado de GitHub Copilot](/blog/github_copilot/) es _infinitamente mejor_ que el de Posit." >}}
 
-Revisa más información sobre [_Next Edit Suggestion_ aquí](https://positron.posit.co/assistant-completions.html#posit-ai-nes) o lee una [nota técnica sobre su funcionamiento](https://simonpcouch.com/blog/2026-03-06-nes/).
+{{< icono "bookmark" >}} Revisa una [nota técnica sobre el funcionamiento de _Next Edit Suggestion_ aquí.](https://simonpcouch.com/blog/2026-03-06-nes/)
 
 
 ### Completado y corrección de código con [Gander](/blog/gander)
@@ -127,15 +131,19 @@ Revisa más información sobre [_Next Edit Suggestion_ aquí](https://positron.p
 {{< tag "Código" "code" >}}
 {{< tag "IA local" "microchip" >}}
 
-Las sugerencias de autocompletado de más arriba aparecen automáticamente, pero también existen herramientas para invocar la ayuda de IA cuando y donde la necesites, por ejemplo con el [paquete de R `{gander}`](/blog/gander). 
+Las sugerencias de autocompletado de más arriba aparecen automáticamente, pero también existen herramientas para invocar la ayuda de IA cuando y donde la necesites, por ejemplo con el [paquete de R `gander`](/blog/gander). 
 
 Con Gander, al seleccionar texto e invocar un atajo de teclado se abre una ventana donde puedes pedirle a la IA que haga cambios, correcciones o mejoras **directamente en tu código**.
 
 En mi caso, tengo configurado [Gander](/blog/gander) con las teclas _comando + shift + G:_
 
-{{< imagen "/blog/gander/gander_keys.png" "60%" >}}
+<div class="teclas">
+<div class="tecla"><span class="tecla-simbolo">&#8679;</span><span class="tecla-nombre">shift</span></div>
+<div class="tecla"><span class="tecla-simbolo">&#8984;</span><span class="tecla-nombre">command</span></div>
+<div class="tecla tecla-centro">G</div>
+</div>
 
-Sin embargo, para usarlo necesitas [configurar una llave de API en R!](/blog/ellmer/#proveedores-de-modelos-de-lenguaje-en-la-nube)
+{{< icono "key" >}} Sin embargo, para usarlo necesitas [configurar una llave de API en R!](/blog/ellmer/#proveedores-de-modelos-de-lenguaje-en-la-nube)
 
 
 ## Dar contexto con _agents.md_
@@ -157,7 +165,7 @@ Si usas [Posit Assistant](#integración-directa-con-r-posit-assistant) en RStudi
 
 El `AGENTS.md` va a ser leído por tu agente _antes de cada respuesta_, por lo que debe contener cosas que la IA **necesite saber** sobre su trabajo. 
 
-{{< icono "triangle-exclamation" >}} Si `AGENTS.md` es demasiado extenso, podría hacerte consumir demasiados _tokens_ sin necesidad, y por consiguiente dinero/energía/uso de IA.
+{{< icono "triangle-exclamation" >}} Si `AGENTS.md` es demasiado extenso, podría hacerte consumir demasiados _tokens_ sin necesidad, y por consiguiente dinero/energía/uso de IA!
 
 Algunas recomendaciones sobre qué indicar en `AGENTS.md`:
 
@@ -377,14 +385,14 @@ _Para usarlo necesitas de una llave de API._
 {{< imagen "claude-code.png" "400px" >}}
 {{< bajada "Ventana de Terminal ejecutando Claude Code para explorar un proyecto de ciencia de datos" >}}
 
-## Permitir que la IA use R
+## Permitir que la inteligencia artificial use R
 
 {{< tag "Llave de API" "key" >}}
 {{< tag "Entorno de R" "fab fa-r-project" >}}
 {{< tag "Datos" "file" >}}
 {{< tag "Herramientas" "wrench" >}}
 
-Una última manera de usar IA en R es usarla directamente en el lenguaje de programación, o bien, que la IA use R!
+Otra manera de usar IA en R es usarla directamente en el lenguaje de programación, o bien, que la IA use R! Esto significa que a las capacidades de la IA le agregamos la capacidad de usar un lenguaje de programación, lo que le permite responder con mucha más certeza al usar funciones para cálculos, consulta de datos, visualización, y más.
 
 [El paquete de R `{ellmer}`](/blog/ellmer/) facilita la integración de inteligencia artificial en funciones de R, por ejemplo para crear una función que clasifica textos, para redactar respuestas o salidas paraa tus funciones, y más. 
 
@@ -403,6 +411,31 @@ También se puede hacer que la IA use R para consultar grandes cuerpos de inform
 De esta manera podemos [programar _chatbots_](/blog/shinychat/) que combinan el conocimiento de la IA con cualquier capacidad que tenga R, incluso controlar aplicaciones Shiny, como en [CensoLab](https://santiagorusers.github.io/posts/2026-08-26/)!
 
 {{< relacionada "/blog/shinychat/" >}}
+
+
+## Usar inteligencia artificial para análisis de datos
+
+{{< icono-lateral "magnifying-glass-chart" >}}
+
+Finalmente, puedes usar la IA como una herramienta que procese tus datos como parte de tus flujos de trabajo, estudios o proyectos de R.
+
+Esto significa usar **funciones de R que aplican inteligencia artificial a tus datos**, lo que puede servirte para clasificar, resumir, transformar, recodificar o complementar variables en tus bases de datos.
+
+Si trabajas con datos de texto abierto, como entrevistas, reseñas, comentarios, publicaciones de redes sociales, o más, puedes usar IA para obtener **datos estructurados** usando el paquete `ellmer`:
+
+{{< relacionada "/blog/datos_estructurados_llm/" "Extraer datos estructurados" >}}
+
+Otras operaciones de **análisis de texto** son la clasificación de texto, el resumen de textos, y el análisis de sentimiento, que podemos hacer fácilmente gracias al paquete `mall`:
+
+{{< relacionada "/blog/inteligencia_artificial_mall/" "Análisis de datos de texto" >}}
+
+Otro tipo de análisis es posible gracias al uso de modelos de decisión o _discriminativos_, los que apuntas hacia tus datos con una o varias preguntas, y el modelo responde con **probabilidades** de que éstas sean correctas, entre otras posibilidades. Sirve por ejemplo para validar datos, generar clasificaciones, evaluar información, análisis de sentimiento, y más.
+
+{{< relacionada "blog/ia_jev/" "Clasificar datos y generar probabilidades" >}}
+
+Lo relevante de esta última herramienta es que las probabilidades son entregadas con un porcentaje de confianza, que transparenta qué tan seguro está el modelo de inteligencia artificial en su respuesta, lo que permite revisar si las respuestas son confiables o si requieren de **revisión humana**.
+
+----
 
 ## Recursos
 - [Posit AI Pass](https://posit.ai), servicio de suscripción de Posit para integrar IA con RStudio y Positron

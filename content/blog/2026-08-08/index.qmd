@@ -1,5 +1,5 @@
 ---
-title: Notas sobre generación de texto usando IA
+title: Consejos sobre generación de texto usando inteligencia artificial
 author: Bastián Olea Herrera
 date: '2026-08-08'
 slug: []
@@ -56,8 +56,6 @@ flowchart TD
   H --> I["generación de texto (IA)"]
   I --> J(revisión y mejora manual del texto final)
 ```
-
-
 
 El texto generado por el LLM fue muy acertado respecto a mis expectativas, y me ayudó harto a llevar el trabajo a un estado casi terminado, basándose en el contenido y las instrucciones que yo le entregué. Fue muy conveniente que todo el contenido era en texto plano (diapositivas, tutoriales, transcripciones), lo que hizo que todo fluyera mejor. 
 
