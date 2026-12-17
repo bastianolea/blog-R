@@ -25,13 +25,15 @@ links:
 
 Si analizas datos en equipo, o desarrollas un mismo proyecto de R en varios computadores, lo más seguro es que [uses Git y GitHub con R](/blog/tutorial_github) para respaldar versiones de tus proyectos y sincronizar los cambios entre usuarios/as y computadores.
 
-{{< relacionada "/blog/tutorial_github" "Si quieres empezar a usar Git y GitHub con R:" >}}
+{{< relacionada "/blog/tutorial_github/" "Si quieres empezar a usar Git y GitHub con R:" >}}
 
 Pero si eres como yo (cabeza de pollo 🐓) y a veces se te olvida [hacer `git pull`](/blog/git_comandos/) antes de empezar a trabajar, te va a servir esta función!
 
 La función simplemente **revisa** si hay _commits_ pendientes de descargar a tu equipo local, y te **avisa** al iniciar la sesión de R.
 
 Para que [se ejecute automáticamente al iniciar la sesión de R](/blog/2025-11-25/), tienes que poner la función en tu archivo `.Rprofile`, un archivo especial que se ejecuta siempre que abras RStudio o una nueva sesión de R en ese proyecto.
+
+{{< relacionada "/blog/2025-11-25/">}}
 
 Edita el `.Rprofile` con `usethis::edit_r_profile()` y agrega la función:
 
@@ -66,7 +68,7 @@ revisar_pull_git <- function() {
     as.integer()
 
   if (isTRUE(pendientes > 0)) {
-    cli::cli_alert_info(
+    cli::cli_alert_warning(
       "Hay {pendientes} commit{?s} nuevos en GitHub. Recuerda hacer pull!"
     )
   }

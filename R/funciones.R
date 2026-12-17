@@ -527,7 +527,7 @@ revisar_pull_git <- function() {
     as.integer()
 
   if (isTRUE(pendientes > 0)) {
-    cli::cli_alert_info(
+    cli::cli_alert_warning(
       "Hay {pendientes} commit{?s} nuevos en GitHub. Recuerda hacer pull!"
     )
   }
