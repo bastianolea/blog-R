@@ -11,7 +11,6 @@
     <!--- aplicación shiny embebida, de alto fijo (opacidad 0 hasta que cargue) --->
     <iframe
       id="correos-iframe"
-      src="https://bastianolea-lista-correos.share.connect.posit.cloud/"
       style="width: 100%; height: 700px; border: none; border-radius: 4px; background: transparent; opacity: 0; transition: opacity 0.4s ease;"
       title="Lista de correos">
     </iframe>
@@ -21,6 +20,11 @@
 
 <script>
   var correosListo = false
+
+  // el iframe se carga desde JS para pasarle los parámetros de la url de esta
+  // página (ej. ?modo=desuscribir) a la app Shiny
+  var correosIframe = document.getElementById('correos-iframe')
+  correosIframe.src = 'https://bastianolea-lista-correos.share.connect.posit.cloud/' + window.location.search
 
   function mostrarCorreos() {
     if (correosListo) return
