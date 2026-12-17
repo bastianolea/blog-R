@@ -4,6 +4,7 @@
 
 - [Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.](/blog/2026-12-16/)
 - Nuevo shortcode `definicion` con un nombre de concepto, descripción, y enlace opcional
+- La [lista de correos](/lista-correos/) ahora está en su propia página dentro del blog, con la app embebida, al igual que en el [buscador](/buscar/)
 
 ## 2026/12/15
 
@@ -11,7 +12,7 @@
 
 ## 2026/12/03
 
-- [Nueva lista de correos](https://bastianolea-lista-correos.share.connect.posit.cloud/), donde iré mandando periodicamente publicaciones desctacadas y otras noticias. Se agregan botones y links a la lista de correos en varias partes del blog.
+- [Nueva lista de correos](/lista-correos/), donde iré mandando periodicamente publicaciones desctacadas y otras noticias. Se agregan botones y links a la lista de correos en varias partes del blog.
 
 ## 2026/11/26
 

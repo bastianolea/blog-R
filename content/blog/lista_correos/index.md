@@ -16,12 +16,12 @@ format:
 execute:
   message: false
   warning: false
-excerpt: Creé una lista de correos hecha con R para que puedas recibir novedades y noticias de R mensualmente en tu correo. Si te interesa  [Suscríbete!](https://bastianolea-lista-correos.share.connect.posit.cloud/)
+excerpt: Creé una lista de correos hecha con R para que puedas recibir novedades y noticias de R mensualmente en tu correo. Si te interesa  [Suscríbete!](/lista-correos/)
 links:
   - icon: envelope
     icon_pack: fas
     name: Suscríbete
-    url: https://bastianolea-lista-correos.share.connect.posit.cloud/
+    url: /lista-correos/
   - icon: github
     icon_pack: fab
     name: Código
@@ -30,17 +30,17 @@ links:
 
 Me gusta recibir correos con noticias y novedades sobre R [(aquí te recomiendo varias listas de correo sobre R)](https://bastianolea.github.io/aprende_r/#listas-de-correo), así que quise **hacer mi propia lista de correos** para que recibas mis tutoriales y otras cositas interesantes que voy encontrando!
 
-Obviamente la lista **funciona 100% con R**: consta de una [aplicación Shiny](https://bastianolea-lista-correos.share.connect.posit.cloud/) para suscribirse o desuscribirse, y un [proyecto de R](https://github.com/bastianolea/lista_correos) que obtiene los correos suscritos [desde una base de datos](/blog/db_supabase), y luego [genera los correos con `blastula`](https://rstudio.github.io/blastula/) y los envía en masa.
+Obviamente la lista **funciona 100% con R**: consta de una [aplicación Shiny](/lista-correos/) para suscribirse o desuscribirse, y un [proyecto de R](https://github.com/bastianolea/lista_correos) que obtiene los correos suscritos [desde una base de datos](/blog/db_supabase), y luego [genera los correos con `blastula`](https://rstudio.github.io/blastula/) y los envía en masa.
 
-{{< boton "Suscríbete a la lista de correos" "https://bastianolea-lista-correos.share.connect.posit.cloud/" "fas fa-envelope" >}}
+{{< boton "Suscríbete a la lista de correos" "/lista-correos/" "fas fa-envelope" >}}
 
-{{< boton "Salirse de la lista de correos" "https://bastianolea-lista-correos.share.connect.posit.cloud/?modo=desuscribir" "fas fa-square-xmark" >}}
+{{< boton "Salirse de la lista de correos" "/lista-correos/?modo=desuscribir" "fas fa-square-xmark" >}}
 
 Voy a enviar correos con frecuencia **mensual**, y nunca usaré los correos suscritos para ningún otro fin que no sea la lista de correos.
 
 ## Funcionamiento de la lista
 
-Todo esto funciona 100% con R. Se trata de una [aplicación web](https://bastianolea-lista-correos.share.connect.posit.cloud/) hecha con R y [Shiny](https://bastianolea.rbind.io/blog/shiny/) que permite suscribir correos a una base de datos, la cual es usada para enviar correos masivos.
+Todo esto funciona 100% con R. Se trata de una [aplicación web](/lista-correos/) hecha con R y [Shiny](https://bastianolea.rbind.io/blog/shiny/) que permite suscribir correos a una base de datos, la cual es usada para enviar correos masivos.
 
 {{< relacionada "/blog/shiny" >}}
 
