@@ -278,7 +278,7 @@ git reset HEAD@{index}
 
 ## Forzar cambios
 
-### Forzar push
+### Forzar _push_
 
 Por si no te deja subir los cambios, pero estás segurx de que quieres sobreescribir el repositorio remoto con tu versión local:
 
@@ -287,9 +287,9 @@ git push origin main --force
 ```
 
 
-### Forzar pull
+### Forzar _pull_
 
-Cuando la versión del código que te importa es la remota (en GitHub o equivalente) y deseas descartar los cambios locales, por ejemplo, si hiciste cambios locales pero no puedes subirlos porque olvidaste ahcer `pull` antes):
+Cuando la versión del código que te importa es la **remota** (en GitHub o equivalente) y deseas descartar los cambios locales, por ejemplo, si hiciste cambios locales pero no puedes subirlos porque olvidaste ahcer `pull` antes):
 
 ```
 git fetch --all
