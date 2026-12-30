@@ -1,6 +1,7 @@
 .Rproj.user
 .Rhistory
 .Rdata
+.RData
 .httr-oauth
 .DS_Store
 .quarto
@@ -20,3 +21,5 @@ content/blog/mapas_sf/shapes/*
 
 # caché de knitr creada al renderizar los posts
 index_cache/
+
+content/blog/casen_2024/*.RData

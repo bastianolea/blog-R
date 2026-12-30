@@ -30,7 +30,7 @@ crear_publicacion(
 # crear un post con nombre
 crear_publicacion(
   title = "Blog",
-  file = "blog/funciones_dataframe/index.qmd",
+  file = "blog/casen_2024/index.qmd",
   tags = c("funciones"),
   # categories = c("Paquetes")
 )
