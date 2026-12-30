@@ -1,5 +1,5 @@
 ---
-title: Cargar y explorar datos de la encuesta Casen en R, usando factor de expansión
+title: Cargar y explorar datos de la encuesta Casen 2022 en R, usando factor de expansión
 author: Bastián Olea Herrera
 date: '2024-11-10'
 format: hugo-md
@@ -8,9 +8,11 @@ categories:
   - Tutoriales
 tags:
   - dplyr
-  - chile
+  - Chile
+  - datos
   - estadísticas
-excerpt: "Esta publicación ejemplifica tres formas de cargar y explorar los datos de la encuesta Casen 2022 en R, obteniendo resultados a nivel de país, región y comuna con dos formas de aplicar el factor de expansión."
+freeze: true
+excerpt: "Este tutorial ejemplifica tres formas de cargar y explorar los datos de la encuesta Casen 2022 en R, obteniendo resultados a nivel de país, región y comuna con dos formas de aplicar el factor de expansión."
 ---
 
 Este post ejemplifica tres formas de cargar y explorar los datos de la encuesta Casen 2022, la [Encuesta de caracterización socioeconómica nacional](https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2022).
@@ -20,10 +22,12 @@ Veremos cómo obtener resultados de la Casen a nivel de país, región y comuna,
 Para seguir las instrucciones, primero debes descargar los datos originales de la encuesta desde [este enlace](https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-casen-2022) (presionar _Bases de datos_) en formato Stata, junto con la base de datos complementaria de provincia y comuna. Crea un nuevo proyecto de RStudio, y dentro de la carpeta del proyecto ubica ambos archivos.
 
 Los archivos necesarios son:
-- _Base de datos Casen 2022 STATA (versión 18 de marzo 2024)_
+
+- _Base de datos Casen 2022 STATA_
 - _Base de datos provincia y comuna Casen 2022 STATA_
 
 Primero, cargamos los paquetes que usaremos a través de este tutorial:
+
 ```{r}
 #| message: false
 library(haven) # carga datos formato Stata (.dta)
@@ -34,10 +38,21 @@ library(scales) # crear porcentajes a partir de proporciones
 ```
 
 ## Cargar datos de Casen
-Cargar base de datos principal de la encuesta Casen, en formato Stata (`.dta`):
-```{r cargar}
+
+```{r}
+#| eval: true
+#| echo: false
+#| message: false
 #| cache: true
-casen <- read_dta("Base de datos Casen 2022 STATA.dta")
+
+casen <- read_dta("~/Documents/Datos/Casen/2022/casen_2022.dta")
+casen_comunas <- read_dta("~/Documents/Datos/Casen/2022/casen_2022_provincia_comuna.dta")
+```
+
+Cargar base de datos principal de la encuesta Casen, en formato Stata (`.dta`):
+```{r cargar_falso}
+#| eval: false
+casen <- read_dta("casen_2022.dta")
 ```
 
 Explorar los datos cargados:
@@ -47,9 +62,9 @@ casen |> select(1:20) |> glimpse()
 Notamos que las columnas que corresponden a preguntas de la encuesta vienen en formato `<bls+lbl>`, un formato propio del paquete `{haven}`, que combina los valores numéricos de las variables con las etiquetas de sus categorías de respuesta.
 
 Cargar la base de datos complementaria que contiene columnas de factor de expansión, comuna y provincia:
-```{r}
-#| cache: true
-casen_comunas <- read_dta("Base de datos provincia y comuna Casen 2022 STATA.dta")
+```{r cargar_falso_comunas}
+#| eval: false
+casen_comunas <- read_dta("casen_2022_provincia_comuna.dta")
 ```
 
 Revisar contenidos del segundo archivo:
@@ -64,16 +79,26 @@ casen_2 <- left_join(casen,
                      casen_comunas,
                      by = join_by(folio, id_persona))
 ```
-Obtenemos un nuevo dataframe que contiene las columnas de ambas bases. Debemos confirmar que la unión se realizó correctamente, comparando que la cantidad de filas de la base resultante sea igual a la de la base original.
+Obtenemos un nuevo dataframe que contiene las columnas de ambas bases. Debemos confirmar que la unión se realizó correctamente, comparando que la cantidad de filas de la base resultante sea igual a la de la base original.[^nota-cruce]
+
+```{r}
+nrow(casen) == nrow(casen_2)
+```
 
 
 ## Obtener frecuencias y porcentajes de variables de la Casen
 
-A modelo creativo, realizaremos tres formas distintas de obtener conteos de variables a partir de la encuesta. Con esto nos referimos, por ejemplo, a obtener la cantidad de casos bajo cada nivel de pobreza económica, calcular la frecuencia de cada nivel educacional, etc.
+A modo de ejemplo, realizaremos tres formas distintas de obtener conteos de variables a partir de la encuesta: [sin aplicar factor de expansión](#conteo-sin-aplicar-factor-de-expansión), [usando factor de expansión con `uncount()`](#conteo-usando-factor-de-expansión) y [con diseño de encuestas complejas](#conteo-con-diseño-de-encuestas-complejas). Con esto nos referimos, por ejemplo, a obtener la cantidad de casos bajo cada nivel de pobreza económica, calcular la frecuencia de cada nivel educacional, etc.
 
 
 ### Conteo sin aplicar factor de expansión
-Primero realizaremos un conteo básico de los casos de una variable, sin realizar ninguna consideración metodológica respecto al muestreo de la encuesta. Es decir, solamente contar las filas de la base de datos. Esto lo haremos a pesar de ser incorrecto porque es la forma más básica de realizar la operación, y también para poder compararlo más adelante a las formas correctas de contar los casos en la encuesta que Casen.
+
+Primero realizaremos un conteo básico de los casos de una variable, sin realizar ninguna consideración metodológica respecto al muestreo de la encuesta. Es decir, solamente contar las filas de la base de datos. Esto lo haremos a pesar de ser **incorrecto** porque es la forma más básica de realizar la operación, y también para poder compararlo más adelante a las formas correctas de contar los casos en la encuesta que Casen. 
+
+
+{{< aviso "No es metodológicamente apropiado realizar conteos de casos sobre una encuesta sin usar su factor de espansión ni tener en consideración su diseño de muestreo complejo. Esta explicación es sólo ilustrativa." >}}
+
+Según la documentación de la encuesta, los resultados sin factor de expansión no son representativos de la población, y si llegan a incluirse en un documento deben señalar explícitamente que son resultados no ponderados.[^sin-expansion] Más adelante veremos cómo aplicar el factor de expansión en [Conteo usando factor de expansión](#conteo-usando-factor-de-expansión).
 
 Contar la frecuencia de una variable a nivel nacional, sin factor de expansión (inexacto):
 ```{r}
@@ -104,9 +129,15 @@ casen_2 |>
 ```
 
 
-## Conteo usando factor de expansión 
+### Conteo usando factor de expansión 
 
 Para aplicar el factor de expansión a la base de datos, usamos las columnas `expr` y `expc`, que contienen el factor de expansión regional y comunal, respectivamente. En términos sencillos, esta cifra indica la cantidad de personas que debiese representar cada observación de la encuesta, si se pretende que la encuesta represente a la población real.
+
+El factor regional (`expr`) es el que corresponde utilizar para obtener resultados a nivel nacional, por área (urbano y rural) y regional. El factor comunal (`expc`) viene en la base complementaria, y está pensado para quienes quieran producir sus propias estimaciones comunales.[^factores]
+
+{{< aviso "La Casen 2022 está diseñada para ser representativa a nivel nacional, nacional urbano, nacional rural y regional. Las comunas y las provincias no son dominios de representación de la encuesta, por lo que sus estimaciones no son representativas y pueden ser poco confiables. El Ministerio de Desarrollo Social y Familia no recomienda publicarlas; si se hace, hay que indicar explícitamente que no son representativas y evaluar su calidad (cantidad de casos y coeficiente de variación). Los ejemplos comunales de este tutorial son solo para fines didácticos." >}}
+
+Estas indicaciones están en los documentos metodológicos de la encuesta.[^representatividad]
 
 Primero seleccionamos las columnas de la base que utilizaremos:
 ```{r}
@@ -127,14 +158,14 @@ casen_antofagasta <- casen_3 |>
 ```
 
 
-Realizar expansión de las filas de la base filtrada. Nótese la cantidad de observaciones que resulta de este procedimiento.
+Realizar expansión de las filas de la base filtrada. Como vamos a obtener resultados regionales, usamos el factor de expansión regional (`expr`). Nótese la cantidad de observaciones que resulta de este procedimiento.
 ```{r}
 #| cache: true
 library(tidyr)
 
 casen_antofagasta_exp <- casen_antofagasta |> 
-  # aplicar factor de expansión
-  uncount(expc)
+  # aplicar factor de expansión regional
+  uncount(expr)
 
 casen_antofagasta_exp
 ```
@@ -149,9 +180,17 @@ casen_antofagasta_exp |>
   mutate(porcentaje = percent(p))
 ```
 
-Obtener frecuencia y porcentaje de una variable de la Casen, a nivel comunal, aplicando factor de expansión:
+Para obtener resultados a nivel comunal debemos expandir la base usando el factor de expansión comunal (`expc`) en vez del regional:[^uso-expc]
 ```{r}
-casen_antofagasta_exp |> 
+#| cache: true
+casen_antofagasta_comunas_exp <- casen_antofagasta |> 
+  # aplicar factor de expansión comunal
+  uncount(expc)
+```
+
+Obtener frecuencia y porcentaje de una variable de la Casen, a nivel comunal, aplicando factor de expansión comunal:
+```{r}
+casen_antofagasta_comunas_exp |> 
   # agrupar por comuna
   group_by(region, comuna) |> 
   # contar variable
@@ -163,7 +202,7 @@ casen_antofagasta_exp |>
 
 Obtener frecuencia y porcentaje de una variable creada a partir de la Casen, aplicando factor de expansión. Para este ejemplo, crearemos una nueva variable que unifique los dos niveles de pobreza en uno solo, generando una variable económica _pobre/no pobre:_
 ```{r}
-casen_antofagasta_exp |> 
+casen_antofagasta_comunas_exp |> 
   # crear variable dicotómica
   mutate(pobreza_2 = ifelse(pobreza %in% c(1, 2), "pobre", "no pobre")) |> 
   # conteo
@@ -179,21 +218,28 @@ casen_antofagasta_exp |>
 
 ----
 
-## Conteo de encuestas de muestreo complejo
+### Conteo con diseño de encuestas complejas
 
 Usando el paquete `{srvyr}` podemos crear un objeto de diseño de encuestas complejas, que utilice variables acerca del diseño y muestreo de la Casen para poder calcular correctamente los estadísticos que necesitemos, incluyendo la aplicación del factor de expansión.
 
-Establecer el diseño de encuestas complejas para la Casen:
-```{r}
-#| message: false
-#| cache: true
-library(srvyr)
+Para esto, la Casen incluye en su base de datos dos variables especialmente creadas para estimar la varianza de sus resultados: `varstrat` y `varunit`.[^varianza]
 
-casen_svy <- casen_2 |> 
-  as_survey(weights = expr, 
-            strata = estrato, 
-            ids = id_persona, 
-            nest = TRUE)
+{{< definicion "Pseudo-estratos y pseudo-conglomerados" "`varstrat` (pseudo-estratos de varianza) agrupa los estratos de la muestra para que cada uno contenga al menos dos conglomerados, y `varunit` (pseudo-conglomerados) reagrupa los conglomerados donde se lograron entrevistas, para estabilizar las estimaciones de varianza. Son las variables que se usan en las estimaciones oficiales de la encuesta." >}}
+
+Establecer el diseño de encuestas complejas para la Casen, usando el factor de expansión regional, tal como lo indica el manual de la encuesta:[^diseno]
+```{r}
+casen_diseño_regional <- casen_2 |> 
+  as_survey_design(ids = varunit, 
+                   strata = varstrat, 
+                   weights = expr)
+```
+
+Para los resultados comunales, creamos un segundo diseño idéntico, pero que utiliza el factor de expansión comunal. La documentación no especifica un diseño particular para las estimaciones comunales, por lo que aquí mantenemos las mismas variables de estratos y conglomerados:
+```{r}
+casen_diseño_comunal <- casen_2 |> 
+  as_survey_design(ids = varunit, 
+                   strata = varstrat, 
+                   weights = expc)
 ```
 
 
@@ -201,7 +247,7 @@ Luego, podemos utilizar este diseño para calcular frecuencias y porcentajes, en
 
 Calcular frecuencia y porcentaje de una variable a nivel país, usando diseño de encuestas complejas, con factor de expansión:
 ```{r}
-casen_svy |> 
+casen_diseño_regional |> 
   group_by(pobreza) |> 
   summarize(n = survey_total(),
             p = survey_mean()) |> 
@@ -213,7 +259,7 @@ Notamos que éste método de calcular los estadísticos también nos ofrece los 
 
 Calcular frecuencia y porcentaje de una variable a nivel regional, usando diseño de encuestas complejas, con factor de expansión:
 ```{r}
-casen_svy |> 
+casen_diseño_regional |> 
   filter(region == 2) |> 
   group_by(pobreza) |> 
   summarize(n = survey_total(),
@@ -222,9 +268,9 @@ casen_svy |>
   mutate(porcentaje = percent(p, accuracy = 0.01))
 ```
 
-Calcular frecuencia y porcentaje de una variable a nivel comunal, usando diseño de encuestas complejas, con factor de expansión:
+Calcular frecuencia y porcentaje de una variable a nivel comunal, usando diseño de encuestas complejas, con factor de expansión comunal (recordando que estos resultados no son representativos a nivel comunal):
 ```{r}
-casen_svy |> 
+casen_diseño_comunal |> 
   filter(region == 13) |> 
   group_by(comuna, pobreza) |> 
   summarize(n = survey_total(),
@@ -235,7 +281,7 @@ casen_svy |>
 ```
 Repetimos el ejemplo anterior, pero creando una variable dicotómica de pobreza para agrupar los dos niveles de pobreza:
 ```{r}
-casen_svy |> 
+casen_diseño_comunal |> 
   filter(region == 13) |> 
   # crear variable dicotómica
   mutate(pobreza_2 = ifelse(pobreza %in% c(1, 2), "pobre", "no pobre")) |> 
@@ -250,29 +296,31 @@ casen_svy |>
 ```
 
 
-Realizar conteos obteniendo intervalos de confianza:
+Realizar conteos obteniendo intervalos de confianza, el coeficiente de variación (`cv`) y la cantidad de casos de la muestra sin expandir (`unweighted(n())`). Estos dos últimos sirven para evaluar la calidad de las estimaciones comunales: el Ministerio de Desarrollo Social y Familia sugiere que cada celda tenga al menos 50 casos muestrales, y el INE considera confiables las estimaciones con un coeficiente de variación igual o inferior a 15%.[^calidad]
 ```{r}
-casen_svy |> 
+casen_diseño_comunal |> 
   filter(region == 2) |> 
   group_by(region, comuna, pobreza) |> 
   summarize(n = survey_total(),
-            p = survey_mean(vartype = c("se", "ci")))
+            p = survey_mean(vartype = c("se", "ci", "cv")),
+            casos = unweighted(n()))
 ```
 
 Repetir el ejemplo, pero utilizando otra variable:
 ```{r}
-casen_svy |> 
+casen_diseño_comunal |> 
   filter(region == 2) |> 
   group_by(region, comuna, v4) |> 
   summarize(n = survey_total(),
-            p = survey_mean(vartype = c("se", "ci")))
+            p = survey_mean(vartype = c("se", "ci", "cv")),
+            casos = unweighted(n()))
 ```
 
 ----
 
 ## Comparación de resultados
 
-Luego de haber visto tres métodos para calcular frecuencias y porcentajes desde la encuesta que hacen utilizando factor de expansión, para cerrar compararemos los resultados de los tres métodos.
+Luego de haber visto tres métodos para calcular frecuencias y porcentajes desde la encuesta, dos de los cuales utilizan factor de expansión, para cerrar compararemos sus resultados usando la región de Valparaíso y el factor de expansión regional: el [conteo sin expansión](#conteo-sin-aplicar-factor-de-expansión), el [conteo con `uncount()`](#conteo-usando-factor-de-expansión) y el [diseño de encuestas complejas](#conteo-con-diseño-de-encuestas-complejas).
 
 **Conteo simple, sin expansión:**
 ```{r}
@@ -295,7 +343,7 @@ casen_2 |>
 
 **Conteo y porcentaje con factor de expansión y diseño de encuesta compleja:**
 ```{r}
-casen_svy |> 
+casen_diseño_regional |> 
   filter(region == 5) |> 
   group_by(pobreza) |> 
   summarize(n = survey_total(),
@@ -304,9 +352,20 @@ casen_svy |>
   mutate(porcentaje = percent(p, accuracy = 0.001))
 ```
 
-Los resultados de los tres métodos difieren, especialmente los del primer método con los del segundo y tercero. El segundo y tercer método solo difieren en sus decimales, pero aún así es importante comparar ambos y tomar la decisión apropiada antes de realizar el análisis:
+Los resultados de los tres métodos difieren, especialmente los del primer método con los del segundo y tercero. El segundo y tercer método solo difieren en sus decimales, pues el diseño de encuesta compleja no cambia las estimaciones de frecuencias y porcentajes, sino el cálculo de su varianza (errores estándar e intervalos de confianza). Aún así, es importante comparar ambos y tomar la decisión apropiada antes de realizar el análisis:
 
-1. El primer método _no debe usarse nunca,_ pues no aplica correctamente la metodología de la encuesta, y sus resultados difieren de la realidad. 
-2. El segundo método, usando `tidyr::uncount()`, si bien puede parecer más conveniente y rápido de aplicar, obtiene resultados tiene un peor desempeño al obtener los resultados, y consume una _muy alta_ cantidad de memoria para calcular resultados a nivel nacional, o incluso regiones o comunas de gran población. En computadores con menos de 24 GB de memoria, probablemente no pueda ser posible calcular estadísticos a nivel nacional sin realizar pasos intermediarios para disminuir el consumo de memoria (como separar el cálculo por regiones y luego realizar las sumas entre ellas).
-3. Entre los tres métodos, el más correcto de utilizar es el tercero, usando el paquete `{srvyr}`. Además de entregar los resultados con mayor eficiencia y velocidad, aplica correctamente la metodología de muestreo especificada por la encuesta, por lo que también es el método más exacto.
+1. El primer método _no debe usarse,_ pues no aplica la metodología de la encuesta: sus resultados no son representativos de la población, y si se presentan deben indicar explícitamente que son resultados sin ponderar.[^sin-expansion-2]
+2. El segundo método, usando `tidyr::uncount()`, si bien puede parecer más conveniente de aplicar, tiene un peor desempeño, y consume una _muy alta_ cantidad de memoria para calcular resultados a nivel nacional, o incluso regiones o comunas de gran población. En computadores con menos de 24 GB de memoria, probablemente no pueda ser posible calcular estadísticos a nivel nacional sin realizar pasos intermediarios para disminuir el consumo de memoria (como separar el cálculo por regiones y luego realizar las sumas entre ellas). Además, solo entrega frecuencias y porcentajes, sin errores estándar ni intervalos de confianza.
+3. Entre los tres métodos, el más adecuado es el tercero, usando el paquete `{srvyr}`. Además de entregar los resultados con mayor eficiencia y velocidad, incorpora la estructura del muestreo de la encuesta (`varstrat` y `varunit`), por lo que calcula correctamente los errores estándar, intervalos de confianza y coeficientes de variación. Ignorar el diseño muestral subestima las varianzas, lo que puede llevar a concluir que existen diferencias significativas donde no las hay.[^varianza-subestimada]
+
+[^nota-cruce]: _Nota uso bases de datos Casen 2022_, sección 3 «Cruce entre ambas bases de datos», pp. 3-4: la llave de cruce son las variables `folio` (identificación del hogar) e `id_persona` (identificación de la persona en el hogar).
+[^sin-expansion]: _Manual para la investigación Casen 2022_, sección 4.2 «Expansión de los datos muestrales y representatividad de la encuesta», p. 20; y _Nota uso bases de datos Casen 2022_, sección 2, p. 2.
+[^factores]: _Manual para la investigación Casen 2022_, sección 4.2, pp. 19-20, donde se describen el factor regional (`expr`) y el factor comunal (`expc`), este último incluido en la base auxiliar de provincia y comuna. Ver también _Nota uso bases de datos Casen 2022_, sección 2, p. 2.
+[^representatividad]: _Manual para la investigación Casen 2022_, sección 4.2, Tabla 1 «Uso de factores de expansión en Casen 2022», p. 21; y _Nota uso bases de datos Casen 2022_, sección 2, pp. 1-3 y Tabla 01, p. 3.
+[^uso-expc]: _Manual para la investigación Casen 2022_, Anexo 5 «Preguntas frecuentes», p. 183: «todas las estimaciones realizadas a nivel comunal deben considerar siempre el uso del factor de expansión comunal (expc)».
+[^varianza]: _Manual para la investigación Casen 2022_, Anexo 1 «Estimación de parámetros a partir de muestras complejas», p. 167; y _Informe Diseño Muestral Casen 2022_, sección VIII.4 «Creación de pseudo-estratos (varstrat)» y «Creación de pseudo-conglomerados (varunit)», pp. 120-121.
+[^diseno]: _Manual para la investigación Casen 2022_, sección 4.1 «Paso 1: Diseño de muestras complejas», p. 18, que indica para `{srvyr}`: `as_survey_design(ids = varunit, strata = varstrat, weights = expr)`. El _Informe Diseño Muestral Casen 2022_, p. 124, señala que las estimaciones oficiales de pobreza y sus márgenes de error se calculan con `varstrat`, `varunit` y `expr`.
+[^calidad]: _Manual para la investigación Casen 2022_, Anexo 5 «Preguntas frecuentes», p. 183, que además indica que no se publican datos comunales obtenidos de estimaciones directas de la encuesta. Los criterios de precisión se describen en la sección 4.6 «Paso 6: Evaluación de la calidad y precisión de las estimaciones», pp. 25-26.
+[^sin-expansion-2]: _Manual para la investigación Casen 2022_, sección 4.2, p. 20; y _Nota uso bases de datos Casen 2022_, sección 2, p. 2.
+[^varianza-subestimada]: _Manual para la investigación Casen 2022_, sección 4.1, p. 18: no considerar el diseño muestral produce «varianzas subestimadas».
 

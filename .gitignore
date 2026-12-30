@@ -17,3 +17,6 @@ content/blog/mapas_sf/shapes/*
 # carpetas creadas por Hugo que no son necesarias de seguir con Git
 /public/
 /resources/
+
+# caché de knitr creada al renderizar los posts
+index_cache/
