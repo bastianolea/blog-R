@@ -35,6 +35,12 @@ crear_publicacion(
   # categories = c("Paquetes")
 )
 
+# crear noticias del mes copiando el mes anterior
+fs::dir_copy(
+  "content/blog/noticias_r_2026_12",
+  "content/blog/noticias_r_2027_01"
+)
+
 
 # ideas ----
 # falta st_union en "content/blog/mapas_sf/"

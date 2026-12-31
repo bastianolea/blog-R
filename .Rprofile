@@ -22,6 +22,7 @@ setHook(
 
 # funciones
 source("R/funciones.R")
+source("R/noticias.R")
 
 
 # Now set options to customize the behavior of blogdown for this project. Below
