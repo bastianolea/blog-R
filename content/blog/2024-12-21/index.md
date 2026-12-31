@@ -6,6 +6,7 @@ slug: []
 categories: []
 tags:
   - blog
+  - noticias
 links:
 - icon: link
   icon_pack: fas

@@ -9,6 +9,7 @@ tags:
   - blog
   - shiny
   - aplicaciones
+  - noticias
 format:
   hugo-md:
     output-file: index
