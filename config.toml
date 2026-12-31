@@ -34,6 +34,9 @@ titleCaseStyle = "firstupper"
 [sitemap]
   changeFreq = "weekly"
 
+[services.rss]
+  limit = 20 # publicaciones por feed (el feed incluye el HTML completo de cada post)
+
 [minify]
   minifyOutput = true
 

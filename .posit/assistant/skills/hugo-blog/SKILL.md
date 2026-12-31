@@ -384,6 +384,17 @@ El front matter por defecto que se aplica a los posts creados con `blogdown::new
 **Al editar el front matter por defecto de posts nuevos**, modificar `archetypes/blog.md` (no crear ni editar `archetypes/blog/index.md`, que quedaría sin efecto).
 
 
+## Feed RSS con contenido completo (R-Bloggers)
+
+Implementado 2026-12-30 para postular el blog a R-Bloggers, que **exige el HTML completo** de cada post en el feed («abstract/excerpts will not be accepted»).
+
+- **Plantilla:** `layouts/_default/rss.xml` (override de la incorporada de Hugo, que solo publica `.Summary`). Sirve para todos los feeds: `/index.xml`, `/blog/index.xml` y los de cada tag/categoría. `<description>` lleva el contenido completo escapado y `content:encoded` el mismo HTML en CDATA (CDATA se arma con `printf` + `safeHTML`; si se escribe `<![CDATA[` literal en la plantilla, html/template lo escapa y el XML queda inválido).
+- **Limpieza y URLs absolutas:** `layouts/partials/rss/contenido.html` recibe la página y devuelve el `.Content` sin htmlwidgets (JSON de varios MB → nota en cursiva), sin `<script>` ni `<style>`, con `src`/`href` desde la raíz (`/x`) prefijados con `site.BaseURL` y los relativos al bundle (`index_files/x.png`) prefijados con el permalink del post. Sin esto, las imágenes y enlaces internos se rompen fuera del sitio.
+- **Cantidad de ítems:** `[services.rss] limit = 20` en `config.toml`. El feed de `/blog/` pesa ~2,5 MB porque el HTML va dos veces (`description` + `content:encoded`); bajar el límite si R-Bloggers lo considera lento.
+- **Feed a postular:** `https://bastianolea.rbind.io/blog/index.xml` (solo posts del blog; el de la raíz incluye también clases y apps).
+- **Al agregar shortcodes nuevos** que emitan rutas propias, revisar que el partial las absolutice; verificar con `hugo -d /tmp/x` y luego `python3 -c "import xml.etree.ElementTree as ET; ET.parse('/tmp/x/blog/index.xml')"` (el feed se valida también en https://simplepie.org/demo/).
+- Pendiente para cumplir del todo: enlace de vuelta a r-bloggers.com en el blog (requisito de ellos).
+
 ## Gráficos con fondo transparente (mapas y ggplot2)
 
 Los gráficos deben tener **fondo transparente** para integrarse con el color de fondo del blog (morado claro). Hay dos piezas necesarias:
@@ -606,6 +617,7 @@ Archivo `static/_redirects` para migraciones de URL y dominios. Redirecciones de
 | Recomendaciones al final del post | `layouts/partials/mas_vistos_relacionadas.html` |
 | JS del scroll de «más vistos» | `static/js/mas-vistos.js` |
 | Buscador JSON | `layouts/index.json` |
+| Feed RSS con HTML completo | `layouts/_default/rss.xml` + `layouts/partials/rss/contenido.html` |
 | Índice para LLMs (`/llms.txt`) | `layouts/index.llms.txt` |
 | Markdown por publicación (`index.md`) | `layouts/_default/single.markdown.md` + `layouts/partials/llms/limpiar.html` + `layouts/shortcodes/*.markdown.md` |
 | Encabezados HTTP Netlify | `static/_headers` |

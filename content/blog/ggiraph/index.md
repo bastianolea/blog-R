@@ -230,7 +230,7 @@ girafe(ggobj = grafico,
 
 Otra funcionalidad clave de la interactividad es la posibilidad de que **las interacciones en un gráfico afecten a otros gráficos**. Por ejemplo, posar el cursor sobre un elemento del gráfico revela información extra sobre el mismo elemento en un segundo gráfico, o posar el cursor sobre una observación indica su ubicación en una segunda visualización.
 
-[Para **combinar gráficos** usaremos `{patchwork}`](../../../blog/patchwork/), paquete que nos permite unir dos o más gráficos en R. Si necesitas una guía más completa sobre combinación de gráficos, [revisa este tutorial.]((/blog/patchwork/))
+[Para **combinar gráficos** usaremos `{patchwork}`](../../../blog/patchwork/), paquete que nos permite unir dos o más gráficos en R. Si necesitas una guía más completa sobre combinación de gráficos, [revisa este tutorial.](/blog/patchwork/)
 
 En el siguiente ejemplo, crearemos un gráfico de dispersión como el que hemos visto, pero con un `data_id` que agrupe los puntos por una variable categórica, y un segundo gráfico de barras donde dicha variable categórica se use para calcular promedios de los elementos del primer gráfico. Entonces, al pasar el cursor sobre puntos de un valor de la variable categórica, se destacará su valor promedio en el gráfico de barras, y viceversa.
 

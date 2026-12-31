@@ -1,0 +1,31 @@
+{{- /*
+  Prepara el HTML completo de una publicación para el feed RSS:
+  quita htmlwidgets (JSON de varios MB) y scripts, y convierte las rutas
+  relativas en URLs absolutas, para que el HTML se pueda mostrar fuera del
+  sitio (ej. R-Bloggers).
+  Uso: partial "rss/contenido.html" (dict "page" .)
+*/ -}}
+{{- $raiz := site.BaseURL -}}
+{{- $pagina := .page.Permalink -}}
+{{- $t := .page.Content -}}
+
+{{- /* htmlwidgets (mapgl, leaflet, ggiraph, gt...): datos JSON, librerías y CSS */ -}}
+{{- $t = replaceRE `(?s)<script type="application/json" data-for="htmlwidget-[^"]*">.*?</script>` `<p><em>[Visualización interactiva: disponible en la versión web de esta publicación]</em></p>` $t -}}
+{{- $t = replaceRE `<div[^>]*class="[^"]*html-widget[^"]*"[^>]*>\s*</div>` "" $t -}}
+{{- $t = replaceRE `<script src="[^"]*"[^>]*>\s*</script>` "" $t -}}
+{{- $t = replaceRE `(?s)<script(?:\s[^>]*)?>.*?</script>` "" $t -}}
+{{- $t = replaceRE `<link[^>]*>` "" $t -}}
+{{- $t = replaceRE `(?s)<style[^>]*>.*?</style>` "" $t -}}
+
+{{- /* enlaces relativos hacia arriba (../../../blog/x/) → raíz del sitio */ -}}
+{{- $t = replaceRE `((?:src|href)=")(?:\.\./)+` (printf `${1}%s` $raiz) $t -}}
+
+{{- /* rutas desde la raíz del sitio (/blog/x/, /img/y.png) → URL absoluta */ -}}
+{{- $t = replaceRE `((?:src|href)=")/` (printf `${1}%s` $raiz) $t -}}
+
+{{- /* rutas relativas al bundle (index_files/x.png, ./y.png) → URL de la publicación */ -}}
+{{- $t = replaceRE `(src|href)="(https?://[^"]*)"` `${1}="__ABS__${2}"` $t -}}
+{{- $t = replaceRE `(src|href)="(\./[^"]*|[A-Za-z0-9_][^":]*)"` (printf `${1}="%s${2}"` $pagina) $t -}}
+{{- $t = replace $t "__ABS__" "" -}}
+
+{{- return (strings.TrimSpace $t) -}}

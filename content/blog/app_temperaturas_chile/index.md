@@ -23,7 +23,7 @@ links:
   url: https://github.com/bastianolea/temperaturas_chile
 ---
 
-[Visualizador de datos de temperaturas extremas en el país.]((https://bastianoleah.shinyapps.io/temperaturas_chile/)) Permite consultar rápidamente datos históricos para obtener gráficos que revelan los cambios en temperaturas a través del tiempo en nuestro país. El objetivo es visibilizar los efectos del cambio climático por medio de los datos.
+[Visualizador de datos de temperaturas extremas en el país.](https://bastianoleah.shinyapps.io/temperaturas_chile/) Permite consultar rápidamente datos históricos para obtener gráficos que revelan los cambios en temperaturas a través del tiempo en nuestro país. El objetivo es visibilizar los efectos del cambio climático por medio de los datos.
 
 En esta plataforma puedes visualizar datos históricos sobre temperaturas extremas del país, cuyo objetivo es visibilizar los efectos del cambio climático por medio de los datos.
 

@@ -1,0 +1,38 @@
+{{- /*
+  Feed RSS con el HTML completo de cada publicación (requisito de R-Bloggers).
+  Sustituye la plantilla incorporada de Hugo, que solo publica .Summary.
+  El contenido se limpia y absolutiza con el partial rss/contenido.html.
+*/ -}}
+{{- $limit := 30 -}}
+{{- with site.Config.Services.RSS.Limit }}{{ if gt . 0 }}{{ $limit = . }}{{ end }}{{ end -}}
+{{- $pages := .Pages -}}
+{{- if .IsHome }}{{ $pages = site.RegularPages }}{{ end -}}
+{{- $pages = $pages.ByDate.Reverse | first $limit -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}</description>
+    <language>{{ site.Language.Locale }}</language>
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    <atom:link href="{{ .Permalink }}index.xml" rel="self" type="application/rss+xml" />
+    {{- range $pages }}
+    {{- $html := partial "rss/contenido.html" (dict "page" .) }}
+    <item>
+      <title>{{ .Title | markdownify | plainify | htmlUnescape }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      {{- with .Params.author }}
+      <dc:creator>{{ . }}</dc:creator>
+      {{- end }}
+      <description>{{ $html | transform.XMLEscape | safeHTML }}</description>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (replace $html "]]>" "]]&gt;") | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
