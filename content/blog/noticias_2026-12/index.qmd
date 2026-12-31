@@ -1,6 +1,5 @@
 ---
 title: "Noticias y novedades de R: diciembre de 2026"
-subtitle: "Selección mensual de noticias, paquetes y publicaciones del ecosistema de R"
 author: Bastián Olea Herrera
 date: '2026-12-31'
 slug: []
@@ -11,6 +10,7 @@ tags:
   - datos
   - paquetes
   - curiosidades
+  - noticias
 format:
   hugo-md:
     output-file: index
@@ -19,11 +19,13 @@ excerpt: "Boletín mensual de noticias, paquetes, tutoriales y novedades del eco
 links:
   - icon: envelope
     icon_pack: fas
-    name: Suscríbete a la lista de correos
+    name: Lista de correos
     url: /lista-correos/
 ---
 
 Cada mes junto las noticias, paquetes y publicaciones sobre R que me van pareciendo interesantes, y las mando por mi [lista de correos](/lista-correos/). 
+
+{{< boton "Suscríbete a la lista de correos" "/lista-correos/" "envelope" >}}
 
 Ahora también las iré publicando acá!
 
@@ -33,7 +35,6 @@ Ahora también las iré publicando acá!
 source(here::here("R/noticias.R"))
 
 generar_noticias(
-  "https://raw.githubusercontent.com/bastianolea/lista_correos/main/contenido/2026-12-31.yml",
-  incluir_intro = FALSE
+  "https://raw.githubusercontent.com/bastianolea/lista_correos/main/contenido/2026-12-31.yml"
 )
 ```

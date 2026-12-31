@@ -1,6 +1,5 @@
 ---
 title: 'Noticias y novedades de R: diciembre de 2026'
-subtitle: Selección mensual de noticias, paquetes y publicaciones del ecosistema de R
 author: Bastián Olea Herrera
 date: '2026-12-31'
 slug: []
@@ -11,6 +10,7 @@ tags:
   - datos
   - paquetes
   - curiosidades
+  - noticias
 format:
   hugo-md:
     output-file: index
@@ -23,12 +23,14 @@ excerpt: >-
 links:
   - icon: envelope
     icon_pack: fas
-    name: Suscríbete a la lista de correos
+    name: Lista de correos
     url: /lista-correos/
 ---
 
 
 Cada mes junto las noticias, paquetes y publicaciones sobre R que me van pareciendo interesantes, y las mando por mi [lista de correos](../../../lista-correos/).
+
+{{< boton "Suscríbete a la lista de correos" "/lista-correos/" "envelope" >}}
 
 Ahora también las iré publicando acá!
 
@@ -87,7 +89,7 @@ Eventos, artículos, curiosidades y más:
 <p class="noticia-enlace"><a href="https://santiagorusers.github.io/posts/taller_enero_2027/">Ir al sitio →</a></p>
 </div>
 <div class="noticia">
-<img loading="lazy" src="https://matanhakim.com/posts/2026-12-02-ggpyramid-0-1-0/index_files/figure-html/fig-points-1.png" alt="" loading="lazy"><h3 class="noticia-titulo"><a href="https://matanhakim.com/posts/2026-12-02-ggpyramid-0-1-0/"><code>ggpyramid</code>, un paquete para hacer pirámides de población en <code>ggplot2</code></a></h3>
+<img src="https://matanhakim.com/posts/2026-12-02-ggpyramid-0-1-0/index_files/figure-html/fig-points-1.png" alt="" loading="lazy"><h3 class="noticia-titulo"><a href="https://matanhakim.com/posts/2026-12-02-ggpyramid-0-1-0/"><code>ggpyramid</code>, un paquete para hacer pirámides de población en <code>ggplot2</code></a></h3>
 <div class="noticia-texto">Nuevo paquete muy útil para generar visualizaciones de población que expresen variables de género y edad con R.</div>
 <p class="noticia-enlace"><a href="https://matanhakim.com/posts/2026-12-02-ggpyramid-0-1-0/">Ir al sitio →</a></p>
 </div>
@@ -122,4 +124,5 @@ Recomendaciones de sitios web enfocados en datos abiertos y/o en el lenguaje R:
 <li><a class="sitio-titulo" href="https://ropensci.org/es/">rOpenSci</a><br><span class="sitio-descripcion">Comunidad de software abierto con alta participación latinomericana</span></li>
 <li><a class="sitio-titulo" href="https://escueladedatos.online">Escuela de Datos</a><br><span class="sitio-descripcion">Tutoriales y boletines dateros latinoamericanos</span></li>
 </ul>
+
 <div class="noticias-cierre">Gracias por leer!<br><br> Si te gustó esta lista de correos <a href="https://bastianolea.rbind.io/blog/lista_correos/">hecha 100% en R</a>, puedes <a href="https://bastianolea.rbind.io/lista-correos/">invitar a que a otras personas se suscriban por este enlace</a>. Recuerda que siempre puedes <a href="https://bastianolea.rbind.io/contacto/">contactarme con cualquier duda de R</a>.<br><br> Saludos y <strong>Feliz año nuevo!</strong></div>

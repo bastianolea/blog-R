@@ -37,8 +37,8 @@ crear_publicacion(
 
 # crear noticias del mes copiando el mes anterior
 fs::dir_copy(
-  "content/blog/noticias_r_2026_12",
-  "content/blog/noticias_r_2027_01"
+  "content/blog/noticias_2026-12",
+  "content/blog/noticias_2026-11"
 )
 
 

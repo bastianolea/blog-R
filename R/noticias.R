@@ -1,8 +1,7 @@
 # Genera una publicación de noticias a partir de los mismos archivos YAML que
-# usa la lista de correos (repo `lista_correos`, carpeta `contenido/`), para
-# reutilizar ese contenido como publicaciones de este blog.
+# usa la lista de correos (repo `lista_correos`, carpeta `contenido/`).
 #
-# Uso dentro de un chunk de una publicación .qmd:
+# Uso, dentro de un chunk de una publicación .qmd:
 #
 # ```{r}
 # #| echo: false
@@ -12,14 +11,16 @@
 # generar_noticias("https://raw.githubusercontent.com/bastianolea/lista_correos/main/contenido/2026-12-31.yml")
 # ```
 #
-# El HTML se imprime dentro de un bloque crudo de Quarto (`{=html}`) porque
-# Pandoc descarta los `<div>` sueltos escritos en un .qmd. Los estilos de las
-# clases `.noticias*` viven en `assets/custom.scss`.
+# Los títulos de las secciones se imprimen como encabezados markdown (así
+# aparecen en el índice del post), y el resto del HTML dentro de bloques crudos
+# de Quarto (`{=html}`), porque Pandoc descarta los `<div>` sueltos de un .qmd.
+# Los estilos de las clases `.noticia*` están en `assets/custom.scss`.
 
 
-# secciones que se generan, en orden. la clave de cada sección debe coincidir
-# con una clave del YAML, y `tipo` define cómo se dibuja su contenido:
-# "cuadros" (columnas con imagen) o "lista" (títulos con enlace y descripción)
+# secciones que se generan, en orden. cada clave debe coincidir con una clave
+# del yaml, y `tipo` define cómo se dibuja su contenido: "cuadros" (columnas
+# con imagen) o "lista" (títulos con enlace y descripción). las secciones que
+# no existan en el yaml se omiten, así que un correo sin `sitios` funciona igual
 secciones_noticias <- list(
   noticias = list(
     tipo = "cuadros",
@@ -47,13 +48,9 @@ secciones_noticias <- list(
 )
 
 
-#' Leer el YAML de un correo de la lista de correos
-#'
-#' @param archivo Ruta local o URL directa a un archivo `.yml` del repositorio
-#'   `lista_correos` (por ejemplo, el enlace `raw.githubusercontent.com`).
-#'
-#' @returns Una lista con el contenido del YAML.
-#' @export
+# leer el yaml de un correo, desde una ruta local o desde una url. para las
+# publicaciones conviene la url directa al archivo del mes, así el contenido se
+# actualiza cada vez que se renderiza
 leer_noticias <- function(archivo) {
   if (stringr::str_detect(archivo, "^https?://")) {
     conexion <- url(archivo, encoding = "UTF-8")
@@ -66,18 +63,10 @@ leer_noticias <- function(archivo) {
 }
 
 
-#' Convertir markdown a HTML dentro de un párrafo
-#'
-#' Convierte el markdown de los títulos y descripciones del YAML (enlaces,
-#' `código`, negritas, itálicas) a HTML, sin el párrafo que lo envuelve, para
-#' poder insertarlo dentro de los cuadros.
-#'
-#' @param texto Texto en markdown.
-#'
-#' @returns Una línea de HTML.
-#' @export
+# convertir a html el markdown de los títulos y descripciones del yaml
+# (enlaces, `código`, negritas, itálicas), sin el párrafo que lo envuelve
 md_a_html <- function(texto) {
-  if (is.null(texto) || is.na(texto) || !nzchar(texto)) {
+  if (!length(texto) || is.na(texto) || !nzchar(texto)) {
     return("")
   }
 
@@ -89,51 +78,31 @@ md_a_html <- function(texto) {
 }
 
 
-#' Crear el HTML de un cuadro de noticia
-#'
-#' @param elemento Un elemento de una sección del YAML, con `titulo`,
-#'   `descripcion`, `url` y, opcionalmente, `imagen`.
-#' @param enlace Texto del enlace al final del cuadro.
-#'
-#' @returns Una línea de HTML con el cuadro.
-#' @export
-cuadro_noticia <- function(elemento, enlace = "Leer más") {
-  url <- elemento$url
-  titulo <- md_a_html(elemento$titulo)
-  descripcion <- md_a_html(elemento$descripcion)
-
-  imagen <- ""
-  if (!is.null(elemento$imagen) && nzchar(elemento$imagen)) {
-    imagen <- paste0(
-      '<img src="', elemento$imagen, '" alt="" loading="lazy">'
-    )
-  }
-
-  paste0(
-    '<div class="noticia">\n',
-    imagen,
-    '<h3 class="noticia-titulo"><a href="', url, '">', titulo, "</a></h3>\n",
-    '<div class="noticia-texto">', descripcion, "</div>\n",
-    '<p class="noticia-enlace"><a href="', url, '">', enlace, " →</a></p>\n",
-    "</div>"
-  )
-}
-
-
-#' Crear la grilla de cuadros de noticias
-#'
-#' Los cuadros van en una sola grilla: la cantidad de columnas la define el CSS
-#' (`.noticias-fila` en `assets/custom.scss`), según el ancho de la pantalla.
-#'
-#' @param elementos Lista de elementos de una sección del YAML.
-#' @param enlace Texto del enlace al final de cada cuadro.
-#'
-#' @returns HTML de la grilla.
-#' @export
+# grilla de cuadros, cada uno con imagen, título, descripción y enlace. la
+# cantidad de columnas la define el css (clase `.noticias-fila`)
 cuadros_noticias <- function(elementos, enlace = "Leer más") {
   cuadros <- vapply(
     elementos,
-    \(elemento) cuadro_noticia(elemento, enlace = enlace),
+    \(elemento) {
+      imagen <- ""
+      if (!is.null(elemento$imagen) && nzchar(elemento$imagen)) {
+        imagen <- paste0(
+          '<img src="', elemento$imagen, '" alt="" loading="lazy">'
+        )
+      }
+
+      paste0(
+        '<div class="noticia">\n',
+        imagen,
+        '<h3 class="noticia-titulo"><a href="', elemento$url, '">',
+        md_a_html(elemento$titulo), "</a></h3>\n",
+        '<div class="noticia-texto">', md_a_html(elemento$descripcion),
+        "</div>\n",
+        '<p class="noticia-enlace"><a href="', elemento$url, '">',
+        enlace, " →</a></p>\n",
+        "</div>"
+      )
+    },
     character(1)
   )
 
@@ -145,13 +114,7 @@ cuadros_noticias <- function(elementos, enlace = "Leer más") {
 }
 
 
-#' Crear la lista de sitios web recomendados
-#'
-#' @param elementos Lista de elementos de la sección `sitios` del YAML, con
-#'   `titulo`, `descripcion` y `url`.
-#'
-#' @returns HTML de la lista.
-#' @export
+# lista vertical de sitios web, con título y descripción pero sin cuadros
 lista_sitios <- function(elementos) {
   items <- vapply(
     elementos,
@@ -169,59 +132,38 @@ lista_sitios <- function(elementos) {
   paste0(
     '<ul class="lista-sitios">\n',
     paste(items, collapse = "\n"),
-    "\n</ul>"
+    "\n</ul>\n"
   )
 }
 
 
-#' Generar una publicación de noticias completa
+# imprimir html dentro de un bloque crudo de quarto, para que pandoc lo pase
+# intacto al .md que lee hugo
+imprimir_html <- function(html) {
+  cat("\n```{=html}\n", html, "\n```\n", sep = "")
+}
+
+
+#' Generar una publicación de noticias
 #'
-#' Imprime (no retorna) el contenido de una publicación armada a partir de un
-#' YAML de la lista de correos: la introducción del correo, las secciones con
-#' sus cuadros o listas, y el cierre. Los títulos de sección se imprimen como
-#' encabezados markdown, así aparecen en el índice del post; el resto del HTML
-#' se imprime dentro de bloques crudos de Quarto (`{=html}`), porque Pandoc
-#' descarta los `<div>` sueltos escritos en un `.qmd`.
+#' Imprime (no retorna) una publicación armada con un yaml de la lista de
+#' correos: las secciones de `secciones_noticias` y el cierre del correo. Se usa
+#' en un chunk con `#| echo: false` y `#| results: asis`.
 #'
-#' Se usa en un chunk con `#| echo: false` y `#| results: asis`.
-#'
-#' @param archivo Ruta local o URL del YAML. En las publicaciones conviene usar
-#'   el enlace directo (`raw.githubusercontent.com`) al archivo del mes, así el
-#'   contenido se actualiza cada vez que se renderiza.
-#' @param secciones Nombres de las secciones a incluir, en el orden en que
-#'   aparecerán. Por defecto, todas las de `secciones_noticias`.
-#' @param incluir_intro Si se incluye el texto de introducción del correo.
-#' @param incluir_cierre Si se incluye el texto de cierre del correo.
+#' @param archivo Ruta local o URL del yaml.
 #'
 #' @returns Nada, imprime el contenido en la salida del chunk (invisible).
-#' @export
-generar_noticias <- function(
-  archivo,
-  secciones = names(secciones_noticias),
-  incluir_intro = TRUE,
-  incluir_cierre = TRUE
-) {
+generar_noticias <- function(archivo) {
   contenido <- leer_noticias(archivo)
 
-  if (incluir_intro && !is.null(contenido$introduccion)) {
-    imprimir_html(paste0(
-      '<div class="noticias-intro">',
-      md_a_html(contenido$introduccion),
-      "</div>\n"
-    ))
-  }
-
-  for (seccion in secciones) {
+  for (seccion in names(secciones_noticias)) {
     config <- secciones_noticias[[seccion]]
     elementos <- contenido[[seccion]]
 
     # la sección puede no existir en este correo (ej. `sitios` es opcional)
-    if (is.null(config) || is.null(elementos) || length(elementos) == 0) {
-      next
-    }
+    if (!length(elementos)) next
 
-    cat("\n## ", config$titulo, "\n\n", sep = "")
-    cat(config$intro, "\n")
+    cat("\n## ", config$titulo, "\n\n", config$intro, "\n", sep = "")
 
     if (identical(config$tipo, "lista")) {
       imprimir_html(lista_sitios(elementos))
@@ -230,58 +172,13 @@ generar_noticias <- function(
     }
   }
 
-  if (incluir_cierre && !is.null(contenido$cierre)) {
+  if (!is.null(contenido$cierre)) {
     imprimir_html(paste0(
       '<div class="noticias-cierre">',
       md_a_html(contenido$cierre),
-      "</div>\n"
+      "</div>"
     ))
   }
 
   invisible(NULL)
-}
-
-
-#' Imprimir HTML dentro de un bloque crudo de Quarto
-#'
-#' Envuelve el HTML en un bloque `{=html}` para que Pandoc lo pase intacto al
-#' `.md` que lee Hugo (sin esto se pierden los `<div>`). Se usa dentro de un
-#' chunk con `#| results: asis`.
-#'
-#' @param html String de HTML.
-#'
-#' @returns Nada, imprime el HTML en la salida del chunk (invisible).
-#' @export
-imprimir_html <- function(html) {
-  cat("\n```{=html}\n")
-  cat(html)
-  cat("\n```\n")
-}
-
-
-#' Título sugerido para una publicación de noticias
-#'
-#' A partir de la fecha del YAML, arma un título como "Noticias y novedades de
-#' R: diciembre de 2026" para copiar en el front matter de la publicación.
-#'
-#' @param archivo Ruta local o URL del YAML.
-#'
-#' @returns Un string con el título.
-#' @export
-titulo_noticias <- function(archivo) {
-  meses <- c(
-    "enero", "febrero", "marzo", "abril", "mayo", "junio",
-    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-  )
-
-  fecha <- leer_noticias(archivo) |>
-    purrr::pluck("meta", 1, "fecha") |>
-    lubridate::ymd()
-
-  paste0(
-    "Noticias y novedades de R: ",
-    meses[lubridate::month(fecha)],
-    " de ",
-    lubridate::year(fecha)
-  )
 }

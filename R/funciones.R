@@ -445,8 +445,10 @@ agregar_lazy_figuras <- function(carpeta = "content/blog") {
   require(purrr) |> suppressPackageStartupMessages()
   require(dplyr) |> suppressPackageStartupMessages()
 
-  # etiqueta img que empieza directo con un src de figura de chunk
-  patron <- '<img src="([^"]*_files/figure-[^"]*)"'
+  # etiqueta img que empieza directo con un src de figura de chunk, y que no
+  # tenga ya el atributo (para no duplicarlo, ej. en las imágenes que arma
+  # R/noticias.R con carga diferida incluida)
+  patron <- '<img (?![^>]*loading=)src="([^"]*_files/figure-[^"]*)"'
 
   archivos_md <- fs::dir_ls(
     carpeta,
