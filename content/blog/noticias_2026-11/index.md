@@ -17,7 +17,10 @@ format:
     output-ext: md
 excerpt: >-
   Boletín mensual de noticias, paquetes, tutoriales y novedades del ecosistema
-  de R. [Suscríbete a la lista de
+  de R. En este primer número: lanzamiento de `commons`, Shiny 1.15 y
+  `shinyreact`, tutoriales sobre IA para clasificar datos y extraer información
+  de textos, entornos reproducibles con `renv`, el nuevo paquete `poblador` y un
+  chatbot hecho con R. [Suscríbete a la lista de
   correos](https://bastianolea.rbind.io/lista-correos/) para recibirlo mes a
   mes!
 links:

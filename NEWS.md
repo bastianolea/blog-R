@@ -1,5 +1,10 @@
 
 
+## 2026/12/30
+
+- Ahora los boletines de la [lista de correos](/lista-correos/) se publican como posts en el blog también, basándose en exactamente el mismo contenido que los correos
+- La página de la [lista de correos](/lista-correos/) ahora muestra los boletines anteriores
+
 ## 2026/12/16
 
 - [Nueva función para avisar si hay que hacer pull al iniciar la sesión en RStudio.](/blog/2026-12-16/)

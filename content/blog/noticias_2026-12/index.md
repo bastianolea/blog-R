@@ -17,7 +17,10 @@ format:
     output-ext: md
 excerpt: >-
   Boletín mensual de noticias, paquetes, tutoriales y novedades del ecosistema
-  de R. [Suscríbete a la lista de
+  de R. Este mes: actualizaciones de `rvest`, `purrr` y `surveydown`, una guía
+  para analizar datos con inteligencia artificial, tutoriales actualizados para
+  empezar a programar en R, y novedades como una charla sobre paquetes chilenos
+  y nuevos paquetes de visualización de datos. [Suscríbete a la lista de
   correos](https://bastianolea.rbind.io/lista-correos/) para recibirlo mes a
   mes!
 links:

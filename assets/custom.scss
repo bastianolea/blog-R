@@ -1249,3 +1249,57 @@ $populares-margen-movil: 2rem;
 .noticias-cierre {
   margin-top: 40px;
 }
+
+
+/* listado de boletines en /lista-correos/ (layouts/lista-correos/list.html) */
+
+.boletines {
+  max-width: 652px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* en pantallas grandes se corre 16px a la izquierda para alinear
+con el texto de la app Shiny; en móvil queda centrado */
+@media (min-width: 60em) {
+  .boletines {
+    position: relative;
+    left: -16px;
+  }
+}
+
+.boletines article:not(:last-child) {
+  border-bottom: 1px solid #00000020;
+  padding-bottom: 18px;
+}
+
+/* en móvil la imagen se ve completa */
+.boletines-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* desde 30em (mismo corte que flex-row-reverse-ns) la imagen va al lado
+del texto, toma el alto del texto y se recorta para llenarlo */
+@media (min-width: 30em) {
+  .boletines-figura {
+    position: relative;
+    min-height: 140px;
+  }
+
+  .boletines-figura a {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .boletines-imagen {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}

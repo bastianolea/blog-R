@@ -210,15 +210,20 @@ titleCaseStyle = "firstupper"
     url = "/clases/"
     weight = 9
   [[menu.header]]
+    name = "Lista de correos"
+    title = "Lista de correos"
+    url = "/lista-correos/"
+    weight = 10
+  [[menu.header]]
     name = "Enlaces"
     title = "Recursos"
     url = "/blog/r_introduccion/recursos_r/"
-    weight = 10
+    weight = 11
   [[menu.header]]
     name = "Yo"
     title = "Bastián Olea: Sobre mi"
     url = "/about/"
-    weight = 11
+    weight = 12
 
   [[menu.footer]]
     name = "Contacto"
